@@ -764,9 +764,9 @@
       id: "stores-gas",
       name: "Stores & Gas Stations",
       icon: "emoji/1f3ea.png",
-      src: "../mod/content-packs/stores-gas.js?v=3",
+      src: "../mod/content-packs/stores-gas.js?v=4",
       deps: ["../mod/content-packs/career-card-ui.js?v=1"],
-      desc: "Buy randomized snacks and drinks, adult-only cigarettes/vapes/alcohol with addiction, scratch tickets and lottery, refuel vehicles, and rob stores with gun risk, outcomes and clerk memory. Find it in Activities.",
+      desc: "Buy individual snacks, drinks and adult-only cigarettes/vapes/alcohol with separate stat gains and penalties, scratch tickets and lottery, refuel vehicles, and rob stores with gun risk, outcomes and clerk memory. Find it in Activities.",
     },
     {
       id: "social-vacation",

@@ -1,6 +1,7 @@
 /* [mod] Stores & Gas Stations for NaBlooLife (stores-gas.js).
- * Activities -> Stores & Gas. Randomized snacks/drinks, adult-only cigarettes,
- * vapes and alcohol with addiction, scratch cards and lottery, vehicle refuel,
+ * Activities -> Stores & Gas. Individual snacks, drinks, adult-only cigarettes,
+ * vapes and alcohol each with separate stat gains and penalties and addiction,
+ * scratch cards and lottery, vehicle refuel,
  * store robbery with weapon bonus and worse sentence, outcomes and regulars.
  * Header card with a persistent clerk and vehicle fuel, action cards and a
  * rotating "Today at QuickStop" event with choices and real consequences.
@@ -15,8 +16,104 @@
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const money = (n) => { try { return usd(n); } catch { return "$" + Math.round(n); } };
   const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
-  const SNACKS = [["Chips", 3, 0, 3, 0], ["Protein bar", 4, 2, 2, 0], ["Energy drink", 5, -2, 5, 0], ["Hot dog", 6, 4, 4, 0.12], ["Gas station sushi", 8, -8, 1, 0.35], ["Ice cream", 4, 0, 6, 0], ["Old coffee", 2, -1, 2, 0.1], ["Mystery meat sandwich", 7, -12, -3, 0.45]];
-  const ADULT = [["Cigarettes", 9, 3], ["Vape", 18, 2], ["Beer", 8, 2], ["Wine", 15, 3], ["Whiskey", 28, 4]];
+  const ITEMS = [
+    {"id":"chips","name":"Chips","cat":"snacks","img":"stores/snacks/chips.png","price":3,"stats":{"Happiness":4,"Health":-2,"Looks":-1}},
+    {"id":"chocolate-bar","name":"Chocolate Bar","cat":"snacks","img":"stores/snacks/chocolate-bar.png","price":4,"stats":{"Happiness":5,"Smarts":1,"Health":-2,"Looks":-1}},
+    {"id":"gummy-bears","name":"Gummy Bears","cat":"snacks","img":"stores/snacks/gummy-bears.png","price":3,"stats":{"Happiness":4,"Smarts":-1,"Health":-1}},
+    {"id":"hot-dog","name":"Hot Dog","cat":"snacks","img":"stores/snacks/hot-dog.png","price":5,"stats":{"Health":2,"Happiness":3,"Looks":-2}},
+    {"id":"pretzel","name":"Pretzel","cat":"snacks","img":"stores/snacks/pretzel.png","price":4,"stats":{"Smarts":1,"Happiness":2,"Health":-1}},
+    {"id":"instant-noodles","name":"Instant Noodles","cat":"snacks","img":"stores/snacks/instant-noodles.png","price":4,"stats":{"Health":1,"Happiness":2,"Looks":-2}},
+    {"id":"meat-stick","name":"Meat Stick","cat":"snacks","img":"stores/snacks/meat-stick.png","price":4,"stats":{"Health":1,"Happiness":1,"Looks":-1,"Smarts":-1}},
+    {"id":"frosted-donut","name":"Frosted Donut","cat":"snacks","img":"stores/snacks/frosted-donut.png","price":4,"stats":{"Happiness":5,"Health":-3,"Looks":-1}},
+    {"id":"nachos","name":"Nachos","cat":"snacks","img":"stores/snacks/nachos.png","price":6,"stats":{"Happiness":4,"Health":-2,"Looks":-2}},
+    {"id":"ice-cream-sandwich","name":"Ice Cream Sandwich","cat":"snacks","img":"stores/snacks/ice-cream-sandwich.png","price":4,"stats":{"Happiness":4,"Smarts":-2,"Health":-1}},
+    {"id":"popcorn","name":"Popcorn","cat":"snacks","img":"stores/snacks/popcorn.png","price":5,"stats":{"Happiness":3,"Smarts":1,"Looks":-1,"Health":-1}},
+    {"id":"cheese-puffs","name":"Cheese Puffs","cat":"snacks","img":"stores/snacks/cheese-puffs.png","price":3,"stats":{"Happiness":4,"Health":-3,"Looks":-2}},
+    {"id":"chocolate-donut","name":"Chocolate Donut","cat":"snacks","img":"stores/snacks/chocolate-donut.png","price":4,"stats":{"Happiness":5,"Health":-3,"Smarts":-1}},
+    {"id":"trail-mix","name":"Trail Mix","cat":"snacks","img":"stores/snacks/trail-mix.png","price":5,"stats":{"Health":3,"Smarts":1,"Looks":-1}},
+    {"id":"corn-dog","name":"Corn Dog","cat":"snacks","img":"stores/snacks/corn-dog.png","price":5,"stats":{"Health":1,"Happiness":3,"Looks":-2}},
+    {"id":"tacos","name":"Tacos","cat":"snacks","img":"stores/snacks/tacos.png","price":7,"stats":{"Happiness":3,"Health":1,"Looks":-2,"Smarts":-1}},
+    {"id":"cookies","name":"Cookies","cat":"snacks","img":"stores/snacks/cookies.png","price":4,"stats":{"Happiness":4,"Health":-1,"Looks":-1}},
+    {"id":"sour-candy-belt","name":"Sour Candy Belt","cat":"snacks","img":"stores/snacks/sour-candy-belt.png","price":3,"stats":{"Happiness":4,"Smarts":1,"Health":-2}},
+    {"id":"peanuts","name":"Peanuts","cat":"snacks","img":"stores/snacks/peanuts.png","price":4,"stats":{"Health":2,"Smarts":1,"Looks":-1}},
+    {"id":"chicken-bites","name":"Chicken Bites","cat":"snacks","img":"stores/snacks/chicken-bites.png","price":6,"stats":{"Health":2,"Happiness":2,"Looks":-2}},
+    {"id":"energy-drink-blue","name":"Blue Energy Drink","cat":"drinks","img":"stores/drinks/energy-drink-blue.png","price":4,"stats":{"Smarts":4,"Health":1,"Happiness":1,"Looks":-1}},
+    {"id":"energy-can-black","name":"Black Energy Drink","cat":"drinks","img":"stores/drinks/energy-can-black.png","price":4,"stats":{"Smarts":4,"Happiness":2,"Looks":-2,"Health":-1}},
+    {"id":"juice-bottle","name":"Fruit Juice Bottle","cat":"drinks","img":"stores/drinks/juice-bottle.png","price":4,"stats":{"Health":2,"Looks":2,"Smarts":-1}},
+    {"id":"iced-coffee-cup","name":"Iced Coffee Cup","cat":"drinks","img":"stores/drinks/iced-coffee-cup.png","price":5,"stats":{"Smarts":3,"Happiness":2,"Health":-1}},
+    {"id":"cola-can","name":"Cola Can","cat":"drinks","img":"stores/drinks/cola-can.png","price":3,"stats":{"Happiness":4,"Smarts":2,"Health":-2}},
+    {"id":"orange-soda","name":"Orange Soda","cat":"drinks","img":"stores/drinks/orange-soda.png","price":3,"stats":{"Happiness":4,"Smarts":-1,"Health":-1,"Looks":-1}},
+    {"id":"milk-carton","name":"Milk Carton","cat":"drinks","img":"stores/drinks/milk-carton.png","price":3,"stats":{"Health":3,"Looks":1,"Happiness":-1}},
+    {"id":"sports-drink","name":"Sports Drink","cat":"drinks","img":"stores/drinks/sports-drink.png","price":5,"stats":{"Health":4,"Smarts":1,"Looks":-1}},
+    {"id":"slushie","name":"Slushie","cat":"drinks","img":"stores/drinks/slushie.png","price":4,"stats":{"Happiness":5,"Health":-2,"Looks":-1}},
+    {"id":"iced-tea-can","name":"Iced Tea Can","cat":"drinks","img":"stores/drinks/iced-tea-can.png","price":3,"stats":{"Smarts":2,"Health":1,"Looks":-1}},
+    {"id":"water-bottle","name":"Water Bottle","cat":"drinks","img":"stores/drinks/water-bottle.png","price":2,"stats":{"Health":4,"Looks":1,"Happiness":-1}},
+    {"id":"juice-box","name":"Juice Box","cat":"drinks","img":"stores/drinks/juice-box.png","price":3,"stats":{"Health":2,"Happiness":2,"Smarts":-1}},
+    {"id":"aloe-drink","name":"Aloe Drink","cat":"drinks","img":"stores/drinks/aloe-drink.png","price":5,"stats":{"Looks":3,"Health":1,"Smarts":-1}},
+    {"id":"coffee-can","name":"Coffee Can","cat":"drinks","img":"stores/drinks/coffee-can.png","price":4,"stats":{"Smarts":3,"Health":-1,"Looks":-1}},
+    {"id":"coconut-water","name":"Coconut Water","cat":"drinks","img":"stores/drinks/coconut-water.png","price":4,"stats":{"Health":3,"Looks":2,"Happiness":-1}},
+    {"id":"lemonade-bottle","name":"Lemonade Bottle","cat":"drinks","img":"stores/drinks/lemonade-bottle.png","price":3,"stats":{"Happiness":3,"Health":1,"Looks":-1}},
+    {"id":"water","name":"Water","cat":"drinks","img":"stores/drinks/water.png","price":1,"stats":{"Health":3,"Looks":1,"Happiness":-2}},
+    {"id":"cola","name":"Cola","cat":"drinks","img":"stores/drinks/cola.png","price":2,"stats":{"Happiness":3,"Health":-2,"Looks":-1}},
+    {"id":"orange-juice","name":"Orange Juice","cat":"drinks","img":"stores/drinks/orange-juice.png","price":3,"stats":{"Health":3,"Smarts":2,"Looks":-1}},
+    {"id":"coffee","name":"Coffee","cat":"drinks","img":"stores/drinks/coffee.png","price":3,"stats":{"Smarts":4,"Health":-1,"Happiness":-1}},
+    {"id":"iced-coffee","name":"Iced Coffee","cat":"drinks","img":"stores/drinks/iced-coffee.png","price":4,"stats":{"Smarts":3,"Happiness":1,"Looks":-1}},
+    {"id":"tea","name":"Tea","cat":"drinks","img":"stores/drinks/tea.png","price":2,"stats":{"Health":2,"Smarts":2,"Looks":-1}},
+    {"id":"iced-tea","name":"Iced Tea","cat":"drinks","img":"stores/drinks/iced-tea.png","price":3,"stats":{"Smarts":2,"Happiness":2,"Health":-1}},
+    {"id":"milk","name":"Milk","cat":"drinks","img":"stores/drinks/milk.png","price":2,"stats":{"Health":3,"Looks":2,"Smarts":-1}},
+    {"id":"sparkling-water","name":"Sparkling Water","cat":"drinks","img":"stores/drinks/sparkling-water.png","price":2,"stats":{"Health":2,"Looks":1,"Smarts":-1}},
+    {"id":"hot-chocolate","name":"Hot Chocolate","cat":"drinks","img":"stores/drinks/hot-chocolate.png","price":4,"stats":{"Happiness":4,"Smarts":1,"Health":-1,"Looks":-1}},
+    {"id":"green-smoothie","name":"Green Smoothie","cat":"drinks","img":"stores/drinks/green-smoothie.png","price":5,"stats":{"Health":4,"Looks":2,"Happiness":-2}},
+    {"id":"lemonade","name":"Lemonade","cat":"drinks","img":"stores/drinks/lemonade.png","price":3,"stats":{"Happiness":3,"Smarts":1,"Health":-1}},
+    {"id":"espresso","name":"Espresso","cat":"drinks","img":"stores/drinks/espresso.png","price":3,"stats":{"Smarts":4,"Health":-1,"Looks":-1}},
+    {"id":"americano","name":"Americano","cat":"drinks","img":"stores/drinks/americano.png","price":3,"stats":{"Smarts":3,"Health":-1,"Happiness":-1}},
+    {"id":"cappuccino","name":"Cappuccino","cat":"drinks","img":"stores/drinks/cappuccino.png","price":4,"stats":{"Smarts":3,"Happiness":2,"Looks":-1}},
+    {"id":"latte","name":"Latte","cat":"drinks","img":"stores/drinks/latte.png","price":4,"stats":{"Happiness":3,"Smarts":2,"Health":-1}},
+    {"id":"iced-latte","name":"Iced Latte","cat":"drinks","img":"stores/drinks/iced-latte.png","price":5,"stats":{"Happiness":3,"Smarts":2,"Looks":-1}},
+    {"id":"mocha","name":"Mocha","cat":"drinks","img":"stores/drinks/mocha.png","price":5,"stats":{"Happiness":4,"Smarts":2,"Health":-2,"Looks":-1}},
+    {"id":"macchiato","name":"Macchiato","cat":"drinks","img":"stores/drinks/macchiato.png","price":4,"stats":{"Smarts":4,"Looks":1,"Happiness":-1}},
+    {"id":"cold-brew","name":"Cold Brew","cat":"drinks","img":"stores/drinks/cold-brew.png","price":4,"stats":{"Smarts":4,"Happiness":1,"Health":-1}},
+    {"id":"cortado","name":"Cortado","cat":"drinks","img":"stores/drinks/cortado.png","price":3,"stats":{"Smarts":3,"Looks":1,"Health":-1}},
+    {"id":"flat-white","name":"Flat White","cat":"drinks","img":"stores/drinks/flat-white.png","price":4,"stats":{"Smarts":3,"Happiness":2,"Looks":-2}},
+    {"id":"french-press","name":"French Press","cat":"drinks","img":"stores/drinks/french-press.png","price":5,"stats":{"Smarts":4,"Happiness":1,"Looks":-1}},
+    {"id":"affogato","name":"Affogato","cat":"drinks","img":"stores/drinks/affogato.png","price":5,"stats":{"Happiness":4,"Smarts":1,"Health":-2,"Looks":-1}},
+    {"id":"red-label","name":"Red Label","cat":"cigarettes","img":"stores/cigarettes/red-label.png","price":9,"stats":{"Happiness":3,"Smarts":-1,"Health":-2,"Looks":-2},"nicotine":3},
+    {"id":"menthol-green","name":"Menthol Green","cat":"cigarettes","img":"stores/cigarettes/menthol-green.png","price":9,"stats":{"Happiness":3,"Looks":-1,"Health":-2,"Smarts":-1},"nicotine":3},
+    {"id":"desert-gold","name":"Desert Gold","cat":"cigarettes","img":"stores/cigarettes/desert-gold.png","price":10,"stats":{"Smarts":1,"Happiness":2,"Health":-2,"Looks":-1},"nicotine":3},
+    {"id":"gold-leaf","name":"Gold Leaf","cat":"cigarettes","img":"stores/cigarettes/gold-leaf.png","price":11,"stats":{"Happiness":4,"Looks":-1,"Health":-2,"Smarts":-1},"nicotine":3},
+    {"id":"blue-jay","name":"Blue Jay","cat":"cigarettes","img":"stores/cigarettes/blue-jay.png","price":10,"stats":{"Happiness":2,"Smarts":-1,"Health":-3,"Looks":-1},"nicotine":4},
+    {"id":"emerald-ring","name":"Emerald Ring","cat":"cigarettes","img":"stores/cigarettes/emerald-ring.png","price":11,"stats":{"Happiness":2,"Smarts":-1,"Health":-2,"Looks":-1},"nicotine":3},
+    {"id":"blue-stripe","name":"Blue Stripe","cat":"cigarettes","img":"stores/cigarettes/blue-stripe.png","price":12,"stats":{"Happiness":2,"Looks":1,"Health":-3,"Smarts":-1},"nicotine":4},
+    {"id":"red-seal","name":"Red Seal","cat":"cigarettes","img":"stores/cigarettes/red-seal.png","price":12,"stats":{"Happiness":3,"Looks":1,"Health":-3,"Smarts":-1},"nicotine":4},
+    {"id":"cream-select","name":"Cream Select","cat":"cigarettes","img":"stores/cigarettes/cream-select.png","price":10,"stats":{"Happiness":3,"Looks":1,"Health":-2,"Smarts":-2},"nicotine":3},
+    {"id":"eagle-blue","name":"Eagle Blue","cat":"cigarettes","img":"stores/cigarettes/eagle-blue.png","price":13,"stats":{"Happiness":3,"Looks":1,"Health":-3,"Smarts":-2},"nicotine":4},
+    {"id":"teal-crow","name":"Teal Crow","cat":"cigarettes","img":"stores/cigarettes/teal-crow.png","price":13,"stats":{"Happiness":2,"Looks":1,"Health":-3,"Smarts":-2},"nicotine":4},
+    {"id":"black-reserve","name":"Black Reserve","cat":"cigarettes","img":"stores/cigarettes/black-reserve.png","price":15,"stats":{"Happiness":3,"Looks":2,"Health":-3,"Smarts":-1},"nicotine":5},
+    {"id":"vape","name":"Vape","cat":"vapes","img":"emoji/1f4a8.png","price":18,"stats":{"Happiness":2,"Smarts":-1,"Health":-2,"Looks":-1},"nicotine":2},
+    {"id":"red-wine-glass","name":"Red Wine Glass","cat":"alcohol","img":"stores/alcohol/red-wine-glass.png","price":8,"stats":{"Happiness":3,"Looks":2,"Health":-2,"Smarts":-1},"alcohol":3},
+    {"id":"white-wine-glass","name":"White Wine Glass","cat":"alcohol","img":"stores/alcohol/white-wine-glass.png","price":8,"stats":{"Happiness":3,"Looks":1,"Health":-2,"Smarts":-1},"alcohol":3},
+    {"id":"rose-wine","name":"Rose Wine","cat":"alcohol","img":"stores/alcohol/rose-wine.png","price":8,"stats":{"Happiness":3,"Looks":2,"Health":-1,"Smarts":-1},"alcohol":2},
+    {"id":"champagne","name":"Champagne","cat":"alcohol","img":"stores/alcohol/champagne.png","price":12,"stats":{"Happiness":4,"Looks":3,"Health":-2,"Smarts":-1},"alcohol":3},
+    {"id":"red-wine-bottle","name":"Red Wine Bottle","cat":"alcohol","img":"stores/alcohol/red-wine-bottle.png","price":18,"stats":{"Happiness":5,"Looks":1,"Health":-3,"Smarts":-2},"alcohol":6},
+    {"id":"white-wine-bottle","name":"White Wine Bottle","cat":"alcohol","img":"stores/alcohol/white-wine-bottle.png","price":18,"stats":{"Happiness":4,"Health":-2,"Smarts":-1,"Looks":-1},"alcohol":6},
+    {"id":"pale-lager-mug","name":"Pale Lager Mug","cat":"alcohol","img":"stores/alcohol/pale-lager-mug.png","price":7,"stats":{"Happiness":3,"Health":-2,"Looks":-1},"alcohol":3},
+    {"id":"amber-ale","name":"Amber Ale","cat":"alcohol","img":"stores/alcohol/amber-ale.png","price":7,"stats":{"Happiness":3,"Health":-2,"Smarts":-1},"alcohol":3},
+    {"id":"stout","name":"Stout","cat":"alcohol","img":"stores/alcohol/stout.png","price":8,"stats":{"Health":1,"Happiness":2,"Looks":-1},"alcohol":3},
+    {"id":"wheat-beer","name":"Wheat Beer","cat":"alcohol","img":"stores/alcohol/wheat-beer.png","price":7,"stats":{"Happiness":3,"Health":-1,"Looks":-1},"alcohol":3},
+    {"id":"brown-ale","name":"Brown Ale","cat":"alcohol","img":"stores/alcohol/brown-ale.png","price":7,"stats":{"Happiness":3,"Health":-2},"alcohol":3},
+    {"id":"silver-lager","name":"Silver Lager","cat":"alcohol","img":"stores/alcohol/silver-lager.png","price":6,"stats":{"Happiness":2,"Health":-1,"Looks":-1},"alcohol":2},
+    {"id":"whiskey","name":"Whiskey","cat":"alcohol","img":"emoji/1f943.png","price":28,"stats":{"Happiness":4,"Health":-3,"Looks":-1,"Smarts":-1},"alcohol":5},
+  ];
+  const ITEM_BY_ID = Object.fromEntries(ITEMS.map((it) => [it.id, it]));
+  const STAT_ORDER = ["Health", "Happiness", "Smarts", "Looks"];
+  const CAT_LABEL = { snacks: "Snacks", drinks: "Drinks", cigarettes: "Cigarettes", vapes: "Vapes", alcohol: "Alcohol" };
+  const isAdultItem = (it) => it.cat === "cigarettes" || it.cat === "vapes" || it.cat === "alcohol";
+  const effectText = (it) => {
+    const parts = STAT_ORDER.filter((k) => Number(it.stats && it.stats[k])).map((k) => `${k} ${it.stats[k] > 0 ? "+" : ""}${it.stats[k]}`);
+    if (it.nicotine) parts.push(`Nicotine +${it.nicotine}`);
+    if (it.alcohol) parts.push(`Alcohol +${it.alcohol}`);
+    return parts.join(" · ");
+  };
   const CLERKS = [
     { name: "Maya", face: "emoji/1f469.png" },
     { name: "Luis", face: "emoji/1f468.png" },
@@ -318,8 +415,8 @@
     // 2) The five existing actions as cards
     const carName = car ? esc(car.name || car.t || "vehicle") : "";
     const actions = [
-      row('data-a="snacks"', "emoji/1f36a.png", "Buy Snacks &amp; Drinks", "1-3 random items · health and happiness effects"),
-      row('data-a="adult"', "emoji/1f6ac.png", "Cigarettes, Vapes &amp; Alcohol", `Adults only (${legalAge()}+ in ${esc(state.country || "your country")})`),
+      row('data-a="snacks"', "emoji/1f36a.png", "Buy Snacks &amp; Drinks", `${ITEMS.filter((it) => it.cat === "snacks").length} snacks · ${ITEMS.filter((it) => it.cat === "drinks").length} drinks · separate stat effects`),
+      row('data-a="adult"', "emoji/1f6ac.png", "Cigarettes, Vapes &amp; Alcohol", `Adults only (${legalAge()}+ in ${esc(state.country || "your country")}) · ${ITEMS.filter(isAdultItem).length} items`),
       row('data-a="lottery"', "emoji/1f3b0.png", "Scratch Tickets &amp; Lottery", `Scratch ticket ${money(5)} · prizes up to ${money(10000)}`),
       row('data-a="gas"', "emoji/26fd.png", "Gas Station", car ? `Refuel ${carName} · Fuel ${Math.round(fuel)}% · ${money(25)}-${money(70)}` : "No vehicle to refuel"),
       row('data-a="rob"', "emoji/1f52b.png", "Rob the Store", "Adults only (18+) · a gun raises odds, worse sentence if caught"),
@@ -356,32 +453,72 @@
     sList.scrollTop = 0;
   }
 
+  function renderShop(cat) {
+    if (typeof sList === "undefined" || !sList) return;
+    const d = S(); if (!d) return;
+    const isAdult = cat === "adult";
+    if (typeof sTitle !== "undefined") sTitle.textContent = isAdult ? "ADULT SHOP" : "SNACKS & DRINKS";
+    if (typeof sSub !== "undefined") sSub.style.display = "none";
+    if (typeof sBack !== "undefined") {
+      sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "‹";
+      sBack.onclick = () => { try { if (typeof play === "function") play("back"); } catch {} open(); };
+    }
+    const U = window.FL_CAREER_UI;
+    const sec = U ? U.sec : (t) => `<div class="sec">${t}</div>`;
+    const row = U ? U.row : (a, ic, t, sub) => `<div class="row" ${a}><img src="${ic}" alt=""><div class="t"><b>${t}</b><span>${sub || ""}</span></div></div>`;
+    const cats = isAdult ? ["cigarettes", "vapes", "alcohol"] : ["snacks", "drinks"];
+    let h = isAdult ? `<div class="cax-meta" style="margin-bottom:4px">Adults only (${legalAge()}+ in ${esc(state.country || "your country")}) · nicotine ${d.addiction.nicotine} · alcohol ${d.addiction.alcohol}</div>` : `<div class="cax-meta" style="margin-bottom:4px">QuickStop shelves · nicotine ${d.addiction.nicotine} · alcohol ${d.addiction.alcohol}</div>`;
+    for (const c of cats) {
+      const list = ITEMS.filter((it) => it.cat === c);
+      if (!list.length) continue;
+      h += sec(`${CAT_LABEL[c]} · ${list.length}`);
+      for (const it of list) h += row(`data-item="${esc(it.id)}"`, esc(it.img), `${esc(it.name)} · ${money(it.price)}`, esc(effectText(it)));
+    }
+    sList.innerHTML = h;
+    sList.querySelectorAll("[data-item]").forEach((el) => (el.onclick = () => {
+      try { if (typeof play === "function") play("choice"); } catch {}
+      buyItem(el.dataset.item, cat);
+    }));
+    sList.scrollTop = 0;
+  }
+  function openSnackShop() { renderShop("snacks"); }
+  function openAdultShop() {
+    if (typeof state !== "undefined" && Number(state.age) < legalAge()) {
+      if (typeof notice === "function") notice("Too young", `You must be ${legalAge()} to buy cigarettes, vapes or alcohol.`, open, !0);
+      return;
+    }
+    renderShop("adult");
+  }
+  function buyItem(id, from) {
+    if (typeof state === "undefined") return;
+    const d = S(); if (!d) return;
+    const it = ITEM_BY_ID[id]; if (!it) return;
+    const shop = from || (isAdultItem(it) ? "adult" : "snacks");
+    const back = () => renderShop(shop);
+    if (isAdultItem(it) && Number(state.age) < legalAge()) {
+      if (typeof notice === "function") notice("Too young", `You must be ${legalAge()} to buy cigarettes, vapes or alcohol.`, back, !0);
+      return;
+    }
+    if ((Number(state.money) || 0) < it.price) {
+      if (typeof notice === "function") notice("No money", `You need ${money(it.price)}.`, back, !0);
+      return;
+    }
+    state.money = Math.max(0, (Number(state.money) || 0) - it.price);
+    for (const k of STAT_ORDER) if (Number(it.stats && it.stats[k])) addStat(k, Number(it.stats[k]));
+    if (it.nicotine) d.addiction.nicotine += it.nicotine;
+    if (it.alcohol) d.addiction.alcohol += it.alcohol;
+    d.visits[d.storeName] = (d.visits[d.storeName] || 0) + 1;
+    const clerk = syncClerk(d);
+    const rel = Math.round(Number(clerk.rel) || 0);
+    if (typeof renderStats === "function") renderStats();
+    if (typeof say === "function") say(`I bought ${it.name} at the store.`);
+    const extra = it.nicotine ? `<br>Nicotine ${d.addiction.nicotine}` : it.alcohol ? `<br>Alcohol ${d.addiction.alcohol}` : "";
+    if (typeof notice === "function") notice("Purchase", `<b>${esc(it.name)}</b> · ${money(it.price)}<br>${esc(effectText(it))}${extra}<br>Bond ${rel}/100`, back, !1);
+    else back();
+  }
   function action(a, d) {
-    if (a === "snacks") {
-      const n = ri(1, 3), got = [];
-      let h = 0, happy = 0, sick = false, cost = 0;
-      for (let i = 0; i < n; i++) { const s = pick(SNACKS); cost += s[1]; h += s[2]; happy += s[3]; if (Math.random() < s[4]) sick = true; got.push(s[0]); }
-      if ((state.money || 0) < cost) { if (typeof notice === "function") notice("No money", `You need ${money(cost)}.`, open, !0); return; }
-      state.money -= cost; state.stats.Health = Math.max(0, Math.min(100, (state.stats.Health || 50) + h - (sick ? 8 : 0))); state.stats.Happiness = Math.max(0, Math.min(100, (state.stats.Happiness || 50) + happy));
-      d.visits[d.storeName] = (d.visits[d.storeName] || 0) + 1;
-      if (typeof renderStats === "function") renderStats();
-      if (typeof say === "function") say(`I bought ${got.join(", ")} at the store.`);
-      if (typeof notice === "function") notice(sick ? "Food Poisoning" : "Store Run", `You bought: ${esc(got.join(", "))}.${sick ? "<br><br>Something did not agree with you. You feel sick." : ""}`, open, sick);
-      return;
-    }
-    if (a === "adult") {
-      if (state.age < legalAge()) { if (typeof notice === "function") notice("Too young", `You must be ${legalAge()} to buy cigarettes, vapes or alcohol.`, open, !0); return; }
-      const item = pick(ADULT), cost = item[1];
-      if ((state.money || 0) < cost) { if (typeof notice === "function") notice("No money", `You need ${money(cost)}.`, open, !0); return; }
-      state.money -= cost;
-      if (/Cigarettes|Vape/.test(item[0])) d.addiction.nicotine += item[2]; else d.addiction.alcohol += item[2];
-      state.stats.Health = Math.max(0, (state.stats.Health || 50) - (item[2] >= 3 ? 2 : 1));
-      d.visits[d.storeName] = (d.visits[d.storeName] || 0) + 1;
-      if (typeof renderStats === "function") renderStats();
-      if (typeof say === "function") say(`I bought ${item[0]} at the store.`);
-      if (typeof notice === "function") notice("Purchase", `You bought ${esc(item[0])}.<br><br>Addiction: nicotine ${d.addiction.nicotine}, alcohol ${d.addiction.alcohol}.`, open, !1);
-      return;
-    }
+    if (a === "snacks") { openSnackShop(); return; }
+    if (a === "adult") { openAdultShop(); return; }
     if (a === "lottery") {
       const cost = 5;
       if ((state.money || 0) < cost) { if (typeof notice === "function") notice("No money", "You need $5.", open, !0); return; }
@@ -462,5 +599,5 @@
     }
   }
   boot();
-  window.FL_STORES = { open, state: S, snacks: SNACKS, adult: ADULT, legalAge, events: EVENTS, eventById, forceEvent, chooseEvent, isFamous, processTabs };
+  window.FL_STORES = { open, state: S, items: ITEMS, itemById: ITEM_BY_ID, snacks: ITEMS.filter((it) => it.cat === "snacks" || it.cat === "drinks"), adult: ITEMS.filter(isAdultItem), openSnackShop, openAdultShop, buyItem, effectText, legalAge, events: EVENTS, eventById, forceEvent, chooseEvent, isFamous, processTabs };
 })();

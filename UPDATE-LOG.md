@@ -10,6 +10,9 @@ Game Dev research now changes real stats, games take years with a progress bar, 
 + CHANGE: Bumped content pack and core script versions and rebuilt i18n files.
 + FIX: Stores & Gas fuel display now matches the gas action for vehicles without a fuel value, tab payments refresh the money bar, and malformed store saves are repaired on open.
 + FIX: Removed remaining helper lines on Astronaut public appearances and records, Magic targets/expelled coven/Tome, and Restaurant empty venues.
++ NEW: Stores & Gas now sells individual items from the new sprite art: 20 snacks, 40 drinks, 12 cigarette packs and 12 alcoholic drinks (plus vape and whiskey). Buy Snacks & Drinks opens a picker grouped into Snacks and Drinks; the adult card opens a picker for Cigarettes, Vapes and Alcohol with the existing age gate.
++ CHANGE: Every item has its own stat gains and penalties. The shelf and the purchase notice list the exact changes to Health, Happiness, Smarts and Looks; cigarettes and vapes raise nicotine, alcohol raises alcohol addiction. Buying updates money, stats, visits and clerk relationship and returns to the shelf.
++ NEW: Money amounts now use short suffixes: $1K, $1.5M, $2B, $3.4T and higher (Qa, Qi, Sx, ...) instead of long digit strings. Amounts under $1K keep cents and separators, and negative values and local currencies keep the sign and symbol.
 
 NaBlooLife · December 28, 2026 (Boxing fixes, new careers, crime, family, social, spy and banking)
 

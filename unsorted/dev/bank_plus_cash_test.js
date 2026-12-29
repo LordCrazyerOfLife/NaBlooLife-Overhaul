@@ -56,6 +56,8 @@ async function ready(g, ms = 30000) {
   await wait(150);
   ev("var r=document.querySelector('[data-a=\\\"snacks\\\"]'); if(r) r.click(); true");
   await wait(150);
+  ev("var it=document.querySelector('[data-item=\\\"chips\\\"]'); if(it) it.click(); true");
+  await wait(150);
   ok(ev("state.cash < 500 && state.cash >= 0"), "cash purchase (store snacks) spends from cash: cash=" + ev("state.cash"));
   ok(ev("FL_BANK_PLUS.bank() === 0"), "cash purchase does not touch a bank balance");
   clearUi();
