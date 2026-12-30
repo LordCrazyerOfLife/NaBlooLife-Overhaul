@@ -102,7 +102,6 @@
       id: "2026-12-25-android-launcher-mod-loader-and-performance", date: "2026-12-25", title: "Android launcher, mod loader and smoother minigames", icon: "emoji/1f4f1.png",
       items: [
         "NEW: Android launcher (app version 2.1.0). It loads from nabloolife.com/launcher, keeps a cached copy and a packaged fallback, checks for updates and still opens when you are offline.",
-        "NEW: Weapon mods editor (weapon-mod-editor.html) and weapon-mods.js to place attachments on weapon images with anchors and masks.",
         "FIX: Mod Loader switches that use several flags now work. Family Pack, Military Expanded and Extended Hairstyles can be turned on and off again.",
         "CHANGE: Mod from a file now has a visible Choose a .js file button, with no file type filter that hides .js files on Android or iOS.",
         "CHANGE: Smoother minigames. Football penalty, basketball shot, drift, track, horse racing and the shooter now reuse cached sprites and backgrounds, lower resolution on weaker devices, and stop drawing while a popup is open or the tab is hidden.",

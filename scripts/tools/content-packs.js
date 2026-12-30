@@ -834,13 +834,6 @@
       src: "../mod/content-packs/smart-ui.js?v=4",
       desc: "Global search from any screen (Ctrl+K or the small magnifier), remembers the scroll, tab and filters of each screen, and selects several vehicles, properties, paintings or heirlooms at once to sell or manage them with confirmation.",
     },
-    {
-      id: "weapon-attachments",
-      name: "Weapon Attachments",
-      icon: "emoji/1f527.png",
-      src: "../mod/content-packs/weapon-attachments.js?v=5",
-      desc: "Weapon attachments workbench: pick a weapon and equip compatible magazines, front grips, back grips, Glock switches, stocks and optics for each anchor. The image is assembled from weapons.json anchors and only compatible attachments are shown. Find it in Activities.",
-    },
   ];
 
   // ---------------------------------------------------------------- on/off por mod
