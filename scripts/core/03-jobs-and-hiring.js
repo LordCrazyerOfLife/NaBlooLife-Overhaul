@@ -292,7 +292,6 @@
         astronaut: "emoji/1f680.png",
         business: "emoji/1f4bc.png",
         dealer: "emoji/1f48a.png",
-        fighter: "emoji/1f94b.png",
         mafia: "emoji/1f3a9.png",
         model: "emoji/1f457.png",
         producer: "emoji/1f3b9.png",
@@ -307,7 +306,6 @@
           ["astronaut", "Astronaut", "Explore the cosmos!", (e) => "Space Agency" === e.c],
           ["business", "Business", "Start up, acquire, or lead a company!", (e) => "Own Business" === e.c],
           ["dealer", "Dealer", "Join a drug cartel!", (e) => "Cartel" === e.c, !0],
-          ["fighter", "Fighter", "Fight your way to a world title!", (e) => e.fighter, !0],
           ["mafia", "Mafia", "Join an organized crime syndicate!", (e) => "Mafia" === e.c],
           ["model", "Model", "Become a famous supermodel!", (e) => "Modeling Agency" === e.c],
           [

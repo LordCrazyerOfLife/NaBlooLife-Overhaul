@@ -1,253 +1,1999 @@
 {
- "version": 1,
- "updated": "2026-12-29T21:00:00",
- "source": "NO TOCAR - ASSETS/weapons (6).json",
- "notes": "Referencias movidas en anchor-check. moved: placements exactos movidos por el usuario (weapon -> attachment -> x,y,size,scale). localRefs: mediana por arma+tipo (dx,dy de punto de ancla y factor de escala) para aplicar a los demas accesorios de esa arma. globalRefs: mediana por tipo+kind+subtipo para armas sin movimientos propios.",
+ "version": 2,
+ "updated": "2026-12-30T14:59:38",
+ "source": "NO TOCAR - ASSETS/weapons-moved.json",
+ "notes": "Referencias movidas en anchor-check. moved: placements exactos movidos por el usuario. localRefs: mediana por arma+tipo (dx,dy de punto de ancla y factor de escala) para aplicar a los demas accesorios de esa arma. globalRefs: mediana por tipo+kind+subtipo para armas sin movimientos propios de ese kind.",
  "moved": {
-  "aims-74": {
+  "akm": {
+   "ak-mag-30-steel": {
+    "x": 93.5,
+    "y": 37,
+    "size": [
+     69,
+     123
+    ],
+    "scale": 0.5162675634658359
+   },
+   "ak-drum-windowed-compact": {
+    "x": 72.7,
+    "y": 22.2,
+    "size": [
+     88,
+     160
+    ],
+    "scale": 0.6758909153280002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 64.7,
+    "y": 22.2,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 60.4,
+    "y": 21.4,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "akms": {
+   "ak-drum-windowed-compact": {
+    "x": 69.5,
+    "y": 19.8,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 64.7,
+    "y": 15,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 56.4,
+    "y": 22.2,
+    "size": [
+     120,
+     199
+    ],
+    "scale": 0.7346640384000002
+   }
+  },
+  "aks-74u": {
+   "ak-drum-windowed-standard": {
+    "x": 66.1,
+    "y": 22.4,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 57,
+    "y": 22.4,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-74": {
+   "ak-drum-windowed-compact": {
+    "x": 69.9,
+    "y": 25.2,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 64.3,
+    "y": 26,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 58.4,
+    "y": 26,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-74m": {
+   "ak-drum-windowed-compact": {
+    "x": 70.3,
+    "y": 20.4,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 68.7,
+    "y": 20.4,
+    "size": [
+     93,
+     159
+    ],
+    "scale": 0.6298560000000001
+   },
+   "ak-drum-windowed-large": {
+    "x": 60.4,
+    "y": 21.2,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-101": {
+   "ak-drum-polymer": {
+    "x": 87.4,
+    "y": 88.4,
+    "size": [
+     64,
+     80
+    ],
+    "scale": 0.34
+   },
    "ak-drum-ribbed-black-compact": {
-    "x": 61.3,
-    "y": 18.2,
+    "x": 71.9,
+    "y": 21.2,
+    "size": [
+     86,
+     156
+    ],
+    "scale": 0.66
+   },
+   "ak-drum-gunmetal-standard": {
+    "x": 64.9,
+    "y": 18,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 61.2,
+    "y": 20.4,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-103": {
+   "ak-drum-ribbed-black-compact": {
+    "x": 75.7,
+    "y": 17.2,
+    "size": [
+     86,
+     156
+    ],
+    "scale": 0.66
+   },
+   "ak-drum-windowed-compact": {
+    "x": 74.9,
+    "y": 18.8,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-ribbed-black-standard": {
+    "x": 68.7,
+    "y": 18.8,
+    "size": [
+     100,
+     173
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-ribbed-black-large": {
+    "x": 66.1,
+    "y": 24.4,
+    "size": [
+     108,
+     179
+    ],
+    "scale": 0.66
+   },
+   "ak-drum-windowed-large": {
+    "x": 61.8,
+    "y": 20.4,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-74n": {
+   "ak-drum-windowed-compact": {
+    "x": 74.1,
+    "y": 24.2,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 69.3,
+    "y": 29.8,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 62.6,
+    "y": 29,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-74m3": {
+   "ak-mag-20-steel": {
+    "x": 110.5,
+    "y": 64.6,
+    "size": [
+     44,
+     69
+    ],
+    "scale": 0.4570560000000001
+   },
+   "ak-mag-40-steel": {
+    "x": 104.7,
+    "y": 52.6,
+    "size": [
+     71,
+     129
+    ],
+    "scale": 0.4968000000000001
+   },
+   "ak-mag-20-bakelite": {
+    "x": 105.2,
+    "y": 65.6,
+    "size": [
+     47,
+     75
+    ],
+    "scale": 0.4968000000000001
+   },
+   "ak-mag-30-bakelite": {
+    "x": 103.7,
+    "y": 63,
+    "size": [
+     65,
+     120
+    ],
+    "scale": 0.4968000000000001
+   },
+   "ak-mag-40-bakelite": {
+    "x": 107.2,
+    "y": 61.3,
+    "size": [
+     70,
+     128
+    ],
+    "scale": 0.49362048000000014
+   },
+   "ak-drum-windowed-compact": {
+    "x": 79.3,
+    "y": 50,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 80.1,
+    "y": 50.8,
+    "size": [
+     93,
+     159
+    ],
+    "scale": 0.6298560000000001
+   },
+   "ak-drum-windowed-large": {
+    "x": 73.4,
+    "y": 58,
+    "size": [
+     103,
+     171
+    ],
+    "scale": 0.6298560000000001
+   }
+  },
+  "ak-74m-km-ak": {
+   "ak-mag-20-steel": {
+    "x": 109.7,
+    "y": 55.4,
+    "size": [
+     43,
+     66
+    ],
+    "scale": 0.43978347998941575
+   },
+   "ak-mag-30-steel": {
+    "x": 106.5,
+    "y": 50.8,
+    "size": [
+     61,
+     109
+    ],
+    "scale": 0.4570560000000001
+   },
+   "ak-mag-40-steel": {
+    "x": 106.3,
+    "y": 53,
+    "size": [
+     65,
+     118
+    ],
+    "scale": 0.4570560000000001
+   },
+   "ak-mag-20-polymer": {
+    "x": 105.8,
+    "y": 54.3,
+    "size": [
+     43,
+     69
+    ],
+    "scale": 0.4570560000000001
+   },
+   "ak-mag-30-polymer": {
+    "x": 108.7,
+    "y": 56,
+    "size": [
+     55,
+     102
+    ],
+    "scale": 0.4232
+   },
+   "ak-mag-40-polymer": {
+    "x": 106.6,
+    "y": 44.2,
+    "size": [
+     65,
+     119
+    ],
+    "scale": 0.4570560000000001
+   },
+   "ak-mag-20-bakelite": {
+    "x": 108.4,
+    "y": 55.6,
+    "size": [
+     40,
+     63
+    ],
+    "scale": 0.4178003742720002
+   },
+   "ak-mag-30-bakelite": {
+    "x": 110.1,
+    "y": 58.6,
+    "size": [
+     55,
+     102
+    ],
+    "scale": 0.4232
+   },
+   "ak-mag-40-bakelite": {
+    "x": 107.2,
+    "y": 55.3,
+    "size": [
+     65,
+     119
+    ],
+    "scale": 0.4570560000000001
+   },
+   "ak-drum-windowed-compact": {
+    "x": 82.5,
+    "y": 37.6,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 82.5,
+    "y": 37.6,
+    "size": [
+     92,
+     158
+    ],
+    "scale": 0.6258249216000001
+   },
+   "ak-drum-windowed-large": {
+    "x": 74.2,
+    "y": 40.8,
+    "size": [
+     101,
+     167
+    ],
+    "scale": 0.617839996392309
+   }
+  },
+  "type-56": {
+   "ak-drum-windowed-compact": {
+    "x": 60.1,
+    "y": 12.6,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 52.9,
+    "y": 10.2,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 45.4,
+    "y": 11,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "mpi-km": {
+   "ak-drum-windowed-compact": {
+    "x": 58.1,
+    "y": 10,
+    "size": [
+     88,
+     160
+    ],
+    "scale": 0.6758909153280002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 50.1,
+    "y": 10,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 44.2,
+    "y": 10.8,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-108": {
+   "ak-drum-windowed-compact": {
+    "x": 56.3,
+    "y": 9.2,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 49.9,
+    "y": 10,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 46.4,
+    "y": 9.2,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-109": {
+   "ak-drum-windowed-compact": {
+    "x": 57.1,
+    "y": 10,
+    "size": [
+     88,
+     160
+    ],
+    "scale": 0.6758909153280002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 48.3,
+    "y": 8.4,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 41.6,
+    "y": 12.4,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-202": {
+   "ak-drum-windowed-compact": {
+    "x": 54.1,
+    "y": 24.4,
+    "size": [
+     88,
+     160
+    ],
+    "scale": 0.6758909153280002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 54.1,
+    "y": 8.4,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 46.6,
+    "y": 10,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-203": {
+   "ak-drum-ribbed-black-standard": {
+    "x": 50.9,
+    "y": 12.4,
+    "size": [
+     100,
+     173
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 46.7,
+    "y": 6,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 48.8,
+    "y": 10.8,
+    "size": [
+     110,
+     182
+    ],
+    "scale": 0.6715652134699011
+   }
+  },
+  "ak-12": {
+   "ak-drum-windowed-compact": {
+    "x": 62.9,
+    "y": 15.8,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 54.9,
+    "y": 21.4,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 52.2,
+    "y": 17.4,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "rpk": {
+   "ak-mag-40-bakelite": {
+    "x": 75.2,
+    "y": 21.3,
+    "size": [
+     76,
+     140
+    ],
+    "scale": 0.5365440000000001
+   },
+   "ak-drum-windowed-compact": {
+    "x": 48.9,
+    "y": 12.4,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 42.5,
+    "y": 6.8,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 35.8,
+    "y": 11.6,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "rpk-74": {
+   "ak-drum-windowed-compact": {
+    "x": 49.7,
+    "y": 7.6,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 44.1,
+    "y": 11.6,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 36.6,
+    "y": 15.6,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "aims-74": {
+   "ak-mag-30-steel": {
+    "x": 87.9,
+    "y": 27,
+    "size": [
+     67,
+     119
+    ],
+    "scale": 0.5
+   },
+   "ak-drum-ribbed-black-compact": {
+    "x": 63.7,
+    "y": 11.8,
+    "size": [
+     86,
+     157
+    ],
+    "scale": 0.6629966860486302
+   }
+  },
+  "type-56-1": {
+   "ak-drum-windowed-compact": {
+    "x": 56.5,
+    "y": 9.6,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 53.3,
+    "y": 14.4,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 47.4,
+    "y": 10.4,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-104": {
+   "ak-drum-windowed-compact": {
+    "x": 58.3,
+    "y": 12.6,
     "size": [
      87,
      159
     ],
-    "scale": 0.6716
+    "scale": 0.6715652134699011
+   },
+   "ak-drum-ribbed-black-standard": {
+    "x": 54.5,
+    "y": 10.2,
+    "size": [
+     99,
+     172
+    ],
+    "scale": 0.6758909153280002
    },
    "ak-drum-ribbed-black-large": {
-    "x": 61.5,
-    "y": 10.6,
+    "x": 51.1,
+    "y": 16.6,
+    "size": [
+     103,
+     171
+    ],
+    "scale": 0.6298560000000001
+   }
+  },
+  "ak-15": {
+   "ak-drum-windowed-compact": {
+    "x": 61.9,
+    "y": 17.2,
     "size": [
      81,
-     134
+     148
     ],
-    "scale": 0.4936
+    "scale": 0.6258249216000001
+   },
+   "ak-drum-windowed-standard": {
+    "x": 53.9,
+    "y": 18,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 48.8,
+    "y": 14.8,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-19": {
+   "ak-mag-20-steel": {
+    "x": 81.3,
+    "y": 47,
+    "size": [
+     56,
+     87
+    ],
+    "scale": 0.5757589278720002
+   },
+   "ak-mag-30-steel": {
+    "x": 85.3,
+    "y": 34.4,
+    "size": [
+     72,
+     129
+    ],
+    "scale": 0.54
+   },
+   "ak-mag-40-steel": {
+    "x": 85.1,
+    "y": 40.6,
+    "size": [
+     77,
+     139
+    ],
+    "scale": 0.536544
+   },
+   "ak-mag-20-polymer": {
+    "x": 82.2,
+    "y": 39.5,
+    "size": [
+     54,
+     87
+    ],
+    "scale": 0.5794675200000002
+   },
+   "ak-mag-30-polymer": {
+    "x": 83.5,
+    "y": 24.4,
+    "size": [
+     70,
+     130
+    ],
+    "scale": 0.54
+   },
+   "ak-mag-40-polymer": {
+    "x": 84.6,
+    "y": 39,
+    "size": [
+     77,
+     141
+    ],
+    "scale": 0.54
+   },
+   "ak-mag-20-bakelite": {
+    "x": 83.2,
+    "y": 48,
+    "size": [
+     55,
+     87
+    ],
+    "scale": 0.5794675200000002
+   },
+   "ak-mag-30-bakelite": {
+    "x": 83.3,
+    "y": 44.6,
+    "size": [
+     65,
+     120
+    ],
+    "scale": 0.5
+   },
+   "ak-mag-40-bakelite": {
+    "x": 85.2,
+    "y": 34.1,
+    "size": [
+     77,
+     140
+    ],
+    "scale": 0.54
+   },
+   "ak-drum-ribbed-black-compact": {
+    "x": 60.5,
+    "y": 26.8,
+    "size": [
+     96,
+     174
+    ],
+    "scale": 0.7346640384000002
+   },
+   "ak-drum-ribbed-black-standard": {
+    "x": 55.9,
+    "y": 22,
+    "size": [
+     108,
+     187
+    ],
+    "scale": 0.7346640384000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 54.1,
+    "y": 35.6,
+    "size": [
+     99,
+     171
+    ],
+    "scale": 0.6758909153280002
    },
    "ak-drum-tan-large": {
-    "x": 63.4,
-    "y": 16.2,
+    "x": 50.4,
+    "y": 36.4,
     "size": [
-     82,
-     136
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "aks-74un": {
+   "ak-mag-20-steel": {
+    "x": 88.5,
+    "y": 55.6,
+    "size": [
+     41,
+     63
+    ],
+    "scale": 0.42049152000000006
+   },
+   "ak-mag-30-steel": {
+    "x": 84.5,
+    "y": 47,
+    "size": [
+     62,
+     109
+    ],
+    "scale": 0.46
+   },
+   "ak-mag-40-steel": {
+    "x": 84.3,
+    "y": 44.4,
+    "size": [
+     65,
+     118
+    ],
+    "scale": 0.4570560000000001
+   },
+   "ak-mag-40-polymer": {
+    "x": 82.2,
+    "y": 32.4,
+    "size": [
+     65,
+     119
+    ],
+    "scale": 0.4570560000000001
+   },
+   "ak-mag-20-bakelite": {
+    "x": 85.6,
+    "y": 48.6,
+    "size": [
+     43,
+     69
+    ],
+    "scale": 0.4570560000000001
+   },
+   "ak-drum-windowed-compact": {
+    "x": 57.3,
+    "y": 33,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 53.3,
+    "y": 26.6,
+    "size": [
+     99,
+     170
+    ],
+    "scale": 0.6715652134699011
+   },
+   "ak-drum-windowed-large": {
+    "x": 53.8,
+    "y": 27.4,
+    "size": [
+     103,
+     171
+    ],
+    "scale": 0.6298560000000001
+   }
+  },
+  "ak-200": {
+   "ak-drum-gunmetal-compact": {
+    "x": 61.1,
+    "y": 12.6,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 53.7,
+    "y": 15.8,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 47.8,
+    "y": 22.2,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "vepr": {
+   "ak-mag-20-steel": {
+    "x": 93.1,
+    "y": 35,
+    "size": [
+     52,
+     81
+    ],
+    "scale": 0.5365440000000001
+   },
+   "ak-mag-30-steel": {
+    "x": 89.1,
+    "y": 31.2,
+    "size": [
+     72,
+     128
+    ],
+    "scale": 0.536544
+   },
+   "ak-mag-40-steel": {
+    "x": 91.3,
+    "y": 28.6,
+    "size": [
+     77,
+     140
+    ],
+    "scale": 0.54
+   },
+   "ak-mag-20-polymer": {
+    "x": 92.4,
+    "y": 36.3,
+    "size": [
+     50,
+     80
+    ],
+    "scale": 0.5365440000000001
+   },
+   "ak-mag-30-polymer": {
+    "x": 91.3,
+    "y": 33.2,
+    "size": [
+     70,
+     130
+    ],
+    "scale": 0.54
+   },
+   "ak-mag-40-polymer": {
+    "x": 91.6,
+    "y": 28.6,
+    "size": [
+     77,
+     141
+    ],
+    "scale": 0.54
+   },
+   "ak-mag-20-bakelite": {
+    "x": 91.8,
+    "y": 37.6,
+    "size": [
+     51,
+     81
+    ],
+    "scale": 0.5365440000000001
+   },
+   "ak-mag-30-bakelite": {
+    "x": 91.1,
+    "y": 32.6,
+    "size": [
+     70,
+     130
+    ],
+    "scale": 0.54
+   },
+   "ak-mag-40-bakelite": {
+    "x": 89.8,
+    "y": 38.1,
+    "size": [
+     77,
+     140
+    ],
+    "scale": 0.54
+   }
+  },
+  "ak-205": {
+   "ak-drum-ribbed-black-compact": {
+    "x": 56.5,
+    "y": 12.8,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 52.5,
+    "y": 13.6,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 47.4,
+    "y": 14.4,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ar-m1": {
+   "ak-drum-windowed-compact": {
+    "x": 54.1,
+    "y": 13,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 48.5,
+    "y": 11.4,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 40.2,
+    "y": 11.4,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "akmn": {
+   "ak-drum-windowed-compact": {
+    "x": 58.9,
+    "y": 14.4,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 54.1,
+    "y": 12,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 45.8,
+    "y": 12,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-47-type-3": {
+   "ak-drum-windowed-compact": {
+    "x": 58.5,
+    "y": 9,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-ribbed-black-standard": {
+    "x": 54.7,
+    "y": 13.8,
+    "size": [
+     100,
+     173
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 52.1,
+    "y": 14.6,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 47.8,
+    "y": 19.4,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-107": {
+   "ak-drum-ribbed-black-compact": {
+    "x": 58.1,
+    "y": 13.2,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 54.1,
+    "y": 18,
+    "size": [
+     93,
+     159
+    ],
+    "scale": 0.6298560000000001
+   },
+   "ak-drum-windowed-large": {
+    "x": 51.4,
+    "y": 12.4,
+    "size": [
+     103,
+     171
+    ],
+    "scale": 0.6298560000000001
+   }
+  },
+  "wz-88-tantal": {
+   "ak-drum-windowed-compact": {
+    "x": 56.1,
+    "y": 11.8,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 48.1,
+    "y": 13.4,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 45.4,
+    "y": 10.2,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-12-2012": {
+   "ak-drum-windowed-compact": {
+    "x": 58.9,
+    "y": 10.4,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 50.9,
+    "y": 12,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 47.4,
+    "y": 8.8,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "pp-19-01-vityaz": {
+   "ak-drum-windowed-compact": {
+    "x": 59.7,
+    "y": 18.8,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 53.3,
+    "y": 21.2,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 49.8,
+    "y": 16.4,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "saiga-12": {
+   "ak-mag-20-steel": {
+    "x": 77.5,
+    "y": 34.4,
+    "size": [
+     55,
+     86
+    ],
+    "scale": 0.5684127966809244
+   },
+   "ak-mag-30-steel": {
+    "x": 80.7,
+    "y": 33,
+    "size": [
+     72,
+     128
+    ],
+    "scale": 0.5365440000000001
+   },
+   "ak-mag-40-steel": {
+    "x": 82.1,
+    "y": 36,
+    "size": [
+     77,
+     140
+    ],
+    "scale": 0.54
+   },
+   "ak-mag-20-polymer": {
+    "x": 84.8,
+    "y": 41.3,
+    "size": [
+     43,
+     69
+    ],
+    "scale": 0.46
+   },
+   "ak-mag-30-polymer": {
+    "x": 82.1,
+    "y": 41.4,
+    "size": [
+     64,
+     120
+    ],
+    "scale": 0.5
+   },
+   "ak-mag-40-polymer": {
+    "x": 79.2,
+    "y": 30.4,
+    "size": [
+     77,
+     141
+    ],
+    "scale": 0.54
+   },
+   "ak-mag-20-bakelite": {
+    "x": 82.6,
+    "y": 37,
+    "size": [
+     44,
+     69
+    ],
+    "scale": 0.46
+   },
+   "ak-mag-30-bakelite": {
+    "x": 78.7,
+    "y": 40.8,
+    "size": [
+     65,
+     120
     ],
     "scale": 0.5
    }
   },
-  "m16a1": {
-   "ar-mag-20-metal": {
-    "x": 114.7,
-    "y": 54.6,
+  "ak-103-1": {
+   "ak-drum-windowed-compact": {
+    "x": 57.5,
+    "y": 19.2,
     "size": [
-     35,
-     67
+     87,
+     159
     ],
-    "scale": 0.414
+    "scale": 0.6715652134699011
    },
-   "ar-mag-30-metal": {
-    "x": 111.7,
-    "y": 51.9,
+   "ak-drum-windowed-standard": {
+    "x": 51.1,
+    "y": 22.4,
     "size": [
-     38,
-     88
+     100,
+     172
     ],
-    "scale": 0.3978
+    "scale": 0.6802444800000002
    },
-   "ar-mag-40-metal": {
-    "x": 111.4,
-    "y": 53.6,
+   "ak-drum-windowed-large": {
+    "x": 50.8,
+    "y": 20.8,
     "size": [
-     41,
-     105
+     110,
+     182
     ],
-    "scale": 0.4147
-   },
-   "ar-drum-metal": {
-    "x": 100.4,
-    "y": 53.3,
+    "scale": 0.67
+   }
+  },
+  "ak-308": {
+   "ak-mag-20-steel": {
+    "x": 88.9,
+    "y": 61,
     "size": [
-     62,
-     95
+     52,
+     81
     ],
-    "scale": 0.3809
+    "scale": 0.5365440000000001
    },
-   "ar-mag-20-polymer": {
-    "x": 113.3,
-    "y": 51.8,
-    "size": [
-     37,
-     68
-    ],
-    "scale": 0.4114
-   },
-   "ar-mag-30-polymer": {
-    "x": 116.6,
-    "y": 55.4,
-    "size": [
-     36,
-     83
-    ],
-    "scale": 0.366
-   },
-   "ar-mag-40-polymer": {
-    "x": 112.1,
-    "y": 55.7,
-    "size": [
-     41,
-     106
-    ],
-    "scale": 0.4147
-   },
-   "ar-drum-polymer": {
-    "x": 101.8,
-    "y": 54.0,
-    "size": [
-     62,
-     95
-    ],
-    "scale": 0.3809
-   },
-   "ar-mag-20-fde": {
-    "x": 114.0,
-    "y": 56.7,
-    "size": [
-     38,
-     67
-    ],
-    "scale": 0.4087
-   },
-   "ar-mag-30-fde": {
-    "x": 115.9,
-    "y": 53.3,
-    "size": [
-     36,
-     83
-    ],
-    "scale": 0.366
-   },
-   "ar-mag-40-fde": {
-    "x": 112.1,
-    "y": 46.6,
-    "size": [
-     41,
-     106
-    ],
-    "scale": 0.4147
-   },
-   "ar-drum-fde": {
-    "x": 97.6,
-    "y": 51.9,
+   "ak-mag-30-steel": {
+    "x": 90.5,
+    "y": 64.4,
     "size": [
      67,
-     103
+     119
     ],
-    "scale": 0.414
+    "scale": 0.5
+   },
+   "ak-mag-40-steel": {
+    "x": 87.1,
+    "y": 49.8,
+    "size": [
+     77,
+     140
+    ],
+    "scale": 0.54
+   },
+   "ak-mag-20-polymer": {
+    "x": 85.8,
+    "y": 58.3,
+    "size": [
+     50,
+     80
+    ],
+    "scale": 0.5365440000000001
+   },
+   "ak-mag-30-polymer": {
+    "x": 88.7,
+    "y": 62.4,
+    "size": [
+     69,
+     128
+    ],
+    "scale": 0.5331101184000001
+   },
+   "ak-mag-40-polymer": {
+    "x": 89,
+    "y": 65,
+    "size": [
+     71,
+     130
+    ],
+    "scale": 0.4968000000000001
+   },
+   "ak-mag-20-bakelite": {
+    "x": 89.2,
+    "y": 62.8,
+    "size": [
+     47,
+     75
+    ],
+    "scale": 0.4968000000000001
+   },
+   "ak-mag-30-bakelite": {
+    "x": 88.5,
+    "y": 60.2,
+    "size": [
+     65,
+     120
+    ],
+    "scale": 0.5
+   },
+   "ak-mag-40-bakelite": {
+    "x": 88.8,
+    "y": 64.1,
+    "size": [
+     71,
+     129
+    ],
+    "scale": 0.4968000000000001
+   },
+   "ak-drum-ribbed-black-compact": {
+    "x": 69.7,
+    "y": 42.4,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-compact": {
+    "x": 65.7,
+    "y": 41.6,
+    "size": [
+     88,
+     160
+    ],
+    "scale": 0.6758909153280002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 61.7,
+    "y": 42.4,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 57.4,
+    "y": 48,
+    "size": [
+     103,
+     171
+    ],
+    "scale": 0.6298560000000001
+   }
+  },
+  "mpi-ak-74n": {
+   "ak-drum-windowed-compact": {
+    "x": 51.9,
+    "y": 8,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 47.1,
+    "y": 5.6,
+    "size": [
+     101,
+     175
+    ],
+    "scale": 0.69
+   },
+   "ak-drum-windowed-large": {
+    "x": 42,
+    "y": 7.2,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ak-201": {
+   "ak-drum-tan-compact": {
+    "x": 60.9,
+    "y": 20.6,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 52.1,
+    "y": 17.4,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 48.6,
+    "y": 22.2,
+    "size": [
+     103,
+     171
+    ],
+    "scale": 0.6298560000000001
+   }
+  },
+  "akmsn": {
+   "ak-drum-windowed-compact": {
+    "x": 56.1,
+    "y": 9.2,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 48.9,
+    "y": 7.6,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 44.6,
+    "y": 10,
+    "size": [
+     111,
+     183
+    ],
+    "scale": 0.6758909153280002
+   }
+  },
+  "zastava-m70": {
+   "ak-drum-windowed-compact": {
+    "x": 59.1,
+    "y": 16.2,
+    "size": [
+     88,
+     161
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 51.1,
+    "y": 15.4,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 49.2,
+    "y": 13.8,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "ar-m1f": {
+   "ak-drum-windowed-compact": {
+    "x": 56.3,
+    "y": 13.2,
+    "size": [
+     88,
+     160
+    ],
+    "scale": 0.6758909153280002
+   },
+   "ak-drum-windowed-standard": {
+    "x": 49.9,
+    "y": 10.8,
+    "size": [
+     100,
+     172
+    ],
+    "scale": 0.6802444800000002
+   },
+   "ak-drum-windowed-large": {
+    "x": 42.4,
+    "y": 10,
+    "size": [
+     112,
+     184
+    ],
+    "scale": 0.6802444800000002
+   }
+  },
+  "m16a1": {
+   "ar-backgrip-classic-black": {
+    "x": 51.7,
+    "y": 55.9,
+    "size": [
+     44,
+     50
+    ],
+    "scale": 0.245230654464
    }
   },
   "m16a2": {
-   "ar-mag-20-metal": {
-    "x": 116.8,
-    "y": 58.1,
+   "ar-frontgrip-vertical-black": {
+    "x": 239.9,
+    "y": 46.1,
     "size": [
-     32,
-     62
+     27,
+     49
     ],
-    "scale": 0.3809
-   },
-   "ar-mag-30-metal": {
-    "x": 108.9,
-    "y": 51.2,
-    "size": [
-     42,
-     96
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-metal": {
-    "x": 110.4,
-    "y": 46.6,
-    "size": [
-     44,
-     114
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-metal": {
-    "x": 99.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-polymer": {
-    "x": 114.7,
-    "y": 54.6,
-    "size": [
-     35,
-     63
-    ],
-    "scale": 0.3809
-   },
-   "ar-drum-polymer": {
-    "x": 99.7,
-    "y": 52.6,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-fde": {
-    "x": 114.0,
-    "y": 55.3,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-fde": {
-    "x": 112.4,
-    "y": 48.4,
-    "size": [
-     39,
-     90
-    ],
-    "scale": 0.3978
-   },
-   "ar-mag-40-fde": {
-    "x": 110.0,
-    "y": 52.2,
-    "size": [
-     41,
-     106
-    ],
-    "scale": 0.4147
-   },
-   "ar-drum-fde": {
-    "x": 100.2,
-    "y": 47.0,
-    "size": [
-     62,
-     95
-    ],
-    "scale": 0.3809
+    "scale": 0.24
    }
   },
   "m16a4": {
-   "ar-mag-30-metal": {
-    "x": 110.6,
+   "ar-frontgrip-vertical-black": {
+    "x": 237.5,
+    "y": 48.1,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "car-15": {
+   "ar-backgrip-classic-black": {
+    "x": 61.7,
+    "y": 73.5,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 231.1,
+    "y": 54.5,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "m4": {
+   "red-dot-mini": {
+    "x": 86.6,
+    "y": -16.5,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
+   },
+   "ar-backgrip-classic-black": {
+    "x": 56.5,
+    "y": 68.9,
+    "size": [
+     44,
+     50
+    ],
+    "scale": 0.24681024000000001
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 234.3,
+    "y": 52.9,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "m4a1": {
+   "red-dot-mini": {
+    "x": 88.2,
+    "y": -10.9,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
+   },
+   "ar-backgrip-classic-black": {
+    "x": 52.9,
+    "y": 62.5,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   }
+  },
+  "colt-ar-15-sporter": {
+   "ar-backgrip-classic-black": {
+    "x": 66.1,
+    "y": 59.1,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 255.9,
+    "y": 36.1,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "m4-mws": {
+   "ar-backgrip-classic-black": {
+    "x": 63.5,
+    "y": 73.1,
+    "size": [
+     52,
+     59
+    ],
+    "scale": 0.28973376
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 255.9,
+    "y": 59.1,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "m4a1-sopmod-block-1": {
+   "ar-backgrip-classic-black": {
+    "x": 53.9,
     "y": 51.9,
     "size": [
-     41,
-     95
+     48,
+     54
     ],
-    "scale": 0.4296
-   },
+    "scale": 0.268272
+   }
+  },
+  "m4a1-urgi": {
+   "ar-backgrip-classic-black": {
+    "x": 55.3,
+    "y": 47.1,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   }
+  },
+  "l119a1": {
    "red-dot-mini": {
-    "x": 71.6,
-    "y": -15.4,
+    "x": 85.8,
+    "y": -17.3,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
+   },
+   "ar-backgrip-classic-black": {
+    "x": 51.5,
+    "y": 65.3,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   }
+  },
+  "mk18": {
+   "ar-backgrip-classic-black": {
+    "x": 54.1,
+    "y": 44.5,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   }
+  },
+  "m16a3": {
+   "red-dot-mini": {
+    "x": 89.8,
+    "y": -12.5,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
+   },
+   "ar-backgrip-classic-black": {
+    "x": 50.7,
+    "y": 65.7,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 210.3,
+    "y": 53.5,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "m4-carbine": {
+   "red-dot-mini": {
+    "x": 89,
+    "y": -13.3,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
+   },
+   "ar-backgrip-classic-black": {
+    "x": 54.1,
+    "y": 67.5,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 222.3,
+    "y": 53.9,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "colt-model-727": {
+   "red-dot-mini": {
+    "x": 87.4,
+    "y": -12.5,
     "size": [
      49,
      41
@@ -255,7 +2001,45 @@
     "scale": 0.32
    },
    "acog-4x": {
-    "x": 62.7,
+    "x": 77.6,
+    "y": -19,
+    "size": [
+     58,
+     47
+    ],
+    "scale": 0.2790028800000001
+   },
+   "ar-backgrip-classic-black": {
+    "x": 56.5,
+    "y": 62.7,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 224.7,
+    "y": 52.1,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "colt-model-723": {
+   "red-dot-mini": {
+    "x": 95.4,
+    "y": -10.1,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
+   },
+   "acog-4x": {
+    "x": 85.6,
     "y": -16.6,
     "size": [
      54,
@@ -264,8 +2048,8 @@
     "scale": 0.26
    },
    "acog-4x-rail": {
-    "x": 59.1,
-    "y": -15.4,
+    "x": 80.8,
+    "y": -19.4,
     "size": [
      72,
      46
@@ -273,8 +2057,8 @@
     "scale": 0.25
    },
    "holo-512": {
-    "x": 72.5,
-    "y": -11.3,
+    "x": 98.8,
+    "y": -10.9,
     "size": [
      53,
      39
@@ -282,3687 +2066,26 @@
     "scale": 0.22
    },
    "holo-xps": {
-    "x": 68.6,
-    "y": -11.1,
-    "size": [
-     50,
-     39
-    ],
-    "scale": 0.22
-   },
-   "acog-4x-dmr": {
-    "x": 39.8,
-    "y": -15.2,
-    "size": [
-     78,
-     43
-    ],
-    "scale": 0.27
-   },
-   "lpvo-1-6x": {
-    "x": 41.6,
-    "y": -11.9,
-    "size": [
-     113,
-     41
-    ],
-    "scale": 0.378
-   },
-   "scope-3-9x40": {
-    "x": 41.0,
-    "y": -11.7,
-    "size": [
-     112,
-     34
-    ],
-    "scale": 0.35
-   },
-   "scope-6-24x50": {
-    "x": 42.4,
-    "y": -10.2,
-    "size": [
-     124,
-     38
-    ],
-    "scale": 0.378
-   }
-  },
-  "car-15": {
-   "ar-mag-20-metal": {
-    "x": 138.5,
-    "y": 61.6,
-    "size": [
-     38,
-     73
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 138.3,
-    "y": 56.8,
-    "size": [
-     41,
-     94
-    ],
-    "scale": 0.4269
-   },
-   "ar-mag-40-metal": {
-    "x": 134.5,
-    "y": 52.2,
-    "size": [
-     48,
-     124
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-metal": {
-    "x": 126.2,
-    "y": 60.1,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-polymer": {
-    "x": 138.3,
-    "y": 63.0,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-polymer": {
-    "x": 138.3,
-    "y": 58.0,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-polymer": {
-    "x": 134.2,
-    "y": 55.8,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-polymer": {
-    "x": 121.0,
-    "y": 54.8,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-fde": {
-    "x": 139.0,
-    "y": 66.2,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 134.4,
-    "y": 56.4,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-fde": {
-    "x": 137.4,
-    "y": 58.2,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-fde": {
-    "x": 125.0,
-    "y": 64.8,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   }
-  },
-  "colt-ar-15-sporter": {
-   "ar-mag-20-metal": {
-    "x": 151.8,
-    "y": 55.3,
-    "size": [
-     38,
-     73
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 146.0,
-    "y": 52.6,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 142.2,
-    "y": 55.0,
-    "size": [
-     48,
-     124
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-metal": {
-    "x": 131.2,
-    "y": 56.1,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 146.9,
-    "y": 56.7,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 146.4,
-    "y": 47.7,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-polymer": {
-    "x": 145.0,
-    "y": 50.8,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-polymer": {
-    "x": 134.8,
-    "y": 53.3,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-fde": {
-    "x": 150.2,
-    "y": 55.3,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 145.4,
-    "y": 51.2,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-fde": {
-    "x": 147.2,
-    "y": 50.8,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-fde": {
-    "x": 134.0,
-    "y": 47.7,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "red-dot-mini": {
-    "x": 95.0,
-    "y": -33.1,
-    "size": [
-     49,
-     41
-    ],
-    "scale": 0.32
-   },
-   "acog-4x": {
-    "x": 84.5,
-    "y": -35.9,
-    "size": [
-     54,
-     44
-    ],
-    "scale": 0.26
-   },
-   "acog-4x-rail": {
-    "x": 85.3,
-    "y": -37.7,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "holo-512": {
-    "x": 103.9,
-    "y": -25.2,
-    "size": [
-     53,
-     39
-    ],
-    "scale": 0.22
-   },
-   "holo-xps": {
-    "x": 93.8,
-    "y": -29.2,
-    "size": [
-     50,
-     39
-    ],
-    "scale": 0.22
-   },
-   "acog-4x-dmr": {
-    "x": 70.7,
-    "y": -31.8,
-    "size": [
-     72,
-     40
-    ],
-    "scale": 0.25
-   },
-   "lpvo-1-6x": {
-    "x": 72.5,
-    "y": -27.6,
-    "size": [
-     105,
-     38
-    ],
-    "scale": 0.35
-   },
-   "scope-3-9x40": {
-    "x": 71.7,
-    "y": -27.2,
-    "size": [
-     112,
-     34
-    ],
-    "scale": 0.35
-   },
-   "scope-6-24x50": {
-    "x": 64.6,
-    "y": -27.5,
-    "size": [
-     114,
-     35
-    ],
-    "scale": 0.35
-   }
-  },
-  "m4-mws": {
-   "ar-mag-30-metal": {
-    "x": 143.2,
-    "y": 59.8,
-    "size": [
-     44,
-     100
-    ],
-    "scale": 0.4533
-   },
-   "red-dot-mini": {
-    "x": 105.7,
-    "y": -10.8,
-    "size": [
-     49,
-     41
-    ],
-    "scale": 0.32
-   },
-   "acog-4x": {
-    "x": 89.8,
-    "y": -17.0,
-    "size": [
-     54,
-     44
-    ],
-    "scale": 0.26
-   },
-   "acog-4x-rail": {
-    "x": 90.7,
-    "y": -15.4,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "holo-512": {
-    "x": 95.7,
-    "y": -12.0,
-    "size": [
-     53,
-     39
-    ],
-    "scale": 0.22
-   },
-   "acog-4x-dmr": {
-    "x": 76.5,
-    "y": -14.5,
-    "size": [
-     72,
-     40
-    ],
-    "scale": 0.25
-   },
-   "lpvo-1-6x": {
-    "x": 54.0,
-    "y": -9.0,
-    "size": [
-     113,
-     41
-    ],
-    "scale": 0.3756
-   },
-   "scope-3-9x40": {
-    "x": 79.0,
-    "y": -8.5,
-    "size": [
-     112,
-     34
-    ],
-    "scale": 0.35
-   },
-   "scope-6-24x50": {
-    "x": 77.7,
-    "y": -11.5,
-    "size": [
-     114,
-     35
-    ],
-    "scale": 0.35
-   }
-  },
-  "m4a1-sopmod-block-1": {
-   "ar-mag-20-metal": {
-    "x": 130.8,
-    "y": 49.7,
-    "size": [
-     35,
-     67
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-metal": {
-    "x": 124.3,
-    "y": 43.5,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 125.4,
-    "y": 43.1,
-    "size": [
-     44,
-     114
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-metal": {
-    "x": 113.0,
-    "y": 40.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-polymer": {
-    "x": 128.0,
-    "y": 47.6,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-polymer": {
-    "x": 126.4,
-    "y": 44.9,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-polymer": {
-    "x": 124.0,
-    "y": 46.6,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-polymer": {
-    "x": 114.4,
-    "y": 42.8,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-fde": {
-    "x": 128.0,
-    "y": 49.7,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-fde": {
-    "x": 127.1,
-    "y": 42.1,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-fde": {
-    "x": 123.3,
-    "y": 45.9,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-fde": {
-    "x": 110.2,
-    "y": 51.2,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "red-dot-mini": {
-    "x": 84.0,
-    "y": -32.3,
-    "size": [
-     49,
-     41
-    ],
-    "scale": 0.32
-   },
-   "acog-4x": {
-    "x": 90.1,
-    "y": -37.5,
-    "size": [
-     54,
-     44
-    ],
-    "scale": 0.26
-   },
-   "acog-4x-rail": {
-    "x": 79.0,
-    "y": -37.5,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "holo-512": {
-    "x": 86.6,
-    "y": -28.9,
-    "size": [
-     53,
-     39
-    ],
-    "scale": 0.22
-   },
-   "holo-xps": {
-    "x": 89.4,
-    "y": -30.2,
-    "size": [
-     50,
-     39
-    ],
-    "scale": 0.22
-   },
-   "acog-4x-dmr": {
-    "x": 71.7,
-    "y": -31.3,
-    "size": [
-     78,
-     43
-    ],
-    "scale": 0.27
-   },
-   "lpvo-1-6x": {
-    "x": 60.5,
-    "y": -28.8,
-    "size": [
-     113,
-     41
-    ],
-    "scale": 0.378
-   },
-   "scope-3-9x40": {
-    "x": 55.8,
-    "y": -28.0,
-    "size": [
-     121,
-     36
-    ],
-    "scale": 0.378
-   },
-   "scope-6-24x50": {
-    "x": 63.0,
-    "y": -28.7,
-    "size": [
-     124,
-     38
-    ],
-    "scale": 0.378
-   }
-  },
-  "m4a1-urgi": {
-   "ar-mag-30-metal": {
-    "x": 119.4,
-    "y": 45.6,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "red-dot-mini": {
-    "x": 84.0,
-    "y": -29.7,
-    "size": [
-     49,
-     41
-    ],
-    "scale": 0.32
-   },
-   "acog-4x": {
-    "x": 89.0,
-    "y": -35.0,
-    "size": [
-     54,
-     44
-    ],
-    "scale": 0.26
-   },
-   "acog-4x-rail": {
-    "x": 79.6,
-    "y": -36.8,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "holo-512": {
-    "x": 93.0,
-    "y": -28.2,
-    "size": [
-     53,
-     39
-    ],
-    "scale": 0.22
-   },
-   "holo-xps": {
-    "x": 83.8,
-    "y": -27.6,
-    "size": [
-     50,
-     39
-    ],
-    "scale": 0.22
-   },
-   "acog-4x-dmr": {
-    "x": 74.6,
-    "y": -30.6,
-    "size": [
-     72,
-     40
-    ],
-    "scale": 0.25
-   },
-   "lpvo-1-6x": {
-    "x": 68.8,
-    "y": -28.6,
-    "size": [
-     105,
-     38
-    ],
-    "scale": 0.35
-   },
-   "scope-3-9x40": {
-    "x": 57.2,
-    "y": -25.1,
-    "size": [
-     112,
-     34
-    ],
-    "scale": 0.35
-   },
-   "scope-6-24x50": {
-    "x": 54.0,
-    "y": -27.6,
-    "size": [
-     114,
-     35
-    ],
-    "scale": 0.35
-   }
-  },
-  "l119a1": {
-   "ar-mag-20-metal": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     35,
-     67
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-metal": {
-    "x": 120.1,
-    "y": 55.4,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     41,
-     105
-    ],
-    "scale": 0.4147
-   },
-   "ar-drum-metal": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     62,
-     95
-    ],
-    "scale": 0.3809
-   },
-   "ar-mag-20-polymer": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     35,
-     63
-    ],
-    "scale": 0.3809
-   },
-   "ar-mag-30-polymer": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     39,
-     90
-    ],
-    "scale": 0.3978
-   },
-   "ar-mag-40-polymer": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     41,
-     106
-    ],
-    "scale": 0.4147
-   },
-   "ar-drum-polymer": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     61,
-     94
-    ],
-    "scale": 0.3784
-   },
-   "ar-mag-20-fde": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     35,
-     63
-    ],
-    "scale": 0.3809
-   },
-   "ar-mag-30-fde": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     39,
-     90
-    ],
-    "scale": 0.3978
-   },
-   "ar-mag-40-fde": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     41,
-     106
-    ],
-    "scale": 0.4147
-   },
-   "ar-drum-fde": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     62,
-     95
-    ],
-    "scale": 0.3809
-   }
-  },
-  "mk18": {
-   "ar-mag-20-metal": {
-    "x": 128.0,
-    "y": 47.6,
-    "size": [
-     38,
-     73
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 122.9,
-    "y": 44.2,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 121.2,
-    "y": 41.0,
-    "size": [
-     48,
-     124
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-metal": {
-    "x": 108.1,
-    "y": 44.2,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 126.6,
-    "y": 43.4,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 122.2,
-    "y": 42.8,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-polymer": {
-    "x": 125.4,
-    "y": 39.6,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-polymer": {
-    "x": 112.3,
-    "y": 37.3,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-fde": {
-    "x": 125.9,
-    "y": 44.8,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 122.9,
-    "y": 42.8,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-fde": {
-    "x": 121.2,
-    "y": 36.8,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-fde": {
-    "x": 109.5,
-    "y": 42.1,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "red-dot-mini": {
-    "x": 96.6,
-    "y": -31.4,
-    "size": [
-     49,
-     41
-    ],
-    "scale": 0.32
-   },
-   "scope-6-24x50": {
-    "x": 63.9,
-    "y": -27.0,
-    "size": [
-     114,
-     35
-    ],
-    "scale": 0.35
-   }
-  },
-  "m16a3": {
-   "ar-mag-30-metal": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     42,
-     96
-    ],
-    "scale": 0.4324
-   }
-  },
-  "m4-carbine": {
-   "ar-mag-30-metal": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     42,
-     96
-    ],
-    "scale": 0.4324
-   }
-  },
-  "colt-model-727": {
-   "ar-mag-20-metal": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     35,
-     67
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-metal": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     41,
-     95
-    ],
-    "scale": 0.4296
-   },
-   "ar-mag-40-metal": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     44,
-     114
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-metal": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-polymer": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-polymer": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-polymer": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-polymer": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-fde": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-fde": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-fde": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4479
-   },
-   "ar-drum-fde": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   }
-  },
-  "colt-model-723": {
-   "ar-mag-20-metal": {
-    "x": 140.6,
-    "y": 60.9,
-    "size": [
-     35,
-     67
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-metal": {
-    "x": 136.2,
-    "y": 50.5,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 133.8,
-    "y": 55.7,
-    "size": [
-     48,
-     124
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-metal": {
-    "x": 122.2,
-    "y": 59.6,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 137.8,
-    "y": 65.8,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 137.7,
-    "y": 56.1,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-polymer": {
-    "x": 135.9,
-    "y": 55.0,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-polymer": {
-    "x": 122.1,
-    "y": 54.7,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-fde": {
-    "x": 137.1,
-    "y": 63.0,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 136.9,
-    "y": 56.1,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-fde": {
-    "x": 136.6,
-    "y": 55.7,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-fde": {
-    "x": 121.4,
-    "y": 60.3,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   }
-  },
-  "m4a1-pip": {
-   "ar-mag-20-metal": {
-    "x": 128.0,
-    "y": 47.6,
-    "size": [
-     38,
-     73
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 125.7,
-    "y": 40.0,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 124.0,
-    "y": 42.4,
-    "size": [
-     48,
-     124
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-metal": {
-    "x": 113.0,
-    "y": 36.5,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 128.0,
-    "y": 47.6,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 125.0,
-    "y": 46.3,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-polymer": {
-    "x": 124.0,
-    "y": 43.8,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-polymer": {
-    "x": 113.7,
-    "y": 44.9,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-fde": {
-    "x": 127.3,
-    "y": 48.3,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 125.0,
-    "y": 45.6,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-fde": {
-    "x": 124.7,
-    "y": 46.6,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-fde": {
-    "x": 111.6,
-    "y": 42.1,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   }
-  },
-  "sig-m400": {
-   "ar-drum-metal": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-polymer": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-polymer": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-polymer": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-polymer": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-fde": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.4471
-   },
-   "ar-mag-30-fde": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     45,
-     106
-    ],
-    "scale": 0.467
-   },
-   "ar-mag-40-fde": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-fde": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "red-dot-mini": {
-    "x": 94.4,
-    "y": -13.8,
-    "size": [
-     49,
-     41
-    ],
-    "scale": 0.32
-   }
-  },
-  "m4a1-block-2": {
-   "ar-mag-20-metal": {
-    "x": 146.7,
-    "y": 52.0,
-    "size": [
-     38,
-     73
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 141.1,
-    "y": 56.8,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 138.3,
-    "y": 50.6,
-    "size": [
-     48,
-     124
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-metal": {
-    "x": 125.1,
-    "y": 50.7,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 144.5,
-    "y": 57.5,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 139.3,
-    "y": 48.5,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-polymer": {
-    "x": 139.4,
-    "y": 51.7,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-polymer": {
-    "x": 125.1,
-    "y": 50.7,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-fde": {
-    "x": 142.3,
-    "y": 57.5,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 139.3,
-    "y": 54.0,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-fde": {
-    "x": 136.1,
-    "y": 47.3,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-fde": {
-    "x": 126.2,
-    "y": 58.1,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   }
-  },
-  "lwrc-m6": {
-   "ar-mag-20-metal": {
-    "x": 137.9,
-    "y": 62.3,
-    "size": [
-     38,
-     73
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 134.1,
-    "y": 55.4,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 134.5,
-    "y": 53.6,
-    "size": [
-     44,
-     114
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-metal": {
-    "x": 120.7,
-    "y": 54.7,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 135.7,
-    "y": 64.4,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 139.7,
-    "y": 56.1,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-polymer": {
-    "x": 135.2,
-    "y": 55.7,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-polymer": {
-    "x": 121.4,
-    "y": 54.0,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 133.5,
-    "y": 54.0,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-fde": {
-    "x": 133.1,
-    "y": 55.0,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-fde": {
-    "x": 120.0,
-    "y": 53.3,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   }
-  },
-  "daniel-defense-ddm4": {
-   "ar-mag-20-metal": {
-    "x": 133.6,
-    "y": 49.7,
-    "size": [
-     38,
-     73
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 132.0,
-    "y": 44.9,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 133.1,
-    "y": 44.5,
-    "size": [
-     44,
-     114
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-metal": {
-    "x": 117.9,
-    "y": 44.9,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 135.7,
-    "y": 52.5,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-polymer": {
-    "x": 130.6,
-    "y": 48.4,
-    "size": [
-     45,
-     105
-    ],
-    "scale": 0.464
-   },
-   "ar-mag-40-polymer": {
-    "x": 130.3,
-    "y": 50.1,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-mag-20-fde": {
-    "x": 132.9,
-    "y": 51.8,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 132.0,
-    "y": 42.1,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-fde": {
-    "x": 130.3,
-    "y": 37.5,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.4869
-   }
-  },
-  "colt-model-733": {
-   "ar-mag-20-metal": {
-    "x": 126.6,
-    "y": 44.1,
-    "size": [
-     38,
-     73
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 121.5,
-    "y": 44.2,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 119.8,
-    "y": 37.5,
-    "size": [
-     48,
-     124
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-metal": {
-    "x": 108.1,
-    "y": 43.5,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 125.2,
-    "y": 43.4,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 121.5,
-    "y": 38.6,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-polymer": {
-    "x": 121.2,
-    "y": 38.2,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-polymer": {
-    "x": 109.5,
-    "y": 38.6,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-fde": {
-    "x": 126.6,
-    "y": 44.1,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-fde": {
-    "x": 120.8,
-    "y": 40.0,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-fde": {
-    "x": 119.8,
-    "y": 39.6,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-fde": {
-    "x": 109.5,
-    "y": 40.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   }
-  },
-  "xm4": {
-   "ar-mag-30-metal": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     42,
-     96
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-metal": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     44,
-     114
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-metal": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-polymer": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-polymer": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-polymer": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-polymer": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-fde": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-fde": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-fde": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-fde": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   }
-  },
-  "sig516": {
-   "ar-mag-30-metal": {
-    "x": 122.3,
-    "y": 38.6,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-20-fde": {
-    "x": 128.7,
-    "y": 44.8,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-fde": {
-    "x": 125.0,
-    "y": 44.9,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-fde": {
-    "x": 123.3,
-    "y": 43.8,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-fde": {
-    "x": 113.0,
-    "y": 45.6,
-    "size": [
-     67,
-     102
-    ],
-    "scale": 0.4114
-   },
-   "red-dot-mini": {
-    "x": 78.4,
-    "y": -32.8,
-    "size": [
-     49,
-     41
-    ],
-    "scale": 0.32
-   },
-   "acog-4x": {
-    "x": 76.1,
-    "y": -34.3,
-    "size": [
-     54,
-     44
-    ],
-    "scale": 0.26
-   },
-   "acog-4x-rail": {
-    "x": 70.3,
-    "y": -36.2,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "holo-512": {
-    "x": 84.0,
-    "y": -28.7,
-    "size": [
-     53,
-     39
-    ],
-    "scale": 0.22
-   },
-   "holo-xps": {
-    "x": 80.3,
-    "y": -26.2,
-    "size": [
-     50,
-     39
-    ],
-    "scale": 0.22
-   },
-   "acog-4x-dmr": {
-    "x": 59.5,
-    "y": -31.1,
-    "size": [
-     72,
-     40
-    ],
-    "scale": 0.25
-   },
-   "lpvo-1-6x": {
-    "x": 56.9,
-    "y": -27.9,
-    "size": [
-     105,
-     38
-    ],
-    "scale": 0.35
-   },
-   "scope-3-9x40": {
-    "x": 45.0,
-    "y": -27.8,
-    "size": [
-     112,
-     34
-    ],
-    "scale": 0.35
-   },
-   "scope-6-24x50": {
-    "x": 49.6,
-    "y": -20.8,
-    "size": [
-     114,
-     35
-    ],
-    "scale": 0.35
-   }
-  },
-  "hk416": {
-   "ar-mag-20-metal": {
-    "x": 136.4,
-    "y": 62.3,
-    "size": [
-     38,
-     73
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 134.1,
-    "y": 54.7,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 130.3,
-    "y": 51.5,
-    "size": [
-     48,
-     124
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-metal": {
-    "x": 119.3,
-    "y": 54.0,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 135.7,
-    "y": 63.0,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 132.0,
-    "y": 54.0,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-polymer": {
-    "x": 129.6,
-    "y": 55.7,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-polymer": {
-    "x": 119.3,
-    "y": 54.0,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-fde": {
-    "x": 134.3,
-    "y": 62.3,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 132.7,
-    "y": 51.2,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-fde": {
-    "x": 131.7,
-    "y": 50.8,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-fde": {
-    "x": 118.6,
-    "y": 51.9,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "acog-4x-rail": {
-    "x": 78.9,
-    "y": -17.1,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "holo-512": {
-    "x": 93.2,
-    "y": -11.0,
-    "size": [
-     48,
-     36
-    ],
-    "scale": 0.2024
-   },
-   "holo-xps": {
-    "x": 92.8,
-    "y": -2.2,
-    "size": [
-     46,
-     36
-    ],
-    "scale": 0.2024
-   }
-  },
-  "hk417": {
-   "ar-mag-20-metal": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     38,
-     72
-    ],
-    "scale": 0.4471
-   },
-   "ar-mag-30-metal": {
-    "x": 121.5,
-    "y": 57.5,
-    "size": [
-     47,
-     108
-    ],
-    "scale": 0.4905
-   },
-   "ar-mag-40-metal": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     44,
-     114
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-metal": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-polymer": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     37,
-     68
-    ],
-    "scale": 0.4114
-   },
-   "ar-mag-30-polymer": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-polymer": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-polymer": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-fde": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-fde": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-fde": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-fde": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "acog-4x": {
-    "x": 69.5,
-    "y": -19.9,
-    "size": [
-     53,
-     44
-    ],
-    "scale": 0.2583
-   },
-   "acog-4x-rail": {
-    "x": 68.2,
-    "y": -18.2,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "lpvo-1-6x": {
-    "x": 58.9,
-    "y": -15.7,
-    "size": [
-     113,
-     41
-    ],
-    "scale": 0.378
-   },
-   "scope-3-9x40": {
-    "x": 45.8,
-    "y": -9.3,
-    "size": [
-     121,
-     36
-    ],
-    "scale": 0.378
-   },
-   "scope-6-24x50": {
-    "x": 48.4,
-    "y": -10.2,
-    "size": [
-     124,
-     38
-    ],
-    "scale": 0.378
-   }
-  },
-  "diemaco-c8": {
-   "ar-mag-40-metal": {
-    "x": 122.6,
-    "y": 55.7,
-    "size": [
-     48,
-     123
-    ],
-    "scale": 0.4869
-   },
-   "ar-drum-metal": {
-    "x": 111.6,
-    "y": 54.0,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 127.3,
-    "y": 63.0,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 122.9,
-    "y": 56.1,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-polymer": {
-    "x": 121.2,
-    "y": 56.4,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-polymer": {
-    "x": 109.5,
-    "y": 56.1,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     45,
-     106
-    ],
-    "scale": 0.467
-   },
-   "ar-mag-40-fde": {
-    "x": 122.6,
-    "y": 55.0,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.4869
-   },
-   "ar-drum-fde": {
-    "x": 108.8,
-    "y": 54.0,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   }
-  },
-  "sw-mp15": {
-   "ar-mag-30-metal": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     45,
-     103
-    ],
-    "scale": 0.467
-   },
-   "red-dot-mini": {
-    "x": 93.3,
-    "y": -15.1,
-    "size": [
-     49,
-     41
-    ],
-    "scale": 0.32
-   }
-  },
-  "mk12-mod-1": {
-   "ar-mag-30-metal": {
-    "x": 124.3,
-    "y": 52.6,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-drum-fde": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     102
-    ],
-    "scale": 0.4114
-   },
-   "red-dot-mini": {
-    "x": 99.9,
-    "y": -28.4,
-    "size": [
-     49,
-     41
-    ],
-    "scale": 0.32
-   },
-   "acog-4x": {
-    "x": 96.4,
-    "y": -33.1,
-    "size": [
-     54,
-     44
-    ],
-    "scale": 0.26
-   },
-   "acog-4x-rail": {
-    "x": 93.8,
-    "y": -32.1,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "holo-512": {
-    "x": 95.8,
-    "y": -26.3,
-    "size": [
-     53,
-     39
-    ],
-    "scale": 0.22
-   },
-   "holo-xps": {
-    "x": 91.7,
-    "y": -25.4,
-    "size": [
-     50,
-     39
-    ],
-    "scale": 0.22
-   },
-   "acog-4x-dmr": {
-    "x": 83.5,
-    "y": -28.0,
-    "size": [
-     72,
-     40
-    ],
-    "scale": 0.25
-   },
-   "lpvo-1-6x": {
-    "x": 67.7,
-    "y": -26.0,
-    "size": [
-     105,
-     38
-    ],
-    "scale": 0.35
-   },
-   "scope-3-9x40": {
-    "x": 73.6,
-    "y": -21.1,
-    "size": [
-     112,
-     34
-    ],
-    "scale": 0.35
-   },
-   "scope-6-24x50": {
-    "x": 68.2,
-    "y": -24.8,
-    "size": [
-     114,
-     35
-    ],
-    "scale": 0.35
-   }
-  },
-  "bushmaster-xm-15": {
-   "ar-mag-20-metal": {
-    "x": 141.3,
-    "y": 64.4,
-    "size": [
-     38,
-     73
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 136.9,
-    "y": 56.1,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 136.6,
-    "y": 53.6,
-    "size": [
-     44,
-     114
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-metal": {
-    "x": 123.0,
-    "y": 54.0,
-    "size": [
-     72,
-     111
-    ],
-    "scale": 0.4471
-   },
-   "ar-mag-20-polymer": {
-    "x": 138.2,
-    "y": 66.2,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 135.4,
-    "y": 54.8,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-polymer": {
-    "x": 133.9,
-    "y": 57.4,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-polymer": {
-    "x": 120.9,
-    "y": 57.2,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-fde": {
-    "x": 137.4,
-    "y": 66.2,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 135.2,
-    "y": 54.8,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-fde": {
-    "x": 134.5,
-    "y": 51.0,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-fde": {
-    "x": 123.0,
-    "y": 65.4,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "red-dot-mini": {
-    "x": 98.3,
-    "y": -13.6,
-    "size": [
-     49,
-     41
-    ],
-    "scale": 0.32
-   },
-   "acog-4x": {
-    "x": 89.7,
-    "y": -19.2,
-    "size": [
-     53,
-     44
-    ],
-    "scale": 0.2583
-   },
-   "acog-4x-rail": {
-    "x": 88.0,
-    "y": -17.2,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "holo-512": {
-    "x": 99.2,
-    "y": -9.0,
-    "size": [
-     53,
-     39
-    ],
-    "scale": 0.22
-   },
-   "holo-xps": {
-    "x": 99.9,
-    "y": -6.8,
-    "size": [
-     50,
-     39
-    ],
-    "scale": 0.22
-   },
-   "acog-4x-dmr": {
-    "x": 58.9,
-    "y": -17.5,
-    "size": [
-     77,
-     43
-    ],
-    "scale": 0.2683
-   },
-   "lpvo-1-6x": {
-    "x": 72.8,
-    "y": -9.0,
-    "size": [
-     105,
-     38
-    ],
-    "scale": 0.35
-   }
-  },
-  "mk12-mod-0": {
-   "ar-mag-30-metal": {
-    "x": 132.7,
-    "y": 61.0,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   }
-  },
-  "kac-sr-15": {
-   "ar-drum-metal": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-fde": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     45,
-     106
-    ],
-    "scale": 0.467
-   },
-   "ar-mag-40-fde": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.4869
-   },
-   "ar-drum-fde": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   }
-  },
-  "diemaco-c7": {
-   "ar-mag-20-metal": {
-    "x": 119.6,
-    "y": 62.3,
-    "size": [
-     38,
-     73
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 116.6,
-    "y": 51.2,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 115.6,
-    "y": 51.5,
-    "size": [
-     48,
-     124
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-metal": {
-    "x": 103.2,
-    "y": 56.8,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 118.9,
-    "y": 61.6,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 114.5,
-    "y": 56.1,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-polymer": {
-    "x": 118.4,
-    "y": 56.4,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-polymer": {
-    "x": 103.2,
-    "y": 54.7,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-fde": {
-    "x": 118.2,
-    "y": 63.7,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 118.0,
-    "y": 51.9,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-fde": {
-    "x": 116.3,
-    "y": 55.0,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4479
-   },
-   "ar-drum-fde": {
-    "x": 101.8,
-    "y": 57.5,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   }
-  },
-  "xm16e1": {
-   "ar-mag-30-metal": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     42,
-     96
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-metal": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     44,
-     114
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-metal": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-polymer": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-polymer": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-polymer": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-polymer": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-20-fde": {
-    "x": 128.0,
-    "y": 63.0,
-    "size": [
-     38,
-     68
-    ],
-    "scale": 0.414
-   },
-   "ar-mag-30-fde": {
-    "x": 125.0,
-    "y": 54.0,
-    "size": [
-     42,
-     98
-    ],
-    "scale": 0.4324
-   },
-   "ar-mag-40-fde": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     45,
-     115
-    ],
-    "scale": 0.4508
-   },
-   "ar-drum-fde": {
-    "x": 113.0,
-    "y": 54.0,
-    "size": [
-     67,
-     103
-    ],
-    "scale": 0.414
-   }
-  },
-  "pof-p415": {
-   "ar-mag-20-metal": {
-    "x": 137.9,
-    "y": 51.1,
-    "size": [
-     38,
-     73
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 132.7,
-    "y": 44.2,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 129.6,
-    "y": 47.3,
-    "size": [
-     48,
-     124
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-metal": {
-    "x": 120.7,
-    "y": 41.4,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 134.3,
-    "y": 49.7,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 132.7,
-    "y": 45.6,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-polymer": {
-    "x": 130.3,
-    "y": 45.2,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-polymer": {
-    "x": 119.6,
-    "y": 41.4,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-fde": {
-    "x": 137.1,
-    "y": 46.2,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 133.4,
-    "y": 45.6,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-fde": {
-    "x": 130.3,
-    "y": 43.1,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-fde": {
-    "x": 119.3,
-    "y": 42.1,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "red-dot-mini": {
-    "x": 99.1,
-    "y": -34.8,
-    "size": [
-     49,
-     41
-    ],
-    "scale": 0.32
-   },
-   "acog-4x": {
-    "x": 103.7,
-    "y": -35.1,
-    "size": [
-     54,
-     44
-    ],
-    "scale": 0.26
-   },
-   "acog-4x-rail": {
-    "x": 96.3,
-    "y": -34.1,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "holo-512": {
-    "x": 98.6,
-    "y": -28.2,
-    "size": [
-     53,
-     39
-    ],
-    "scale": 0.22
-   },
-   "holo-xps": {
-    "x": 97.1,
-    "y": -26.7,
-    "size": [
-     46,
-     36
-    ],
-    "scale": 0.2024
-   },
-   "acog-4x-dmr": {
-    "x": 72.6,
-    "y": -31.2,
-    "size": [
-     72,
-     40
-    ],
-    "scale": 0.25
-   },
-   "lpvo-1-6x": {
-    "x": 65.6,
-    "y": -32.0,
-    "size": [
-     105,
-     38
-    ],
-    "scale": 0.35
-   },
-   "scope-3-9x40": {
-    "x": 63.5,
-    "y": -25.8,
-    "size": [
-     112,
-     34
-    ],
-    "scale": 0.35
-   },
-   "scope-6-24x50": {
-    "x": 71.9,
-    "y": -29.2,
-    "size": [
-     114,
-     35
-    ],
-    "scale": 0.35
-   }
-  },
-  "remington-r4": {
-   "ar-mag-30-metal": {
-    "x": 127.8,
-    "y": 55.4,
-    "size": [
-     42,
-     96
-    ],
-    "scale": 0.4324
-   }
-  },
-  "hk416a5": {
-   "ar-mag-20-metal": {
-    "x": 137.1,
-    "y": 57.4,
-    "size": [
-     38,
-     73
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 136.2,
-    "y": 50.5,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 134.5,
-    "y": 54.3,
-    "size": [
-     48,
-     124
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-metal": {
-    "x": 121.4,
-    "y": 54.0,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 137.8,
-    "y": 56.7,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 134.1,
-    "y": 51.9,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-polymer": {
-    "x": 131.0,
-    "y": 51.5,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-polymer": {
-    "x": 120.7,
-    "y": 49.8,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-fde": {
-    "x": 135.0,
-    "y": 59.5,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 132.0,
-    "y": 53.3,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-fde": {
-    "x": 133.8,
-    "y": 48.0,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-fde": {
-    "x": 121.4,
-    "y": 52.6,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "red-dot-mini": {
-    "x": 113.5,
-    "y": -30.6,
-    "size": [
-     49,
-     41
-    ],
-    "scale": 0.32
-   },
-   "acog-4x": {
-    "x": 95.9,
-    "y": -34.8,
-    "size": [
-     54,
-     44
-    ],
-    "scale": 0.26
-   },
-   "acog-4x-rail": {
-    "x": 89.1,
-    "y": -36.5,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "holo-xps": {
-    "x": 89.8,
-    "y": -30.1,
-    "size": [
-     50,
-     39
-    ],
-    "scale": 0.22
-   },
-   "acog-4x-dmr": {
-    "x": 74.9,
-    "y": -29.6,
-    "size": [
-     72,
-     40
-    ],
-    "scale": 0.25
-   },
-   "lpvo-1-6x": {
-    "x": 72.4,
-    "y": -29.2,
-    "size": [
-     105,
-     38
-    ],
-    "scale": 0.35
-   },
-   "scope-3-9x40": {
-    "x": 71.1,
-    "y": -23.7,
-    "size": [
-     112,
-     34
-    ],
-    "scale": 0.35
-   },
-   "scope-6-24x50": {
-    "x": 76.5,
-    "y": -27.1,
-    "size": [
-     114,
-     35
-    ],
-    "scale": 0.35
-   }
-  },
-  "mk18-mod-1": {
-   "ar-mag-20-metal": {
-    "x": 130.8,
-    "y": 46.9,
-    "size": [
-     38,
-     73
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 125.0,
-    "y": 47.0,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 124.0,
-    "y": 41.0,
-    "size": [
-     48,
-     124
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-metal": {
-    "x": 113.0,
-    "y": 41.4,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 130.1,
-    "y": 41.3,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 126.4,
-    "y": 37.2,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-polymer": {
-    "x": 124.0,
-    "y": 45.2,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-polymer": {
-    "x": 113.0,
-    "y": 46.3,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-fde": {
-    "x": 128.0,
-    "y": 50.4,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 125.0,
-    "y": 44.9,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-fde": {
-    "x": 124.7,
-    "y": 38.8,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-fde": {
-    "x": 113.0,
-    "y": 40.6,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "red-dot-mini": {
-    "x": 90.5,
-    "y": -30.0,
-    "size": [
-     45,
-     37
-    ],
-    "scale": 0.2944
-   },
-   "acog-4x": {
-    "x": 75.7,
-    "y": -35.8,
-    "size": [
-     54,
-     44
-    ],
-    "scale": 0.26
-   },
-   "acog-4x-rail": {
-    "x": 76.0,
-    "y": -35.6,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "holo-512": {
-    "x": 91.0,
-    "y": -27.6,
-    "size": [
-     53,
-     39
-    ],
-    "scale": 0.22
-   },
-   "holo-xps": {
-    "x": 78.1,
-    "y": -29.7,
-    "size": [
-     50,
-     39
-    ],
-    "scale": 0.22
-   },
-   "acog-4x-dmr": {
-    "x": 60.9,
-    "y": -31.1,
-    "size": [
-     72,
-     40
-    ],
-    "scale": 0.25
-   },
-   "lpvo-1-6x": {
-    "x": 59.4,
-    "y": -30.2,
-    "size": [
-     105,
-     38
-    ],
-    "scale": 0.35
-   },
-   "scope-3-9x40": {
-    "x": 57.9,
-    "y": -28.1,
-    "size": [
-     112,
-     34
-    ],
-    "scale": 0.35
-   },
-   "scope-6-24x50": {
-    "x": 56.4,
-    "y": -30.0,
-    "size": [
-     114,
-     35
-    ],
-    "scale": 0.35
-   }
-  },
-  "rock-river-lar-9": {
-   "red-dot-mini": {
-    "x": 93.6,
-    "y": -29.9,
-    "size": [
-     45,
-     37
-    ],
-    "scale": 0.2944
-   },
-   "acog-4x": {
-    "x": 91.6,
-    "y": -34.4,
-    "size": [
-     54,
-     44
-    ],
-    "scale": 0.26
-   },
-   "acog-4x-rail": {
-    "x": 99.6,
-    "y": -33.8,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "holo-512": {
-    "x": 105.4,
-    "y": -27.4,
-    "size": [
-     53,
-     39
-    ],
-    "scale": 0.22
-   },
-   "holo-xps": {
-    "x": 97.0,
-    "y": -29.5,
-    "size": [
-     50,
-     39
-    ],
-    "scale": 0.22
-   },
-   "acog-4x-dmr": {
-    "x": 75.3,
-    "y": -30.3,
-    "size": [
-     72,
-     40
-    ],
-    "scale": 0.25
-   },
-   "lpvo-1-6x": {
-    "x": 72.0,
-    "y": -30.1,
-    "size": [
-     105,
-     38
-    ],
-    "scale": 0.35
-   },
-   "scope-3-9x40": {
-    "x": 59.2,
-    "y": -26.0,
-    "size": [
-     112,
-     34
-    ],
-    "scale": 0.35
-   },
-   "scope-6-24x50": {
-    "x": 61.5,
-    "y": -27.9,
-    "size": [
-     114,
-     35
-    ],
-    "scale": 0.35
-   }
-  },
-  "armalite-ar-10": {
-   "red-dot-mini": {
     "x": 85.6,
-    "y": -31.2,
-    "size": [
-     45,
-     37
-    ],
-    "scale": 0.2944
-   },
-   "acog-4x": {
-    "x": 81.0,
-    "y": -34.0,
+    "y": -10.3,
     "size": [
      50,
-     41
+     39
     ],
-    "scale": 0.2392
-   },
-   "acog-4x-rail": {
-    "x": 85.3,
-    "y": -39.3,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "holo-512": {
-    "x": 95.4,
-    "y": -28.8,
-    "size": [
-     48,
-     36
-    ],
-    "scale": 0.2024
+    "scale": 0.22
    },
    "acog-4x-dmr": {
-    "x": 97.7,
-    "y": -31.7,
+    "x": 68.8,
+    "y": -13.1,
     "size": [
      72,
      40
     ],
     "scale": 0.25
    },
-   "lpvo-1-6x": {
-    "x": 63.9,
-    "y": -32.5,
-    "size": [
-     105,
-     38
-    ],
-    "scale": 0.35
-   },
    "scope-3-9x40": {
-    "x": 60.8,
-    "y": -27.8,
+    "x": 67.4,
+    "y": -5.9,
     "size": [
      112,
      34
@@ -3970,8 +2093,8 @@
     "scale": 0.35
    },
    "scope-6-24x50": {
-    "x": 61.0,
-    "y": -29.4,
+    "x": 68,
+    "y": -6.1,
     "size": [
      114,
      35
@@ -3979,26 +2102,48 @@
     "scale": 0.35
    },
    "ar-backgrip-classic-black": {
-    "x": 58.7,
-    "y": 54.0,
+    "x": 62.5,
+    "y": 69.1,
     "size": [
-     44,
-     50
+     48,
+     54
     ],
-    "scale": 0.2484
+    "scale": 0.268272
+   }
+  },
+  "m4a1-pip": {
+   "ar-backgrip-classic-black": {
+    "x": 55.7,
+    "y": 46.3,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   }
+  },
+  "sig-m400": {
+   "acog-4x-dmr": {
+    "x": 63,
+    "y": -11,
+    "size": [
+     72,
+     40
+    ],
+    "scale": 0.24840000000000004
    },
-   "ar-backgrip-stippled-olive": {
-    "x": 61.1,
-    "y": 33.9,
+   "ar-backgrip-classic-black": {
+    "x": 55.3,
+    "y": 69.9,
     "size": [
-     43,
-     68
+     48,
+     54
     ],
-    "scale": 0.2648
+    "scale": 0.268272
    },
    "ar-frontgrip-vertical-black": {
-    "x": 251.9,
-    "y": 29.8,
+    "x": 255.9,
+    "y": 49.9,
     "size": [
      27,
      49
@@ -4006,257 +2151,50 @@
     "scale": 0.24
    }
   },
-  "fn-15": {
-   "ar-mag-20-metal": {
-    "x": 139.2,
-    "y": 49.7,
+  "m4a1-block-2": {
+   "ar-backgrip-classic-black": {
+    "x": 69.7,
+    "y": 54.9,
     "size": [
-     38,
-     73
+     47,
+     54
     ],
-    "scale": 0.45
-   },
-   "ar-mag-30-metal": {
-    "x": 135.5,
-    "y": 50.5,
-    "size": [
-     45,
-     104
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-metal": {
-    "x": 131.7,
-    "y": 43.1,
-    "size": [
-     48,
-     124
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-metal": {
-    "x": 121.4,
-    "y": 46.3,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-polymer": {
-    "x": 136.4,
-    "y": 53.9,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-polymer": {
-    "x": 134.1,
-    "y": 47.0,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-polymer": {
-    "x": 134.5,
-    "y": 43.1,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-polymer": {
-    "x": 122.9,
-    "y": 44.8,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-20-fde": {
-    "x": 137.1,
-    "y": 48.3,
-    "size": [
-     41,
-     74
-    ],
-    "scale": 0.45
-   },
-   "ar-mag-30-fde": {
-    "x": 135.5,
-    "y": 45.6,
-    "size": [
-     46,
-     107
-    ],
-    "scale": 0.47
-   },
-   "ar-mag-40-fde": {
-    "x": 132.4,
-    "y": 43.8,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.49
-   },
-   "ar-drum-fde": {
-    "x": 122.1,
-    "y": 43.5,
-    "size": [
-     73,
-     112
-    ],
-    "scale": 0.45
-   },
+    "scale": 0.2665550592
+   }
+  },
+  "lwrc-m6": {
    "red-dot-mini": {
-    "x": 107.9,
-    "y": -34.3,
+    "x": 97,
+    "y": -10.1,
     "size": [
      49,
      41
     ],
     "scale": 0.32
    },
-   "acog-4x": {
-    "x": 102.7,
-    "y": -36.7,
+   "ar-backgrip-classic-black": {
+    "x": 58.1,
+    "y": 67.5,
     "size": [
-     54,
-     44
+     52,
+     59
     ],
-    "scale": 0.26
-   },
-   "acog-4x-rail": {
-    "x": 92.0,
-    "y": -35.4,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "holo-512": {
-    "x": 110.8,
-    "y": -30.2,
-    "size": [
-     53,
-     39
-    ],
-    "scale": 0.22
-   },
-   "holo-xps": {
-    "x": 95.1,
-    "y": -33.0,
-    "size": [
-     50,
-     39
-    ],
-    "scale": 0.22
-   },
-   "acog-4x-dmr": {
-    "x": 76.5,
-    "y": -33.3,
-    "size": [
-     72,
-     40
-    ],
-    "scale": 0.25
-   },
-   "lpvo-1-6x": {
-    "x": 68.2,
-    "y": -28.1,
-    "size": [
-     105,
-     38
-    ],
-    "scale": 0.35
-   },
-   "scope-3-9x40": {
-    "x": 74.3,
-    "y": -24.9,
-    "size": [
-     112,
-     34
-    ],
-    "scale": 0.35
-   },
-   "scope-6-24x50": {
-    "x": 71.8,
-    "y": -27.8,
-    "size": [
-     114,
-     35
-    ],
-    "scale": 0.35
+    "scale": 0.28973376
    }
   },
-  "lmt-defender": {
-   "ar-mag-40-metal": {
-    "x": 126.1,
-    "y": 53.6,
+  "daniel-defense-ddm4": {
+   "ar-backgrip-classic-black": {
+    "x": 57.5,
+    "y": 52.7,
     "size": [
-     47,
-     122
+     48,
+     54
     ],
-    "scale": 0.4837
-   },
-   "ar-mag-40-polymer": {
-    "x": 124.0,
-    "y": 55.0,
-    "size": [
-     49,
-     125
-    ],
-    "scale": 0.4869
-   }
-  },
-  "bcm-recce-16": {
-   "red-dot-mini": {
-    "x": 90.4,
-    "y": -10.0,
-    "size": [
-     45,
-     37
-    ],
-    "scale": 0.2944
-   },
-   "acog-4x": {
-    "x": 81.4,
-    "y": -14.3,
-    "size": [
-     50,
-     41
-    ],
-    "scale": 0.2392
-   },
-   "acog-4x-rail": {
-    "x": 70.4,
-    "y": -17.3,
-    "size": [
-     72,
-     46
-    ],
-    "scale": 0.25
-   },
-   "ar-backgrip-stippled-wood": {
-    "x": 60.6,
-    "y": 57.8,
-    "size": [
-     40,
-     63
-    ],
-    "scale": 0.2484
+    "scale": 0.268272
    },
    "ar-frontgrip-vertical-black": {
-    "x": 243.1,
-    "y": 50.0,
+    "x": 254.3,
+    "y": 31.1,
     "size": [
      27,
      49
@@ -4264,111 +2202,581 @@
     "scale": 0.24
    }
   },
-  "t91": {
-   "ar-mag-40-metal": {
-    "x": 124.0,
-    "y": 55.0,
+  "colt-model-733": {
+   "ar-backgrip-classic-black": {
+    "x": 55.7,
+    "y": 43.7,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   }
+  },
+  "xm4": {
+   "red-dot-mini": {
+    "x": 89.8,
+    "y": -13.3,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 217.5,
+    "y": 54.1,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "sig516": {
+   "ar-backgrip-classic-black": {
+    "x": 54.1,
+    "y": 47.1,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 185.5,
+    "y": 34.3,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "hk416": {
+   "ar-backgrip-classic-black": {
+    "x": 58.1,
+    "y": 65.7,
+    "size": [
+     51,
+     58
+    ],
+    "scale": 0.287879463936
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 255.1,
+    "y": 55.3,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "hk417": {
+   "ar-backgrip-classic-black": {
+    "x": 53.5,
+    "y": 63.3,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   }
+  },
+  "diemaco-c8": {
+   "red-dot-mini": {
+    "x": 86.6,
+    "y": -11.7,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
+   },
+   "ar-backgrip-classic-black": {
+    "x": 55.3,
+    "y": 64.9,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 248.7,
+    "y": 47.3,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "m4-cqbr": {
+   "red-dot-mini": {
+    "x": 87.4,
+    "y": -12.5,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
+   },
+   "ar-backgrip-classic-black": {
+    "x": 58.1,
+    "y": 64.3,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 227.9,
+    "y": 52.1,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "sw-mp15": {
+   "ar-backgrip-classic-black": {
+    "x": 59.7,
+    "y": 66.7,
     "size": [
      44,
-     114
+     50
     ],
-    "scale": 0.4508
-   },
-   "ar-drum-metal": {
-    "x": 113.0,
-    "y": 54.0,
+    "scale": 0.2484
+   }
+  },
+  "mk12-mod-1": {
+   "ar-backgrip-classic-black": {
+    "x": 58.5,
+    "y": 58.9,
     "size": [
-     67,
-     103
+     44,
+     50
     ],
-    "scale": 0.414
-   },
-   "ar-mag-20-polymer": {
-    "x": 128.0,
-    "y": 63.0,
+    "scale": 0.24681024000000001
+   }
+  },
+  "l119a2": {
+   "red-dot-mini": {
+    "x": 87.4,
+    "y": -10.9,
     "size": [
-     38,
-     68
+     49,
+     41
     ],
-    "scale": 0.414
+    "scale": 0.32
    },
-   "ar-mag-30-polymer": {
-    "x": 125.0,
-    "y": 54.0,
+   "ar-backgrip-classic-black": {
+    "x": 58.3,
+    "y": 67.7,
     "size": [
-     42,
-     98
+     44,
+     50
     ],
-    "scale": 0.4324
+    "scale": 0.24523065446400005
    },
-   "ar-mag-40-polymer": {
-    "x": 124.0,
-    "y": 55.0,
+   "ar-backgrip-stippled-wood": {
+    "x": 60.7,
+    "y": 57.9,
     "size": [
-     45,
-     115
+     40,
+     63
     ],
-    "scale": 0.4508
+    "scale": 0.24681024000000001
+   }
+  },
+  "bushmaster-xm-15": {
+   "ar-backgrip-classic-black": {
+    "x": 65.7,
+    "y": 68.1,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   }
+  },
+  "mk12-mod-0": {
+   "red-dot-mini": {
+    "x": 89.8,
+    "y": -13.3,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
    },
-   "ar-drum-polymer": {
-    "x": 113.0,
-    "y": 54.0,
+   "ar-backgrip-classic-black": {
+    "x": 60.7,
+    "y": 66.1,
     "size": [
-     67,
-     103
+     48,
+     54
     ],
-    "scale": 0.414
+    "scale": 0.268272
+   }
+  },
+  "kac-sr-15": {
+   "red-dot-mini": {
+    "x": 92.2,
+    "y": -15.7,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
+   }
+  },
+  "diemaco-c7": {
+   "ar-backgrip-classic-black": {
+    "x": 48.5,
+    "y": 65.3,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
    },
-   "ar-mag-20-fde": {
-    "x": 128.0,
-    "y": 63.0,
+   "ar-frontgrip-vertical-black": {
+    "x": 235.1,
+    "y": 52.1,
     "size": [
-     38,
-     68
+     27,
+     49
     ],
-    "scale": 0.414
+    "scale": 0.24
+   }
+  },
+  "xm16e1": {
+   "ar-backgrip-classic-black": {
+    "x": 56.1,
+    "y": 67.5,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
    },
-   "ar-mag-30-fde": {
-    "x": 125.0,
-    "y": 54.0,
+   "ar-frontgrip-vertical-black": {
+    "x": 215.9,
+    "y": 54.9,
     "size": [
-     42,
-     98
+     27,
+     49
     ],
-    "scale": 0.4324
+    "scale": 0.24
+   }
+  },
+  "pof-p415": {
+   "ar-backgrip-classic-black": {
+    "x": 62.1,
+    "y": 49.3,
+    "size": [
+     47,
+     54
+    ],
+    "scale": 0.26484910682112
+   }
+  },
+  "remington-r4": {
+   "red-dot-mini": {
+    "x": 83.4,
+    "y": -12.5,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
    },
-   "ar-mag-40-fde": {
-    "x": 124.0,
-    "y": 55.0,
+   "ar-frontgrip-vertical-black": {
+    "x": 225.5,
+    "y": 53.7,
     "size": [
-     45,
-     115
+     27,
+     49
     ],
-    "scale": 0.4508
+    "scale": 0.24
+   }
+  },
+  "hk416a5": {
+   "ar-backgrip-classic-black": {
+    "x": 60.1,
+    "y": 52.9,
+    "size": [
+     52,
+     59
+    ],
+    "scale": 0.28973376
+   }
+  },
+  "mk18-mod-1": {
+   "ar-backgrip-classic-black": {
+    "x": 52.7,
+    "y": 48.5,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
    },
-   "ar-drum-fde": {
-    "x": 113.0,
-    "y": 54.0,
+   "ar-frontgrip-vertical-black": {
+    "x": 201.7,
+    "y": 29.3,
     "size": [
-     67,
-     103
+     27,
+     49
     ],
-    "scale": 0.414
+    "scale": 0.24
+   }
+  },
+  "colt-ro635": {
+   "ar-backgrip-classic-black": {
+    "x": 56.1,
+    "y": 68.7,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 229.5,
+    "y": 55.9,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "armalite-ar-10": {
+   "ar-backgrip-classic-black": {
+    "x": 53.9,
+    "y": 44.4,
+    "size": [
+     52,
+     59
+    ],
+    "scale": 0.2897337600000001
+   },
+   "ar-frontgrip-stubby-olive": {
+    "x": 249.9,
+    "y": 29.8,
+    "size": [
+     33,
+     46
+    ],
+    "scale": 0.2592
+   },
+   "ar-frontgrip-stubby-metal": {
+    "x": 251.9,
+    "y": 29.8,
+    "size": [
+     29,
+     46
+    ],
+    "scale": 0.2592
+   }
+  },
+  "fn-15": {
+   "ar-backgrip-classic-black": {
+    "x": 63.3,
+    "y": 43.9,
+    "size": [
+     52,
+     59
+    ],
+    "scale": 0.28973376
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 216.9,
+    "y": 33.7,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "lmt-defender": {
+   "red-dot-mini": {
+    "x": 97,
+    "y": -13.3,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
+   },
+   "ar-backgrip-classic-black": {
+    "x": 59.3,
+    "y": 71.1,
+    "size": [
+     47,
+     54
+    ],
+    "scale": 0.26655505920000006
+   },
+   "ar-backgrip-stippled-wood": {
+    "x": 59.3,
+    "y": 58.9,
+    "size": [
+     46,
+     73
+    ],
+    "scale": 0.28787946393600006
+   }
+  },
+  "bcm-recce-16": {
+   "ar-backgrip-classic-black": {
+    "x": 51,
+    "y": 62.8,
+    "size": [
+     52,
+     59
+    ],
+    "scale": 0.28973376
+   }
+  },
+  "t91": {
+   "red-dot-mini": {
+    "x": 93.8,
+    "y": -14.1,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
+   },
+   "ar-backgrip-classic-black": {
+    "x": 51.7,
+    "y": 67.1,
+    "size": [
+     48,
+     54
+    ],
+    "scale": 0.268272
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 228.3,
+    "y": 49.9,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
+   }
+  },
+  "lwrc-m6a2": {
+   "red-dot-mini": {
+    "x": 93,
+    "y": -12.5,
+    "size": [
+     49,
+     41
+    ],
+    "scale": 0.32
+   },
+   "ar-backgrip-classic-black": {
+    "x": 55.7,
+    "y": 62.5,
+    "size": [
+     52,
+     59
+    ],
+    "scale": 0.28973376
+   },
+   "ar-frontgrip-vertical-black": {
+    "x": 251.9,
+    "y": 50.7,
+    "size": [
+     27,
+     49
+    ],
+    "scale": 0.24
    }
   },
   "glock-17": {
    "glock-sight-low-profile": {
-    "x": 11.9,
-    "y": -30.0,
+    "x": 12.7,
+    "y": -33.2,
     "size": [
-     53,
-     42
+     57,
+     46
     ],
-    "scale": 0.3266
+    "scale": 0.35271936000000015
    },
+   "glock-mag-std-black": {
+    "x": 8.3,
+    "y": 17.2,
+    "size": [
+     82,
+     159
+    ],
+    "scale": 0.8182941023347503
+   },
+   "glock-mag-short-fde": {
+    "x": 1.9,
+    "y": 46.4,
+    "size": [
+     90,
+     160
+    ],
+    "scale": 0.9667935991667655
+   },
+   "glock-switch-crown-blue": {
+    "x": 2.8,
+    "y": 11.8,
+    "size": [
+     31,
+     28
+    ],
+    "scale": 0.17169408000000003
+   }
+  },
+  "glock-19-gen-4": {
+   "glock-mag-std-black": {
+    "x": -4,
+    "y": 54.7,
+    "size": [
+     98,
+     189
+    ],
+    "scale": 0.9762
+   }
+  },
+  "glock-26": {
+   "glock-mag-std-black": {
+    "x": -11.9,
+    "y": 44.6,
+    "size": [
+     98,
+     189
+    ],
+    "scale": 0.9762
+   },
+   "glock-mag-dominican": {
+    "x": -34,
+    "y": 81.5,
+    "size": [
+     118,
+     206
+    ],
+    "scale": 0.8396
+   }
+  },
+  "glock-19x": {
    "glock-mag-short-black": {
-    "x": 5.3,
-    "y": 53.8,
+    "x": 3.6,
+    "y": 69.5,
     "size": [
      84,
      149
@@ -4376,1212 +2784,1459 @@
     "scale": 0.9067
    },
    "glock-mag-std-black": {
-    "x": 10.7,
-    "y": 30.0,
+    "x": -4.5,
+    "y": 34.4,
     "size": [
-     78,
-     151
+     98,
+     189
     ],
-    "scale": 0.7774
+    "scale": 0.9762
    },
    "glock-mag-ext-black": {
-    "x": -19.2,
-    "y": 82.8,
+    "x": -21.2,
+    "y": 81.5,
+    "size": [
+     105,
+     253
+    ],
+    "scale": 0.9306
+   }
+  },
+  "glock-43": {
+   "glock-mag-std-black": {
+    "x": -16.1,
+    "y": 22.2,
+    "size": [
+     106,
+     205
+    ],
+    "scale": 1.0576314490639718
+   },
+   "glock-mag-dominican": {
+    "x": -36.5,
+    "y": 55,
+    "size": [
+     126,
+     221
+    ],
+    "scale": 0.9009453084619018
+   }
+  },
+  "glock-17-gen-5": {
+   "glock-mag-std-black": {
+    "x": -6.4,
+    "y": 50.7,
+    "size": [
+     98,
+     189
+    ],
+    "scale": 0.9762
+   },
+   "glock-switch-crown-blue": {
+    "x": -2.2,
+    "y": 6.6,
+    "size": [
+     35,
+     32
+    ],
+    "scale": 0.1941
+   }
+  },
+  "glock-19": {
+   "glock-switch-crown-blue": {
+    "x": 1.7,
+    "y": 10.4,
+    "size": [
+     37,
+     33
+    ],
+    "scale": 0.20155392000000003
+   }
+  },
+  "glock-34": {
+   "glock-mag-short-black": {
+    "x": 7.9,
+    "y": 40.5,
+    "size": [
+     78,
+     137
+    ],
+    "scale": 0.8342086189462055
+   },
+   "glock-mag-std-black": {
+    "x": 1.3,
+    "y": 53.3,
+    "size": [
+     90,
+     175
+    ],
+    "scale": 0.9009453084619019
+   },
+   "glock-mag-ext-black": {
+    "x": -12.5,
+    "y": 57.1,
     "size": [
      102,
-     247
+     245
     ],
-    "scale": 0.9067
+    "scale": 0.9009453084619019
    },
    "glock-mag-drum-black": {
-    "x": -22.7,
-    "y": 72.9,
+    "x": -46.9,
+    "y": 85.1,
     "size": [
-     124,
-     230
+     156,
+     288
     ],
-    "scale": 0.8396
+    "scale": 1.0508626077899625
    },
-   "glock-mag-short-smoke": {
-    "x": -6.1,
-    "y": 71.1,
+   "glock-mag-dominican": {
+    "x": -39.2,
+    "y": 90.5,
     "size": [
-     98,
-     176
+     125,
+     219
     ],
-    "scale": 1.0576
-   },
-   "glock-mag-std-smoke": {
-    "x": -14.8,
-    "y": 85.4,
-    "size": [
-     98,
-     193
-    ],
-    "scale": 0.9793
-   },
-   "glock-mag-ext-smoke": {
-    "x": -25.3,
-    "y": 104.8,
-    "size": [
-     102,
-     248
-    ],
-    "scale": 0.9067
-   },
-   "glock-mag-drum-smoke": {
-    "x": -29.1,
-    "y": 90.9,
-    "size": [
-     134,
-     249
-    ],
-    "scale": 0.9067
-   },
-   "glock-mag-short-fde": {
-    "x": 7.5,
-    "y": 48.0,
-    "size": [
-     83,
-     149
-    ],
-    "scale": 0.8952
-   },
-   "glock-mag-ext-fde": {
-    "x": -16.1,
-    "y": 96.4,
-    "size": [
-     95,
-     229
-    ],
-    "scale": 0.8396
-   },
-   "glock-mag-drum-fde": {
-    "x": -33.2,
-    "y": 93.8,
-    "size": [
-     134,
-     248
-    ],
-    "scale": 0.9067
-   },
-   "glock-mag-chrome": {
-    "x": -38.7,
-    "y": 95.0,
+    "scale": 0.8951792584877458
+   }
+  },
+  "glock-17-gen-3": {
+   "glock-mag-snakeskin": {
+    "x": -39.8,
+    "y": 98.1,
     "size": [
      125,
      219
     ],
     "scale": 0.8952
    },
-   "glock-mag-black-damascus": {
-    "x": -33.4,
-    "y": 103.7,
-    "size": [
-     117,
-     204
-    ],
-    "scale": 0.8342
-   },
-   "glock-mag-blue-flames": {
-    "x": -47.1,
-    "y": 87.2,
-    "size": [
-     136,
-     238
-    ],
-    "scale": 0.973
-   },
-   "glock-mag-snakeskin": {
-    "x": -32.3,
-    "y": 90.5,
-    "size": [
-     118,
-     206
-    ],
-    "scale": 0.8396
-   },
    "glock-mag-skulls": {
-    "x": -39.6,
+    "x": -39,
     "y": 94.9,
     "size": [
-     127,
-     222
+     125,
+     219
     ],
-    "scale": 0.9067
+    "scale": 0.8952
    },
    "glock-mag-dominican": {
-    "x": -40.0,
-    "y": 124.2,
+    "x": -42.2,
+    "y": 98.1,
     "size": [
-     116,
-     203
+     125,
+     219
     ],
-    "scale": 0.8289
-   },
-   "glock-mag-dollar-bills": {
-    "x": -42.9,
-    "y": 124.1,
-    "size": [
-     118,
-     206
-    ],
-    "scale": 0.8396
+    "scale": 0.8952
    },
    "glock-mag-cyberpunk": {
-    "x": -29.2,
-    "y": 81.0,
+    "x": -39.4,
+    "y": 96.6,
     "size": [
-     118,
-     206
+     125,
+     219
     ],
-    "scale": 0.8396
+    "scale": 0.8952
    },
    "glock-mag-white-diamond": {
-    "x": -28.1,
-    "y": 87.6,
+    "x": -41,
+    "y": 92.4,
     "size": [
-     117,
-     206
+     125,
+     221
     ],
-    "scale": 0.8342
+    "scale": 0.8952
    },
    "glock-switch-crown-blue": {
-    "x": -10.0,
-    "y": 10.2,
-    "size": [
-     31,
-     28
-    ],
-    "scale": 0.1717
-   },
-   "glock-switch-flame-orange": {
-    "x": -4.5,
+    "x": -10.1,
     "y": 9.4,
-    "size": [
-     34,
-     31
-    ],
-    "scale": 0.1866
-   }
-  },
-  "glock-43": {
-   "glock-sight-low-profile": {
-    "x": 6.0,
-    "y": -32.4,
-    "size": [
-     66,
-     53
-    ],
-    "scale": 0.4062
-   },
-   "glock-sight-polymer-tall": {
-    "x": 7.3,
-    "y": -33.0,
-    "size": [
-     59,
-     47
-    ],
-    "scale": 0.3245
-   },
-   "glock-sight-optic-plate": {
-    "x": 9.6,
-    "y": -29.9,
-    "size": [
-     45,
-     43
-    ],
-    "scale": 0.3024
-   },
-   "glock-sight-serrated": {
-    "x": 7.9,
-    "y": -28.9,
-    "size": [
-     49,
-     42
-    ],
-    "scale": 0.3024
-   },
-   "glock-sight-bobbed": {
-    "x": 7.9,
-    "y": -27.2,
-    "size": [
-     49,
-     40
-    ],
-    "scale": 0.3024
-   },
-   "glock-sight-square-notch": {
-    "x": 9.8,
-    "y": -28.2,
-    "size": [
-     45,
-     41
-    ],
-    "scale": 0.3005
-   },
-   "glock-sight-tritium": {
-    "x": 9.8,
-    "y": -27.2,
-    "size": [
-     45,
-     39
-    ],
-    "scale": 0.3005
-   },
-   "glock-sight-suppressor": {
-    "x": 13.7,
-    "y": -30.9,
-    "size": [
-     49,
-     44
-    ],
-    "scale": 0.3024
-   },
-   "glock-sight-mos-plate": {
-    "x": 7.4,
-    "y": -29.2,
-    "size": [
-     50,
-     42
-    ],
-    "scale": 0.3024
-   },
-   "glock-sight-adjustable": {
-    "x": 12.6,
-    "y": -27.9,
-    "size": [
-     48,
-     41
-    ],
-    "scale": 0.3024
-   },
-   "glock-sight-wing": {
-    "x": 6.9,
-    "y": -28.2,
-    "size": [
-     50,
-     41
-    ],
-    "scale": 0.3024
-   },
-   "glock-sight-wide-notch": {
-    "x": 7.7,
-    "y": -25.2,
-    "size": [
-     49,
-     38
-    ],
-    "scale": 0.3024
-   },
-   "glock-mag-short-black": {
-    "x": 8.2,
-    "y": 5.4,
-    "size": [
-     88,
-     155
-    ],
-    "scale": 0.9423
-   },
-   "glock-mag-std-black": {
-    "x": -18.5,
-    "y": 64.6,
-    "size": [
-     106,
-     205
-    ],
-    "scale": 1.0576
-   },
-   "glock-mag-ext-black": {
-    "x": -14.8,
-    "y": 8.0,
-    "size": [
-     108,
-     260
-    ],
-    "scale": 0.9545
-   },
-   "glock-mag-drum-black": {
-    "x": -26.8,
-    "y": 69.6,
-    "size": [
-     124,
-     230
-    ],
-    "scale": 0.8396
-   },
-   "glock-mag-short-smoke": {
-    "x": -13.1,
-    "y": 77.4,
-    "size": [
-     91,
-     163
-    ],
-    "scale": 0.9793
-   },
-   "glock-mag-std-smoke": {
-    "x": -14.6,
-    "y": 57.2,
-    "size": [
-     97,
-     192
-    ],
-    "scale": 0.973
-   },
-   "glock-mag-ext-smoke": {
-    "x": -31.3,
-    "y": 39.1,
-    "size": [
-     119,
-     287
-    ],
-    "scale": 1.0509
-   },
-   "glock-mag-drum-smoke": {
-    "x": -34.7,
-    "y": 64.2,
-    "size": [
-     134,
-     249
-    ],
-    "scale": 0.9067
-   },
-   "glock-mag-short-fde": {
-    "x": -1.0,
-    "y": 40.7,
-    "size": [
-     84,
-     150
-    ],
-    "scale": 0.9009
-   },
-   "glock-mag-gold-damascus": {
-    "x": -26.8,
-    "y": 54.4,
-    "size": [
-     118,
-     206
-    ],
-    "scale": 0.8396
-   },
-   "glock-mag-chrome": {
-    "x": -19.2,
-    "y": 61.4,
-    "size": [
-     109,
-     190
-    ],
-    "scale": 0.7774
-   },
-   "glock-mag-black-damascus": {
-    "x": -34.3,
-    "y": 76.5,
-    "size": [
-     118,
-     206
-    ],
-    "scale": 0.8396
-   },
-   "glock-mag-red-dragon": {
-    "x": -35.8,
-    "y": 72.8,
-    "size": [
-     118,
-     206
-    ],
-    "scale": 0.8396
-   },
-   "glock-mag-blue-flames": {
-    "x": -34.3,
-    "y": 49.7,
-    "size": [
-     126,
-     221
-    ],
-    "scale": 0.9009
-   },
-   "glock-mag-galaxy": {
-    "x": -32.0,
-    "y": 65.4,
-    "size": [
-     118,
-     206
-    ],
-    "scale": 0.8396
-   },
-   "glock-mag-snakeskin": {
-    "x": -38.7,
-    "y": 63.1,
-    "size": [
-     126,
-     221
-    ],
-    "scale": 0.9009
-   },
-   "glock-mag-skulls": {
-    "x": -33.0,
-    "y": 67.6,
-    "size": [
-     117,
-     204
-    ],
-    "scale": 0.8342
-   },
-   "glock-mag-dominican": {
-    "x": -23.7,
-    "y": 61.4,
-    "size": [
-     108,
-     189
-    ],
-    "scale": 0.7724
-   },
-   "glock-mag-dollar-bills": {
-    "x": -30.5,
-    "y": 61.6,
-    "size": [
-     118,
-     206
-    ],
-    "scale": 0.8396
-   },
-   "glock-mag-cyberpunk": {
-    "x": -25.4,
-    "y": 77.4,
-    "size": [
-     107,
-     188
-    ],
-    "scale": 0.7675
-   },
-   "glock-mag-white-diamond": {
-    "x": -32.3,
-    "y": 64.1,
-    "size": [
-     116,
-     205
-    ],
-    "scale": 0.8289
-   }
-  },
-  "glock-19": {
-   "glock-sight-wing": {
-    "x": 26.1,
-    "y": -27.4,
-    "size": [
-     46,
-     38
-    ],
-    "scale": 0.28
-   },
-   "glock-mag-short-black": {
-    "x": 12.2,
-    "y": 28.5,
-    "size": [
-     76,
-     133
-    ],
-    "scale": 0.8131
-   },
-   "glock-mag-std-black": {
-    "x": -1.5,
-    "y": 13.3,
-    "size": [
-     102,
-     197
-    ],
-    "scale": 1.0177
-   },
-   "glock-mag-ext-black": {
-    "x": -17.2,
-    "y": 62.1,
-    "size": [
-     111,
-     266
-    ],
-    "scale": 0.9793
-   },
-   "glock-mag-drum-black": {
-    "x": -16.8,
-    "y": 91.7,
-    "size": [
-     115,
-     213
-    ],
-    "scale": 0.7774
-   },
-   "glock-switch-crown-blue": {
-    "x": 3.3,
-    "y": 11.2,
     "size": [
      37,
      33
     ],
-    "scale": 0.2016
+    "scale": 0.20155392000000003
    }
   },
-  "glock-34": {
+  "glock-22": {
    "glock-mag-std-black": {
-    "x": 26.1,
-    "y": 89.3,
+    "x": -4,
+    "y": 53.1,
     "size": [
-     39,
-     75
+     98,
+     189
     ],
-    "scale": 0.3864
+    "scale": 0.9762
+   },
+   "glock-mag-dollar-bills": {
+    "x": -35.3,
+    "y": 95.6,
+    "size": [
+     118,
+     206
+    ],
+    "scale": 0.8396
    }
   },
-  "glock-17-gen-3": {
+  "glock-19-gen-4-two-tone": {
+   "glock-mag-short-black": {
+    "x": 7.3,
+    "y": 41.3,
+    "size": [
+     71,
+     125
+    ],
+    "scale": 0.7626
+   },
+   "glock-mag-std-black": {
+    "x": 1.7,
+    "y": 17.5,
+    "size": [
+     88,
+     171
+    ],
+    "scale": 0.8837576305215302
+   },
+   "glock-mag-ext-black": {
+    "x": -8.1,
+    "y": 7.5,
+    "size": [
+     101,
+     242
+    ],
+    "scale": 0.8894966400000001
+   },
    "glock-mag-drum-black": {
-    "x": -32.8,
-    "y": 96.3,
+    "x": -27.7,
+    "y": 91.3,
+    "size": [
+     113,
+     209
+    ],
+    "scale": 0.7626
+   },
+   "glock-mag-white-diamond": {
+    "x": -30.2,
+    "y": 67.1,
+    "size": [
+     114,
+     201
+    ],
+    "scale": 0.8130995525836802
+   },
+   "glock-switch-crown-blue": {
+    "x": -2.3,
+    "y": 7.8,
+    "size": [
+     36,
+     32
+    ],
+    "scale": 0.19518622437271674
+   }
+  },
+  "glock-19-gen-5-two-tone": {
+   "glock-mag-short-black": {
+    "x": -2.6,
+    "y": 43.8,
+    "size": [
+     84,
+     149
+    ],
+    "scale": 0.9067
+   },
+   "glock-mag-std-black": {
+    "x": -10.8,
+    "y": 39.9,
+    "size": [
+     98,
+     189
+    ],
+    "scale": 0.9762
+   },
+   "glock-mag-ext-black": {
+    "x": -22.2,
+    "y": 64.6,
+    "size": [
+     105,
+     253
+    ],
+    "scale": 0.9306
+   },
+   "glock-mag-drum-black": {
+    "x": -34.2,
+    "y": 82.2,
     "size": [
      132,
      245
     ],
     "scale": 0.8952
-   },
-   "glock-mag-chrome": {
-    "x": -37.3,
-    "y": 92.3,
-    "size": [
-     125,
-     219
-    ],
-    "scale": 0.8952
-   },
-   "glock-switch-crown-blue": {
-    "x": -6.9,
-    "y": 9.4,
-    "size": [
-     37,
-     33
-    ],
-    "scale": 0.2016
-   },
-   "glock-switch-smiley-white": {
-    "x": -2.9,
-    "y": 11.8,
-    "size": [
-     34,
-     30
-    ],
-    "scale": 0.1866
-   }
-  },
-  "glock-19-gen-4-two-tone": {
-   "glock-sight-low-profile": {
-    "x": 19.2,
-    "y": -22.9,
-    "size": [
-     45,
-     36
-    ],
-    "scale": 0.28
-   },
-   "glock-mag-std-black": {
-    "x": 7.3,
-    "y": 32.7,
-    "size": [
-     76,
-     148
-    ],
-    "scale": 0.7626
-   },
-   "glock-switch-crown-blue": {
-    "x": -3.1,
-    "y": 4.6,
-    "size": [
-     40,
-     36
-    ],
-    "scale": 0.2177
-   }
-  },
-  "hk-usp": {
-   "glock-mag-std-black": {
-    "x": 1.2,
-    "y": 93.3,
-    "size": [
-     98,
-     190
-    ],
-    "scale": 0.9793
    }
   }
  },
  "localRefs": {
+  "akm": {
+   "mag": {
+    "dx": 4.89,
+    "dy": -12.8,
+    "sr": 1.3561,
+    "n": 4
+   }
+  },
+  "akms": {
+   "mag": {
+    "dx": 8.38,
+    "dy": -15.2,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "aks-74u": {
+   "mag": {
+    "dx": 8.89,
+    "dy": -13.6,
+    "sr": 1.3605,
+    "n": 2
+   }
+  },
+  "ak-74": {
+   "mag": {
+    "dx": 5.4,
+    "dy": -12.0,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ak-74m": {
+   "mag": {
+    "dx": 4.83,
+    "dy": -13.6,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ak-101": {
+   "mag": {
+    "dx": 5.24,
+    "dy": -13.2,
+    "sr": 1.3402,
+    "n": 4
+   }
+  },
+  "ak-103": {
+   "mag": {
+    "dx": 5.09,
+    "dy": -19.2,
+    "sr": 1.3605,
+    "n": 5
+   }
+  },
+  "ak-74n": {
+   "mag": {
+    "dx": 4.6,
+    "dy": -8.0,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ak-74m3": {
+   "mag": {
+    "dx": -0.14,
+    "dy": -4.4,
+    "sr": 1.0368,
+    "n": 8
+   }
+  },
+  "ak-74m-km-ak": {
+   "mag": {
+    "dx": -0.05,
+    "dy": -8.8,
+    "sr": 0.9112,
+    "n": 12
+   }
+  },
+  "type-56": {
+   "mag": {
+    "dx": 3.58,
+    "dy": -16.0,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "mpi-km": {
+   "mag": {
+    "dx": 2.78,
+    "dy": -16.0,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ak-108": {
+   "mag": {
+    "dx": 3.59,
+    "dy": -16.8,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ak-109": {
+   "mag": {
+    "dx": 1.98,
+    "dy": -16.0,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ak-202": {
+   "mag": {
+    "dx": 4.6,
+    "dy": -16.0,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ak-203": {
+   "mag": {
+    "dx": 4.29,
+    "dy": -15.2,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ak-12": {
+   "mag": {
+    "dx": 5.19,
+    "dy": -17.6,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "rpk": {
+   "mag": {
+    "dx": 0.49,
+    "dy": -10.0,
+    "sr": 1.3605,
+    "n": 4
+   }
+  },
+  "rpk-74": {
+   "mag": {
+    "dx": 1.99,
+    "dy": -10.4,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
   "aims-74": {
    "mag": {
+    "dx": 3.19,
+    "dy": -10.6,
+    "sr": 1.163,
+    "n": 2
+   }
+  },
+  "type-56-1": {
+   "mag": {
+    "dx": 5.4,
+    "dy": -17.6,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ak-104": {
+   "mag": {
+    "dx": 4.23,
+    "dy": -18.4,
+    "sr": 1.3431,
+    "n": 3
+   }
+  },
+  "ak-15": {
+   "mag": {
+    "dx": 3.58,
+    "dy": -16.8,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ak-19": {
+   "mag": {
     "dx": 1.6,
+    "dy": -18.4,
+    "sr": 1.2516,
+    "n": 13
+   }
+  },
+  "aks-74un": {
+   "mag": {
+    "dx": -0.73,
     "dy": -12.8,
-    "sr": 1.0
+    "sr": 0.9568,
+    "n": 8
+   }
+  },
+  "ak-200": {
+   "mag": {
+    "dx": 4.38,
+    "dy": -15.2,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "vepr": {
+   "mag": {
+    "dx": 0.0,
+    "dy": -13.6,
+    "sr": 1.08,
+    "n": 9
+   }
+  },
+  "ak-205": {
+   "mag": {
+    "dx": 5.18,
+    "dy": -14.4,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ar-m1": {
+   "mag": {
+    "dx": 4.39,
+    "dy": -13.6,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "akmn": {
+   "mag": {
+    "dx": 5.19,
+    "dy": -16.0,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ak-47-type-3": {
+   "mag": {
+    "dx": 3.29,
+    "dy": -14.8,
+    "sr": 1.3605,
+    "n": 4
+   }
+  },
+  "ak-107": {
+   "mag": {
+    "dx": 4.39,
+    "dy": -16.8,
+    "sr": 1.2597,
+    "n": 3
+   }
+  },
+  "wz-88-tantal": {
+   "mag": {
+    "dx": 4.39,
+    "dy": -15.2,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ak-12-2012": {
+   "mag": {
+    "dx": 5.19,
+    "dy": -17.6,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "pp-19-01-vityaz": {
+   "mag": {
+    "dx": 5.99,
+    "dy": -15.2,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "saiga-12": {
+   "mag": {
+    "dx": 8.52,
+    "dy": -4.0,
+    "sr": 1.0,
+    "n": 8
+   }
+  },
+  "ak-103-1": {
+   "mag": {
+    "dx": 10.78,
+    "dy": -15.2,
+    "sr": 1.3431,
+    "n": 3
+   }
+  },
+  "ak-308": {
+   "mag": {
+    "dx": 12.25,
+    "dy": -20.0,
+    "sr": 1.08,
+    "n": 13
+   }
+  },
+  "mpi-ak-74n": {
+   "mag": {
+    "dx": 3.0,
+    "dy": -16.8,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ak-201": {
+   "mag": {
+    "dx": 2.78,
+    "dy": -10.4,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "akmsn": {
+   "mag": {
+    "dx": 4.1,
+    "dy": -16.8,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "zastava-m70": {
+   "mag": {
+    "dx": 4.39,
+    "dy": -13.6,
+    "sr": 1.3605,
+    "n": 3
+   }
+  },
+  "ar-m1f": {
+   "mag": {
+    "dx": 3.58,
+    "dy": -15.2,
+    "sr": 1.3605,
+    "n": 3
    }
   },
   "m16a1": {
-   "mag": {
-    "dx": -14.8299,
-    "dy": -1.75,
-    "sr": 0.8464
+   "backgrip": {
+    "dx": 3.03,
+    "dy": 0.9,
+    "sr": 1.0662,
+    "n": 1
    }
   },
   "m16a2": {
-   "mag": {
-    "dx": -15.5029,
-    "dy": -5.25,
-    "sr": 0.8832
+   "frontgrip": {
+    "dx": 38.4,
+    "dy": 0.1,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "m16a4": {
-   "mag": {
-    "dx": -15.5668,
-    "dy": -2.1,
-    "sr": 0.914112
-   },
-   "optic": {
-    "dx": -12.4,
-    "dy": -1.2564,
-    "sr": 1.0
+   "frontgrip": {
+    "dx": 36.0,
+    "dy": 0.1,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "car-15": {
-   "mag": {
-    "dx": 10.5,
-    "dy": 2.6,
-    "sr": 0.92
+   "backgrip": {
+    "dx": 1.33,
+    "dy": 2.5,
+    "sr": 1.1664,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 29.6,
+    "dy": -1.5,
+    "sr": 1.0,
+    "n": 1
+   }
+  },
+  "m4": {
+   "optic": {
+    "dx": 2.6,
+    "dy": -4.5,
+    "sr": 1.0,
+    "n": 1
+   },
+   "backgrip": {
+    "dx": 3.83,
+    "dy": 0.9,
+    "sr": 1.0731,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 32.8,
+    "dy": 0.9,
+    "sr": 1.0,
+    "n": 1
+   }
+  },
+  "m4a1": {
+   "optic": {
+    "dx": 4.2,
+    "dy": 1.1,
+    "sr": 1.0,
+    "n": 1
+   },
+   "backgrip": {
+    "dx": 0.53,
+    "dy": -1.5,
+    "sr": 1.1664,
+    "n": 1
    }
   },
   "colt-ar-15-sporter": {
-   "mag": {
-    "dx": 21.0,
-    "dy": -4.2,
-    "sr": 1.0
+   "backgrip": {
+    "dx": -0.27,
+    "dy": 4.1,
+    "sr": 1.1664,
+    "n": 1
    },
-   "optic": {
-    "dx": 11.7,
-    "dy": -20.2,
-    "sr": 1.0
+   "frontgrip": {
+    "dx": 54.4,
+    "dy": 0.1,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "m4-mws": {
-   "mag": {
-    "dx": 17.9083,
-    "dy": 5.8,
-    "sr": 0.96438111
+   "backgrip": {
+    "dx": 8.43,
+    "dy": 1.1,
+    "sr": 1.2597,
+    "n": 1
    },
-   "optic": {
-    "dx": 14.75,
-    "dy": -1.2,
-    "sr": 1.0
+   "frontgrip": {
+    "dx": 54.4,
+    "dy": 0.1,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "m4a1-sopmod-block-1": {
-   "mag": {
-    "dx": -0.7981,
-    "dy": -11.55,
-    "sr": 0.92
-   },
-   "optic": {
-    "dx": 8.0,
-    "dy": -20.3,
-    "sr": 1.0
+   "backgrip": {
+    "dx": 0.53,
+    "dy": 0.9,
+    "sr": 1.1664,
+    "n": 1
    }
   },
   "m4a1-urgi": {
-   "mag": {
-    "dx": -5.6,
-    "dy": -8.4,
-    "sr": 1.0
-   },
-   "optic": {
-    "dx": 8.6,
-    "dy": -19.6,
-    "sr": 1.0
+   "backgrip": {
+    "dx": 2.93,
+    "dy": 0.1,
+    "sr": 1.1664,
+    "n": 1
    }
   },
   "l119a1": {
-   "mag": {
-    "dx": -2.3186,
-    "dy": 0.0,
-    "sr": 0.8464
+   "optic": {
+    "dx": 1.8,
+    "dy": -5.3,
+    "sr": 1.0,
+    "n": 1
+   },
+   "backgrip": {
+    "dx": 2.13,
+    "dy": -0.7,
+    "sr": 1.1664,
+    "n": 1
    }
   },
   "mk18": {
-   "mag": {
-    "dx": -2.1,
-    "dy": -14.7,
-    "sr": 1.0
-   },
-   "optic": {
-    "dx": 6.75,
-    "dy": -19.2,
-    "sr": 1.0
+   "backgrip": {
+    "dx": -0.27,
+    "dy": -1.5,
+    "sr": 1.1664,
+    "n": 1
    }
   },
   "m16a3": {
-   "mag": {
-    "dx": -0.8751,
-    "dy": 0.0,
-    "sr": 0.92
+   "optic": {
+    "dx": 5.8,
+    "dy": -0.5,
+    "sr": 1.0,
+    "n": 1
+   },
+   "backgrip": {
+    "dx": 1.33,
+    "dy": 1.7,
+    "sr": 1.1664,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 8.8,
+    "dy": 2.5,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "m4-carbine": {
-   "mag": {
-    "dx": -0.8751,
-    "dy": 0.0,
-    "sr": 0.92
+   "optic": {
+    "dx": 5.0,
+    "dy": -1.3,
+    "sr": 1.0,
+    "n": 1
+   },
+   "backgrip": {
+    "dx": 3.73,
+    "dy": 2.5,
+    "sr": 1.1664,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 20.8,
+    "dy": 0.9,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "colt-model-727": {
-   "mag": {
-    "dx": -1.2082,
-    "dy": 0.0,
-    "sr": 0.92
+   "optic": {
+    "dx": 3.96,
+    "dy": -0.28,
+    "sr": 1.0365,
+    "n": 2
+   },
+   "backgrip": {
+    "dx": 2.13,
+    "dy": -2.3,
+    "sr": 1.1664,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 23.2,
+    "dy": 0.1,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "colt-model-723": {
-   "mag": {
-    "dx": 10.2108,
-    "dy": 0.7,
-    "sr": 1.0
+   "optic": {
+    "dx": 10.2,
+    "dy": -0.95,
+    "sr": 1.0,
+    "n": 8
+   },
+   "backgrip": {
+    "dx": 2.13,
+    "dy": 0.1,
+    "sr": 1.1664,
+    "n": 1
    }
   },
   "m4a1-pip": {
-   "mag": {
-    "dx": 0.0,
-    "dy": -12.25,
-    "sr": 1.0
+   "backgrip": {
+    "dx": 1.33,
+    "dy": -0.7,
+    "sr": 1.1664,
+    "n": 1
    }
   },
   "sig-m400": {
-   "mag": {
-    "dx": -1.2164,
-    "dy": 0.0,
-    "sr": 0.92
-   },
    "optic": {
-    "dx": 10.4,
-    "dy": -1.8,
-    "sr": 1.0
+    "dx": 0.0,
+    "dy": 0.0,
+    "sr": 0.9936,
+    "n": 1
+   },
+   "backgrip": {
+    "dx": 2.93,
+    "dy": 4.9,
+    "sr": 1.1664,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 54.4,
+    "dy": 0.9,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "m4a1-block-2": {
-   "mag": {
-    "dx": 14.3,
-    "dy": -3.85,
-    "sr": 1.0
+   "backgrip": {
+    "dx": 0.75,
+    "dy": -3.1,
+    "sr": 1.1589,
+    "n": 1
    }
   },
   "lwrc-m6": {
-   "mag": {
-    "dx": 9.1,
-    "dy": 0.0,
-    "sr": 1.0
+   "optic": {
+    "dx": 13.0,
+    "dy": 1.9,
+    "sr": 1.0,
+    "n": 1
+   },
+   "backgrip": {
+    "dx": 2.03,
+    "dy": 3.5,
+    "sr": 1.2597,
+    "n": 1
    }
   },
   "daniel-defense-ddm4": {
-   "mag": {
-    "dx": 5.95,
-    "dy": -10.5,
-    "sr": 0.9968
+   "backgrip": {
+    "dx": 6.13,
+    "dy": 1.7,
+    "sr": 1.1664,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 52.8,
+    "dy": 0.1,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "colt-model-733": {
-   "mag": {
-    "dx": -4.2,
-    "dy": -15.4,
-    "sr": 1.0
+   "backgrip": {
+    "dx": 1.33,
+    "dy": -2.3,
+    "sr": 1.1664,
+    "n": 1
    }
   },
   "xm4": {
-   "mag": {
-    "dx": -1.2164,
-    "dy": 0.0,
-    "sr": 0.92
+   "optic": {
+    "dx": 5.8,
+    "dy": -1.3,
+    "sr": 1.0,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 16.0,
+    "dy": 0.1,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "sig516": {
-   "mag": {
-    "dx": -1.98,
-    "dy": -11.2,
-    "sr": 0.92
+   "backgrip": {
+    "dx": -0.27,
+    "dy": 0.1,
+    "sr": 1.1664,
+    "n": 1
    },
-   "optic": {
-    "dx": -1.0,
-    "dy": -18.9,
-    "sr": 1.0
+   "frontgrip": {
+    "dx": -16.0,
+    "dy": -0.7,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "hk416": {
-   "mag": {
-    "dx": 6.65,
-    "dy": -0.35,
-    "sr": 1.0
+   "backgrip": {
+    "dx": 5.46,
+    "dy": 1.7,
+    "sr": 1.2516,
+    "n": 1
    },
-   "optic": {
-    "dx": 7.9,
-    "dy": -1.9496,
-    "sr": 0.92
+   "frontgrip": {
+    "dx": 53.6,
+    "dy": -0.7,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "hk417": {
-   "mag": {
-    "dx": -1.2792,
-    "dy": 0.0,
-    "sr": 0.92
-   },
-   "optic": {
-    "dx": -5.9783,
-    "dy": -3.9,
-    "sr": 1.08
+   "backgrip": {
+    "dx": 2.13,
+    "dy": -0.7,
+    "sr": 1.1664,
+    "n": 1
    }
   },
   "diemaco-c8": {
-   "mag": {
-    "dx": -1.4,
-    "dy": 0.0,
-    "sr": 1.0
+   "optic": {
+    "dx": 2.6,
+    "dy": 0.3,
+    "sr": 1.0,
+    "n": 1
+   },
+   "backgrip": {
+    "dx": 2.93,
+    "dy": 0.9,
+    "sr": 1.1664,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 47.2,
+    "dy": -0.7,
+    "sr": 1.0,
+    "n": 1
+   }
+  },
+  "m4-cqbr": {
+   "optic": {
+    "dx": 3.4,
+    "dy": -0.5,
+    "sr": 1.0,
+    "n": 1
+   },
+   "backgrip": {
+    "dx": 3.73,
+    "dy": -0.7,
+    "sr": 1.1664,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 26.4,
+    "dy": 0.1,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "sw-mp15": {
-   "mag": {
-    "dx": 0.0,
-    "dy": 0.0,
-    "sr": 0.9936
-   },
-   "optic": {
-    "dx": 9.3,
-    "dy": -3.1,
-    "sr": 1.0
+   "backgrip": {
+    "dx": -0.97,
+    "dy": -2.3,
+    "sr": 1.08,
+    "n": 1
    }
   },
   "mk12-mod-1": {
-   "mag": {
-    "dx": -1.5536,
-    "dy": -0.7,
-    "sr": 0.957056
-   },
+   "backgrip": {
+    "dx": 3.83,
+    "dy": 0.9,
+    "sr": 1.0731,
+    "n": 1
+   }
+  },
+  "l119a2": {
    "optic": {
-    "dx": 15.9,
-    "dy": -17.0,
-    "sr": 1.0
+    "dx": 3.4,
+    "dy": 1.1,
+    "sr": 1.0,
+    "n": 1
+   },
+   "backgrip": {
+    "dx": 2.25,
+    "dy": -0.7,
+    "sr": 1.0697,
+    "n": 2
    }
   },
   "bushmaster-xm-15": {
-   "mag": {
-    "dx": 10.2,
-    "dy": 1.75,
-    "sr": 1.0
-   },
-   "optic": {
-    "dx": 14.3,
-    "dy": -1.6,
-    "sr": 1.0
+   "backgrip": {
+    "dx": 1.33,
+    "dy": 0.1,
+    "sr": 1.1664,
+    "n": 1
    }
   },
   "mk12-mod-0": {
-   "mag": {
-    "dx": 7.7,
-    "dy": 7.0,
-    "sr": 1.0
+   "optic": {
+    "dx": 5.8,
+    "dy": -1.3,
+    "sr": 1.0,
+    "n": 1
+   },
+   "backgrip": {
+    "dx": 1.33,
+    "dy": -3.9,
+    "sr": 1.1664,
+    "n": 1
    }
   },
   "kac-sr-15": {
-   "mag": {
-    "dx": -1.2893,
-    "dy": 0.0,
-    "sr": 0.9568
+   "optic": {
+    "dx": 8.2,
+    "dy": -3.7,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "diemaco-c7": {
-   "mag": {
-    "dx": -9.04,
-    "dy": 0.35,
-    "sr": 1.0
+   "backgrip": {
+    "dx": 2.13,
+    "dy": 3.3,
+    "sr": 1.1664,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 33.6,
+    "dy": 0.1,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "xm16e1": {
-   "mag": {
-    "dx": -1.2164,
-    "dy": 0.0,
-    "sr": 0.92
+   "backgrip": {
+    "dx": 3.73,
+    "dy": 2.5,
+    "sr": 1.1664,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 14.4,
+    "dy": 0.9,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "pof-p415": {
-   "mag": {
-    "dx": 7.15,
-    "dy": -11.9,
-    "sr": 1.0
-   },
-   "optic": {
-    "dx": 13.6,
-    "dy": -20.6493,
-    "sr": 1.0
+   "backgrip": {
+    "dx": -0.85,
+    "dy": -0.7,
+    "sr": 1.1515,
+    "n": 1
    }
   },
   "remington-r4": {
-   "mag": {
-    "dx": 1.9249,
-    "dy": 1.4,
-    "sr": 0.92
+   "optic": {
+    "dx": -0.6,
+    "dy": -0.5,
+    "sr": 1.0,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 24.0,
+    "dy": 1.7,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "hk416a5": {
-   "mag": {
-    "dx": 8.75,
-    "dy": -3.5,
-    "sr": 1.0
-   },
-   "optic": {
-    "dx": 16.45,
-    "dy": -19.65,
-    "sr": 1.0
+   "backgrip": {
+    "dx": -1.97,
+    "dy": 1.9,
+    "sr": 1.2597,
+    "n": 1
    }
   },
   "mk18-mod-1": {
-   "mag": {
-    "dx": 0.0,
-    "dy": -13.0,
-    "sr": 1.0
+   "backgrip": {
+    "dx": -2.67,
+    "dy": 2.5,
+    "sr": 1.1664,
+    "n": 1
    },
-   "optic": {
-    "dx": 3.1,
-    "dy": -21.2,
-    "sr": 1.0
+   "frontgrip": {
+    "dx": 47.2,
+    "dy": -24.7,
+    "sr": 1.0,
+    "n": 1
    }
   },
-  "rock-river-lar-9": {
-   "optic": {
-    "dx": 16.6,
-    "dy": -19.9,
-    "sr": 1.0
+  "colt-ro635": {
+   "backgrip": {
+    "dx": 3.73,
+    "dy": 1.7,
+    "sr": 1.1664,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 28.0,
+    "dy": 0.9,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "armalite-ar-10": {
-   "optic": {
-    "dx": 6.24615,
-    "dy": -22.237,
-    "sr": 1.0
-   },
    "backgrip": {
-    "dx": 1.4517,
-    "dy": 1.95,
-    "sr": 1.11575893
+    "dx": -1.17,
+    "dy": 2.4,
+    "sr": 1.2597,
+    "n": 1
    },
    "frontgrip": {
-    "dx": 50.4,
+    "dx": 51.4,
     "dy": 1.8,
-    "sr": 1.0
+    "sr": 1.08,
+    "n": 2
    }
   },
   "fn-15": {
-   "mag": {
-    "dx": 9.1,
-    "dy": -9.85,
-    "sr": 1.0
+   "backgrip": {
+    "dx": 1.23,
+    "dy": 1.9,
+    "sr": 1.2597,
+    "n": 1
    },
-   "optic": {
-    "dx": 20.1,
-    "dy": -21.4,
-    "sr": 1.0
+   "frontgrip": {
+    "dx": 46.4,
+    "dy": 1.7,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "lmt-defender": {
-   "mag": {
-    "dx": 0.90715,
-    "dy": -0.7,
-    "sr": 0.99042048
+   "optic": {
+    "dx": 13.0,
+    "dy": -1.3,
+    "sr": 1.0,
+    "n": 1
+   },
+   "backgrip": {
+    "dx": 11.88,
+    "dy": 3.5,
+    "sr": 1.2053,
+    "n": 2
    }
   },
   "bcm-recce-16": {
-   "optic": {
-    "dx": 4.452,
-    "dy": -1.874,
-    "sr": 0.92
-   },
    "backgrip": {
-    "dx": 6.7659,
-    "dy": 0.8,
-    "sr": 1.08
-   },
-   "frontgrip": {
-    "dx": 61.6,
-    "dy": 0.0,
-    "sr": 1.0
+    "dx": 0.93,
+    "dy": 1.8,
+    "sr": 1.2597,
+    "n": 1
    }
   },
   "t91": {
-   "mag": {
-    "dx": -1.2474,
-    "dy": 0.0,
-    "sr": 0.92
+   "optic": {
+    "dx": 9.8,
+    "dy": -2.1,
+    "sr": 1.0,
+    "n": 1
+   },
+   "backgrip": {
+    "dx": -2.67,
+    "dy": 0.1,
+    "sr": 1.1664,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 48.8,
+    "dy": 0.9,
+    "sr": 1.0,
+    "n": 1
+   }
+  },
+  "lwrc-m6a2": {
+   "optic": {
+    "dx": 9.0,
+    "dy": -0.5,
+    "sr": 1.0,
+    "n": 1
+   },
+   "backgrip": {
+    "dx": -0.37,
+    "dy": -0.5,
+    "sr": 1.2597,
+    "n": 1
+   },
+   "frontgrip": {
+    "dx": 50.4,
+    "dy": 1.7,
+    "sr": 1.0,
+    "n": 1
    }
   },
   "glock-17": {
    "optic": {
-    "dx": 0.9392,
-    "dy": 2.7152,
-    "sr": 1.1664
+    "dx": 4.16,
+    "dy": 3.39,
+    "sr": 1.2597,
+    "n": 1
    },
    "mag": {
-    "dx": -21.717,
-    "dy": 117.596,
-    "sr": 2.13137919
+    "dx": -5.4,
+    "dy": 20.11,
+    "sr": 2.1251,
+    "n": 2
    },
    "switch": {
-    "dx": -25.0,
-    "dy": -3.45,
-    "sr": 1.119744
+    "dx": -15.7,
+    "dy": -2.2,
+    "sr": 1.0731,
+    "n": 1
+   }
+  },
+  "glock-19-gen-4": {
+   "mag": {
+    "dx": -11.62,
+    "dy": 72.73,
+    "sr": 2.3243,
+    "n": 1
+   }
+  },
+  "glock-26": {
+   "mag": {
+    "dx": -41.57,
+    "dy": 92.08,
+    "sr": 2.1617,
+    "n": 2
+   }
+  },
+  "glock-19x": {
+   "mag": {
+    "dx": 5.98,
+    "dy": 44.73,
+    "sr": 2.2157,
+    "n": 3
    }
   },
   "glock-43": {
-   "optic": {
-    "dx": 2.405,
-    "dy": 2.9301,
-    "sr": 1.08
-   },
    "mag": {
-    "dx": -40.5189,
-    "dy": 103.9873,
-    "sr": 1.99900463
+    "dx": -43.93,
+    "dy": 98.92,
+    "sr": 2.3316,
+    "n": 2
+   }
+  },
+  "glock-17-gen-5": {
+   "mag": {
+    "dx": -14.02,
+    "dy": 68.73,
+    "sr": 2.3243,
+    "n": 1
+   },
+   "switch": {
+    "dx": -16.7,
+    "dy": -3.4,
+    "sr": 1.2131,
+    "n": 1
    }
   },
   "glock-19": {
-   "optic": {
-    "dx": 7.2,
-    "dy": 0.8,
-    "sr": 1.0
-   },
-   "mag": {
-    "dx": -2.3362,
-    "dy": 68.7669,
-    "sr": 2.13374452
-   },
    "switch": {
-    "dx": -15.2,
-    "dy": -1.3,
-    "sr": 1.259712
+    "dx": -16.8,
+    "dy": -2.1,
+    "sr": 1.2597,
+    "n": 1
    }
   },
   "glock-34": {
    "mag": {
-    "dx": -0.99,
-    "dy": -5.907,
-    "sr": 0.92
+    "dx": -9.14,
+    "dy": 97.36,
+    "sr": 2.1451,
+    "n": 5
    }
   },
   "glock-17-gen-3": {
    "mag": {
-    "dx": -23.9533,
-    "dy": 127.5839,
-    "sr": 2.13137919
+    "dx": -43.17,
+    "dy": 122.01,
+    "sr": 2.1314,
+    "n": 5
    },
    "switch": {
-    "dx": -21.15,
-    "dy": -1.65,
-    "sr": 1.213056
+    "dx": -25.6,
+    "dy": -2.1,
+    "sr": 1.2597,
+    "n": 1
+   }
+  },
+  "glock-22": {
+   "mag": {
+    "dx": -25.97,
+    "dy": 89.67,
+    "sr": 2.1617,
+    "n": 2
    }
   },
   "glock-19-gen-4-two-tone": {
-   "optic": {
-    "dx": 10.4,
-    "dy": 4.0,
-    "sr": 1.0
-   },
    "mag": {
-    "dx": -21.58,
-    "dy": 20.3615,
-    "sr": 1.81561931
+    "dx": -23.22,
+    "dy": 55.79,
+    "sr": 1.936,
+    "n": 5
    },
    "switch": {
-    "dx": -12.1,
-    "dy": -5.4,
-    "sr": 1.36048896
+    "dx": -13.3,
+    "dy": -4.2,
+    "sr": 1.2199,
+    "n": 1
    }
   },
-  "hk-usp": {
+  "glock-19-gen-5-two-tone": {
    "mag": {
-    "dx": -19.32,
-    "dy": 108.6105,
-    "sr": 2.331639
+    "dx": -29.2,
+    "dy": 95.85,
+    "sr": 2.1873,
+    "n": 4
    }
   }
  },
  "globalRefs": {
+  "ak762|mag|mag30": {
+   "dx": 2.06,
+   "dy": -9.6,
+   "sr": 1.0,
+   "n": 19
+  },
   "ak762|mag|drum": {
-   "dx": 1.6,
-   "dy": -12.8,
-   "sr": 1.0
+   "dx": 4.39,
+   "dy": -15.2,
+   "sr": 1.3605,
+   "n": 126
   },
-  "ar556|mag|mag20": {
+  "ak762|mag|mag20": {
+   "dx": 2.11,
+   "dy": -8.0,
+   "sr": 1.08,
+   "n": 19
+  },
+  "ak762|mag|mag40": {
    "dx": 0.0,
-   "dy": -5.5,
-   "sr": 1.0
-  },
-  "ar556|mag|mag30": {
-   "dx": 0.0,
-   "dy": 0.0,
-   "sr": 1.0
-  },
-  "ar556|mag|mag40": {
-   "dx": 0.0,
-   "dy": -1.4,
-   "sr": 0.98724096
-  },
-  "ar556|mag|drum": {
-   "dx": -2.259,
-   "dy": 0.0,
-   "sr": 1.0
-  },
-  "picatinny|optic|": {
-   "dx": 9.75,
-   "dy": -18.95,
-   "sr": 1.0
+   "dy": -9.6,
+   "sr": 0.9936,
+   "n": 19
   },
   "ar-backgrip|backgrip|": {
-   "dx": 3.876,
+   "dx": 1.68,
    "dy": 0.9,
-   "sr": 1.08
+   "sr": 1.1664,
+   "n": 44
   },
   "ar-frontgrip|frontgrip|": {
-   "dx": 56.0,
-   "dy": 0.9,
-   "sr": 1.0
+   "dx": 37.2,
+   "dy": 0.1,
+   "sr": 1.0,
+   "n": 26
+  },
+  "picatinny|optic|": {
+   "dx": 5.8,
+   "dy": -0.5,
+   "sr": 1.0,
+   "n": 27
   },
   "glock-sight|optic|": {
-   "dx": 2.4076,
-   "dy": 2.928,
-   "sr": 1.08
-  },
-  "glock9|mag|short": {
-   "dx": -10.8482,
-   "dy": 32.036,
-   "sr": 2.158925
+   "dx": 4.16,
+   "dy": 3.39,
+   "sr": 1.2597,
+   "n": 1
   },
   "glock9|mag|std": {
-   "dx": -20.45,
-   "dy": 71.09465,
-   "sr": 2.32417775
+   "dx": -12.82,
+   "dy": 68.33,
+   "sr": 2.3243,
+   "n": 10
   },
-  "glock9|mag|ext": {
-   "dx": -18.8074,
-   "dy": 124.5825,
-   "sr": 2.21572231
-  },
-  "glock9|mag|drum": {
-   "dx": -6.6448,
-   "dy": 133.2715,
-   "sr": 2.13137919
-  },
-  "glock9|mag|custom": {
-   "dx": -42.6976,
-   "dy": 108.2556,
-   "sr": 1.99900463
+  "glock9|mag|short": {
+   "dx": -6.21,
+   "dy": 32.04,
+   "sr": 2.1588,
+   "n": 5
   },
   "glock-switch|switch|": {
-   "dx": -20.7,
-   "dy": -2.6,
-   "sr": 1.213056
+   "dx": -16.7,
+   "dy": -2.2,
+   "sr": 1.2199,
+   "n": 5
+  },
+  "glock9|mag|custom": {
+   "dx": -43.55,
+   "dy": 117.29,
+   "sr": 2.1314,
+   "n": 10
+  },
+  "glock9|mag|ext": {
+   "dx": -14.15,
+   "dy": 110.17,
+   "sr": 2.1804,
+   "n": 4
+  },
+  "glock9|mag|drum": {
+   "dx": -22.64,
+   "dy": 132.48,
+   "sr": 2.1314,
+   "n": 3
   }
  }
 }

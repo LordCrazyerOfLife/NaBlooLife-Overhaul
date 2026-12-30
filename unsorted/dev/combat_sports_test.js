@@ -25,7 +25,7 @@ w.notice = (t, b, cb) => { if (typeof cb === "function") cb(); };
 w.setTimeout = (f) => { try { f(); } catch (e) { console.log("FAIL boot " + e.message); } return 0; };
 
 let mode = "first";
-const STOP = /^(Cancel|Back|Not now|Keep fighting|Decline|Nothing|Boxing or MMA)/;
+const STOP = /^(Cancel|Back|Not now|Keep fighting|Decline|Nothing|Boxing$|Boxing or MMA)/;
 const drain = (limit = 2000) => {
   let n = 0;
   while (cards.length && n++ < limit) {
@@ -55,7 +55,7 @@ const X = w.FL_COMBAT, A = X.api;
 
 // ---- data / era gating
 const SP = A.SPORTS;
-ok(!SP.boxing && !SP.mma, "boxing and MMA are not duplicated (they live in fighter.js)");
+ok(!SP.boxing && !SP.mma, "boxing and MMA are not duplicated in the sport list (Boxing opens the playable Boxing career)");
 for (const k of ["kickboxing", "muaythai", "prowrestling", "wrestling", "judo", "karate", "taekwondo", "bjj", "sambo", "fencing"]) {
   ok(SP[k], "sport present: " + k);
   ok(Array.isArray(SP[k].div) && SP[k].div.length > 0, k + " has divisions");
@@ -74,7 +74,12 @@ ok(A.idx(1950) < A.idx(2000) && A.idx(2000) < A.idx(2026), "money index grows wi
 // ---- start a career (2026)
 const mk = (age) => ({ age, birthYear: 2026 - age, money: 500000, dead: false, job: null, first: "Test", last: "Fighter", country: "us", gender: "m", stats: { Health: 80, Smarts: 60, Looks: 60, Happiness: 70 } });
 w.state = mk(20);
-X.start(); drain();
+X.start();
+const sportMenu = cards.pop();
+ok(!!sportMenu && sportMenu.choices.some((c) => c[0] === "Boxing"), "Combat Sports menu includes Boxing");
+ok(!!sportMenu && !sportMenu.choices.some((c) => /Fighter|MMA/i.test(String(c[0]))), "Combat Sports menu has no Fighter / MMA career option");
+if (sportMenu) cards.unshift(sportMenu);
+drain();
 let n = X.state();
 ok(n.active, "career started");
 ok(SP[n.sport], "sport picked: " + n.sport);

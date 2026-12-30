@@ -761,15 +761,16 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       .bx-dpad .d-up{grid-area:up}.bx-dpad .d-left{grid-area:left}.bx-dpad .d-down{grid-area:down}.bx-dpad .d-right{grid-area:right}
       .bx-dpad button,.bx-punch button{border:0;border-radius:14px;color:#fff;font-weight:900;font-size:13px;padding:4px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;transition:transform .06s,box-shadow .06s,filter .06s}
       .bx-dpad button:active,.bx-punch button:active,.bx-dpad button.bx-down,.bx-punch button.bx-down{transform:translateY(2px) scale(.97);box-shadow:0 1px 0 rgba(0,0,0,.35);filter:brightness(1.15)}
-      .bx-dpad button b,.bx-punch button b{font-size:18px;line-height:1}.bx-dpad button small,.bx-punch button small{font-weight:700;font-size:9px;opacity:.85;margin-top:2px}
+      .bx-ico{width:34px;height:34px;object-fit:contain;display:block;flex:0 0 auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));pointer-events:none}
+      .bx-dpad button small,.bx-punch button small{font-weight:700;font-size:9px;opacity:.85;margin-top:1px}
       .bx-dpad button{background:#334155}.bx-dpad .d-up,.bx-dpad .d-down{background:#475569}
       .bx-dpad button:disabled,.bx-punch button:disabled{opacity:.45}
       .bx-punch{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex:1;min-width:0}
-      .bx-punch button{min-height:52px;font-size:13px}
-      .bx-punch button[data-bx-punch="jab"]{background:#0ea5e9}
-      .bx-punch button[data-bx-punch="cross"]{background:#16a34a}
-      .bx-punch button[data-bx-punch="hook"]{background:#f59e0b}
-      .bx-punch button[data-bx-punch="uppercut"]{background:#dc2626}
+      .bx-punch button{min-height:58px;font-size:13px;background:#1e293b}
+      .bx-punch button[data-bx-punch="jab"]{background:#a31d3a}
+      .bx-punch button[data-bx-punch="cross"]{background:#a31d3a}
+      .bx-punch button[data-bx-punch="hook"]{background:#a31d3a}
+      .bx-punch button[data-bx-punch="uppercut"]{background:#a31d3a}
       .bx-fight-foot{display:flex;justify-content:center;margin-top:2px}
       #bxForfeit{background:#374151;border:0;border-radius:999px;color:#e5e7eb;font-weight:800;font-size:11px;padding:6px 16px;min-height:32px;cursor:pointer;touch-action:manipulation}
       .bx-result{max-width:520px;margin:0 auto}
@@ -1132,16 +1133,16 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       <div class="bx-log" id="bxLog">Move in/out, dodge with ▲ / ▼. Watch the red warning and strike when the opening appears.</div>
       <div class="bx-pads">
         <div class="bx-dpad">
-          <button type="button" class="d-up" data-bx-move="up" aria-label="Dodge up"><b>▲</b><small>Dodge</small></button>
-          <button type="button" class="d-left" data-bx-move="left" aria-label="Move in"><b>◀</b><small>In</small></button>
-          <button type="button" class="d-down" data-bx-move="down" aria-label="Dodge down"><b>▼</b><small>Dodge</small></button>
-          <button type="button" class="d-right" data-bx-move="right" aria-label="Move out"><b>▶</b><small>Out</small></button>
+          <button type="button" class="d-up" data-bx-move="up" aria-label="Dodge up"><img class="bx-ico" src="fight/btn-up.png" alt=""><small>Dodge</small></button>
+          <button type="button" class="d-left" data-bx-move="left" aria-label="Move in"><img class="bx-ico" src="fight/btn-left.png" alt=""><small>In</small></button>
+          <button type="button" class="d-down" data-bx-move="down" aria-label="Dodge down"><img class="bx-ico" src="fight/btn-down.png" alt=""><small>Dodge</small></button>
+          <button type="button" class="d-right" data-bx-move="right" aria-label="Move out"><img class="bx-ico" src="fight/btn-right.png" alt=""><small>Out</small></button>
         </div>
         <div class="bx-punch">
-          <button type="button" data-bx-punch="jab"><b>Jab</b><small>J</small></button>
-          <button type="button" data-bx-punch="cross"><b>Cross</b><small>K</small></button>
-          <button type="button" data-bx-punch="hook"><b>Hook</b><small>L</small></button>
-          <button type="button" data-bx-punch="uppercut"><b>Uppercut</b><small>U</small></button>
+          <button type="button" data-bx-punch="jab"><img class="bx-ico" src="fight/btn-jab.png" alt=""><small>Jab · J</small></button>
+          <button type="button" data-bx-punch="cross"><img class="bx-ico" src="fight/btn-cross.png" alt=""><small>Cross · K</small></button>
+          <button type="button" data-bx-punch="hook"><img class="bx-ico" src="fight/btn-hook.png" alt=""><small>Hook · L</small></button>
+          <button type="button" data-bx-punch="uppercut"><img class="bx-ico" src="fight/btn-uppercut.png" alt=""><small>Uppercut · U</small></button>
         </div>
       </div>
       <div class="bx-fight-foot"><button type="button" id="bxForfeit">Forfeit fight</button></div>
@@ -1286,7 +1287,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         if (vp.warnKey !== key) {
           vp.warnKey = key;
           if (warn) {
-            warn.innerHTML = `<b>⚠ ${esc(P.name.toUpperCase())} incoming · tap ▲/▼ to dodge or ▶ to step out</b><i><u id="bxWarnBar"></u></i>`;
+            warn.innerHTML = `<b><img src="fight/btn-guard.png" alt="" style="width:16px;height:16px;vertical-align:-3px;margin-right:4px">${esc(P.name.toUpperCase())} incoming · tap ▲/▼ to dodge or ▶ to step out</b><i><u id="bxWarnBar"></u></i>`;
             warn.classList.add("on");
           }
           if (oppEl) oppEl.classList.add("bx-windup");
@@ -1406,54 +1407,11 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     render(); save();
   }
 
-  // ------------------------------------------------------------------ hook into Fighter/Combat Sports + jobline
-  function installUI(tries = 0) {
-    if (typeof window.FIGHTER !== "object" || typeof window.FIGHTER.open !== "function" || typeof window.openSpecialCareers !== "function") {
-      if (tries < 120) return setTimeout(() => installUI(tries + 1), 150);
-      return;
+  // ------------------------------------------------------------------ jobline (Boxing lives inside Combat Sports)
+  function installUI() {
+    if (typeof document !== "undefined" && document.getElementById("ageBtn")) {
+      document.getElementById("ageBtn").addEventListener("click", () => setTimeout(() => { try { yearTick(); } catch (e) { warn("year", e); } }, 1100));
     }
-    if (installUI.done) return;
-    installUI.done = true;
-    const orig = window.FIGHTER.open;
-    window.FIGHTER.open = function () {
-      const out = orig.apply(this, arguments);
-      try {
-        const boxingRow = sList.querySelector('[data-fi="boxing"]');
-        if (boxingRow) {
-          const b = sTitle.querySelector ? null : null;
-          boxingRow.innerHTML = `<img src="${ICON}" alt=""><div class="t"><b>Boxing Career</b><span>Custom boxer · playable fights · real divisions · #20 to champion</span></div>${chev()}`;
-          boxingRow.onclick = () => { try { play("choice"); } catch (e) {} open(); };
-        }
-        // also add a direct Boxing row on the Fighter screen for old saves and new players
-        if (!document.querySelector("[data-fi='boxing-career']") && sList) {
-          const target = sList.querySelector('[data-fi="boxing"]') || sList.querySelector('[data-fi="mma"]');
-          const html = `<div class="row" data-fi="boxing-career"><img src="${ICON}" alt=""><div class="t"><b>Boxing Career</b><span>Start or continue your customizable boxing career</span></div>${chev()}</div>`;
-          if (target) target.insertAdjacentHTML("afterend", html); else sList.insertAdjacentHTML("beforeend", html);
-          const el = sList.querySelector("[data-fi='boxing-career']");
-          if (el) el.onclick = () => { try { play("choice"); } catch (e) {} open(); };
-        }
-      } catch (e) { warn("menu", e); }
-      return out;
-    };
-    const origSpecial = window.openSpecialCareers;
-    window.openSpecialCareers = function () {
-      const out = origSpecial.apply(this, arguments);
-      try {
-        const fighter = sList.querySelector('[data-pack="fighter"]');
-        if (fighter) fighter.onclick = () => { try { play("choice"); } catch (e) {} window.FIGHTER.open(); };
-        const combat = sList.querySelector("#spCombat");
-        if (combat) {
-          // keep Combat Sports row, but add a direct Boxing row below it
-          if (!document.getElementById("spBoxingCareer")) {
-            const html = `<div class="row sp-pack" id="spBoxingCareer"><img src="${ICON}" alt=""><div class="t"><b>Boxing</b><span>${on() ? `${esc(divisionFor(B().measure.weightKg).name)} · ${rankLabel(B())} · ${B().rec.w}-${B().rec.l}` : "Build a boxer and fight playable bouts"}</span></div>${chev()}</div>`;
-            combat.insertAdjacentHTML("afterend", html);
-            document.getElementById("spBoxingCareer").onclick = () => { try { play("choice"); } catch (e) {} open(); };
-          }
-        }
-      } catch (e) { warn("special", e); }
-      return out;
-    };
-    document.getElementById("ageBtn")?.addEventListener("click", () => setTimeout(() => { try { yearTick(); } catch (e) { warn("year", e); } }, 1100));
     console.log("[boxing-career] loaded");
   }
 

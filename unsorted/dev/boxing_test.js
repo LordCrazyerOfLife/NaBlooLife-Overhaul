@@ -136,12 +136,12 @@ async function ready(g, ms = 30000) {
   ev("document.querySelector('#evWrap [data-bx-move=\"left\"]').click(); true");
   ok(ev("__uiF.dist < " + distBefore), "touch movement button moves the player");
   ev("FL_BOXING.fight.stopUI(); try{evWrap.classList.remove('open');}catch(e){} document.querySelectorAll('.notice-wrap').forEach(function(n){n.remove();}); true");
-  // Fighter menu integration
-  ev("openOccupation(); true");
-  await wait(250);
-  ev("typeof window.FIGHTER !== 'undefined' && window.FIGHTER.open(); true");
+  // Combat Sports menu integration (Fighter career removed, Boxing lives inside Combat Sports)
+  ev("openSpecialCareers(); true");
   await wait(350);
-  ok(ev("!!document.querySelector('[data-fi=\"boxing-career\"]') || !!document.querySelector('[data-fi=\"boxing\"]')"), "Fighter screen integrates the new Boxing Career row");
+  ok(ev("!!document.querySelector('#spCombat')"), "Special Careers shows the Combat Sports row");
+  ok(ev("!document.querySelector('[data-pack=\"fighter\"]')"), "Special Careers no longer shows a Fighter row");
+  ok(ev("!!window.FL_BOXING && document.querySelector('#spCombat').onclick !== null"), "Combat Sports row is wired to Boxing / combat sports");
   ev("document.querySelectorAll('.notice-wrap').forEach(function(n){n.remove();}); try{evWrap.classList.remove('open');}catch(e){} try{screen.classList.remove('open');}catch(e){} true");
   console.log(fails ? `BOXING FAILS: ${fails}` : "BOXING TODO OK");
   process.exit(fails ? 1 : 0);
