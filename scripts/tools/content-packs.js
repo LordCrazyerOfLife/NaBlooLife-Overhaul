@@ -722,7 +722,7 @@
       id: "boxing-career",
       name: "Boxing Career (Playable)",
       icon: "emoji/1f94a.png",
-      src: "../mod/content-packs/boxing-career.js?v=4",
+      src: "../mod/content-packs/boxing-career.js?v=5",
       desc: "Build a custom boxer (stance, styles, height, reach, weight, muscle), train, manage weight, climb the real weight divisions from #20 to champion, defend the belt, train with coaches, hire a manager and win playable fights with keyboard or touch controls.",
     },
     {

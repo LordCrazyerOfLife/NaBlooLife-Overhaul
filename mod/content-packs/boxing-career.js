@@ -436,7 +436,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       stats: { dmg: clamp(stats.dmg || 30, 5, 99), speed: clamp(stats.speed || 30, 5, 99), defense: clamp(stats.defense || 30, 5, 99), chin: clamp(stats.chin || 30, 5, 99), stamina: clamp(stats.stamina || 30, 5, 99) },
       hp: 100, maxHp: 100, stam: maxStam, maxStam,
       combo: 0, lastAttackAt: -99999, cooldownUntil: 0, moveUntil: 0,
-      dodgeUntil: 0, dodgeDir: null, nextActionAt: opts.nextActionAt || 1200,
+      dodgeUntil: 0, dodgeDir: null, nextActionAt: opts.nextActionAt || 1600,
+      pendingPunch: null, windupUntil: 0, windupStart: 0, lastPunch: null, aiMoveDir: null, aiMoveUntil: 0,
       style: opts.style || "boxerpuncher", block: opts.block || "highguard", fighterStyle: opts.fighterStyle || "counter", stance: opts.stance || "orthodox",
       reach: Number(opts.reach) || 175, landed: 0, thrown: 0, damageDealt: 0, damageTaken: 0,
     };
@@ -466,7 +467,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const b = B();
     const me = fighterRuntime(b.stats, { stance: b.stance, style: b.style, block: b.block, fighterStyle: b.fighterStyle, reach: b.measure.reachCm, nextActionAt: 99999 });
     me.mods = fighterMods(b.stance, b.style, b.block, b.fighterStyle);
-    const them = fighterRuntime(opp.sk, { stance: "orthodox", style: opp.style, block: opp.block, fighterStyle: opp.fighterStyle, reach: opp.reachCm, nextActionAt: 1200 });
+    const them = fighterRuntime(opp.sk, { stance: "orthodox", style: opp.style, block: opp.block, fighterStyle: opp.fighterStyle, reach: opp.reachCm, nextActionAt: 1800 });
     them.mods = fighterMods("orthodox", opp.style, opp.block, opp.fighterStyle);
     them.name = `${opp.first} ${opp.last}`;
     const rounds = opts.rounds || (opts.title ? 4 : 3);
@@ -505,6 +506,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     att.stam = Math.max(0, att.stam - cost);
     att.combo++;
     att.lastAttackAt = now;
+    att.lastPunch = punch;
     att.thrown++;
     const tired = lowStamina(att);
     const speedFactor = clamp(1.2 - (att.stats.speed || 30) / 160, 0.55, 1.2) * (tired ? 1.45 : 1) * ((mods.speed || 1) < 1 ? 1 / mods.speed : 1);
@@ -517,8 +519,11 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const acc = P.acc * (0.72 + (att.stats.speed || 30) / 300) * (mods.acc || 1) * (tired ? 0.72 : 1);
     const defBonus = 0.65 + (def.stats.defense || 30) / 250;
     let hitChance = clamp(acc / defBonus, 0.12, 0.96);
-    if (def.dodgeUntil > now) hitChance *= 0.55;
-    if (rng() > hitChance) return { ok: true, hit: false, miss: true, reason: "miss", punch };
+    if (def.dodgeUntil > now) hitChance *= 0.5;
+    if (rng() > hitChance) {
+      if (def.dodgeUntil > now) pushLog(f, isPlayer ? `${f.opponent.name} dodges` : "You dodge");
+      return { ok: true, hit: false, miss: true, reason: "miss", punch };
+    }
     const pm = mods[punch] || 1;
     const counterBonus = def.lastAttackAt > 0 && now - def.lastAttackAt < 350 ? (mods.counter || 1) : 1;
     const lowDmg = tired ? 0.62 : 1;
@@ -555,7 +560,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     if (d === "left" || d === "in") { f.dist = Math.max(5, f.dist - 12); return { ok: true, dist: f.dist }; }
     if (d === "right" || d === "out") { f.dist = Math.min(100, f.dist + 12); return { ok: true, dist: f.dist }; }
     if (d === "up" || d === "down") {
-      p.dodgeDir = d; p.dodgeUntil = f.t + 480;
+      p.dodgeDir = d; p.dodgeUntil = f.t + 720;
       p.stam = Math.max(0, p.stam - 2);
       p.lastAttackAt = f.t; // dodging keeps the combo clock from resetting too soon
       return { ok: true, dodge: d };
@@ -571,19 +576,45 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         : ["jab", "cross", "hook", "uppercut"];
     return pick(pool);
   }
+  function opponentSpeedFactor(o) {
+    return clamp(0.75 + (o.stats.speed || 30) / 260, 0.75, 1.15);
+  }
   function opponentAct(f, rng = rnd) {
     const o = f.opponent;
-    if (f.over || f.t < o.nextActionAt) return null;
+    if (f.over || o.pendingPunch || f.t < o.nextActionAt) return null;
     const tired = lowStamina(o);
     const style = o.style || "boxerpuncher";
-    const desired = style === "outboxer" ? 72 : style === "swarmer" ? 30 : style === "slugger" ? 42 : 50;
-    if (style === "outboxer" && f.dist < desired - 12) { f.dist = Math.min(100, f.dist + 10); o.nextActionAt = f.t + 420 / (tired ? 0.65 : 1); return { move: "out" }; }
-    if (f.dist > desired + 18) { f.dist = Math.max(5, f.dist - 12); o.nextActionAt = f.t + 380 / (tired ? 0.65 : 1); return { move: "in" }; }
+    const desired = style === "outboxer" ? 74 : style === "swarmer" ? 30 : style === "slugger" ? 42 : 52;
+    const spd = opponentSpeedFactor(o) * (tired ? 0.72 : 1);
+    // Footwork: the opponent steps in/out to reach its preferred range and keeps
+    // shuffling between punches so it feels alive instead of standing still.
+    const stepIn = f.dist > desired + 8;
+    const stepOut = f.dist < desired - 8 && style !== "swarmer";
+    if (stepIn || stepOut) {
+      const step = 6 + Math.round(rng() * 4);
+      f.dist = clamp(f.dist + (stepIn ? -step : step), 5, 100);
+      o.aiMoveDir = stepIn ? "in" : "out";
+      o.aiMoveUntil = f.t + 380;
+      o.nextActionAt = f.t + ri(520, 760) / spd;
+      return { move: stepIn ? "in" : "out" };
+    }
+    if (rng() < 0.4) {
+      const dir = rng() < 0.5 ? -4 : 4;
+      f.dist = clamp(f.dist + dir, 5, 100);
+      o.aiMoveDir = dir < 0 ? "in" : "out";
+      o.aiMoveUntil = f.t + 320;
+      o.nextActionAt = f.t + ri(480, 700) / spd;
+      return { move: o.aiMoveDir };
+    }
+    // Telegraph the punch: the glove winds up for a visible moment before the hit.
     const punch = chooseOppPunch(f, o);
-    const res = doPunch(o, f.player, f, punch, false, o.mods, rng);
-    const baseDelay = ri(420, 780) * (tired ? 1.55 : 1) / clamp(0.72 + (o.stats.speed || 30) / 220, 0.65, 1.25);
-    o.nextActionAt = f.t + baseDelay;
-    return res;
+    const baseWindup = { jab: 560, cross: 650, hook: 740, uppercut: 840 }[punch] || 650;
+    const windup = Math.round(clamp(baseWindup / spd, 460, 950));
+    o.pendingPunch = punch;
+    o.windupStart = f.t;
+    o.windupUntil = f.t + windup;
+    o.nextActionAt = o.windupUntil;
+    return { windup: punch, windupUntil: o.windupUntil };
   }
   function tickFight(f, dt, rng = rnd) {
     if (!f || f.over) return { over: true, result: f && f.result };
@@ -593,7 +624,17 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     recover(f.opponent, ms, f.opponent.mods);
     // opponent AI
     let events = [];
-    if (!f.over) {
+    const o = f.opponent;
+    if (!f.over && o.pendingPunch && f.t >= o.windupUntil) {
+      const punch = o.pendingPunch;
+      o.pendingPunch = null; o.windupUntil = 0;
+      const res = doPunch(o, f.player, f, punch, false, o.mods, rng);
+      const tired = lowStamina(o);
+      const spd = opponentSpeedFactor(o) * (tired ? 0.72 : 1);
+      o.nextActionAt = f.t + ri(950, 1500) / spd;
+      if (res) events.push(res);
+    }
+    if (!f.over && !o.pendingPunch) {
       const ev = opponentAct(f, rng);
       if (ev) events.push(ev);
     }
@@ -676,45 +717,78 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       .bx-gym.g2{background:linear-gradient(135deg,#1e3a8a,#2563eb)} .bx-gym.g3{background:linear-gradient(135deg,#581c87,#9333ea)}
       .bx-gym.g4{background:linear-gradient(135deg,#78350f,#f59e0b,#b45309);box-shadow:0 0 16px rgba(245,158,11,.5)}
       .bx-ring{position:relative;background:radial-gradient(circle at 50% 35%,#334155,#0f172a);border-radius:12px;padding:10px;color:#fff;margin:8px 0}
+      .bx-fight{display:flex;flex-direction:column;gap:6px;width:100%;max-width:720px;margin:0 auto;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior:contain}
+      .bx-fight *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+      .bx-fight .jm-tag{margin-top:4px;text-align:center}
+      .bx-fight h4{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px;justify-content:center;text-align:center;line-height:1.15}
+      .bx-fight h4 img{width:22px;height:22px;flex:0 0 auto}
       .bx-fighters{display:flex;justify-content:space-between;gap:8px}.bx-f{flex:1;min-width:0}
       .bx-f b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .bx-bar{height:8px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden;margin:3px 0}
       .bx-bar u{display:block;height:100%;background:#22c55e;text-decoration:none;transition:width .15s}
       .bx-bar.st u{background:#f59e0b}.bx-bar.opp u{background:#ef4444}
-      .bx-log{font-size:11px;min-height:34px;opacity:.9;margin:4px 0}
-      .bx-pads{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
-      .bx-dpad{display:grid;grid-template-columns:repeat(3,36px);grid-template-rows:repeat(2,34px);gap:4px}
-      .bx-dpad button,.bx-punch button{border:0;border-radius:8px;background:#e2401f;color:#fff;font-weight:700;font-size:11px;padding:6px 4px;cursor:pointer}
-      .bx-dpad button{background:#334155}.bx-punch{display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:1}
-      .bx-punch button:nth-child(1){background:#0ea5e9}.bx-punch button:nth-child(2){background:#16a34a}
-      .bx-punch button:nth-child(3){background:#f59e0b}.bx-punch button:nth-child(4){background:#dc2626}
-      .bx-meta{display:flex;justify-content:space-between;font-size:11px;margin-top:4px;opacity:.85}
       .bx-rowval{color:#666;font-size:11px}
-      .uf-ring.bx-ring-uf{width:98%;max-width:720px;min-height:320px;aspect-ratio:16/10;margin:6px auto;background:radial-gradient(ellipse at 50% 62%,#f1e4c6 0 60%,#cdb58d 61% 100%);border:9px solid #e5e5e5;border-radius:12px;box-shadow:inset 0 0 0 5px #b71c1c,inset 0 0 0 13px #f8f8f8,inset 0 0 0 17px #1e3a8a,0 8px 20px rgba(0,0,0,.4);overflow:hidden}
-      .bx-ring-uf .uf-body{animation:ufBob .42s ease-in-out infinite alternate}
-      .bx-ring-uf .uf-f{width:24%;min-width:90px;transition:left .12s ease-out,top .1s ease-out}
-      .bx-ring-uf .uf-g{width:40%;bottom:-12%}
+      .uf-ring.bx-ring-uf{position:relative;width:100%;max-width:720px;height:clamp(180px,32vh,300px);min-height:170px;aspect-ratio:auto;margin:2px auto;background:radial-gradient(ellipse at 50% 62%,#f1e4c6 0 60%,#cdb58d 61% 100%);border:6px solid #e5e5e5;border-radius:12px;box-shadow:inset 0 0 0 3px #b71c1c,inset 0 0 0 8px #f8f8f8,inset 0 0 0 11px #1e3a8a,0 8px 20px rgba(0,0,0,.4);overflow:hidden;flex:0 0 auto}
+      .bx-ring-uf .uf-body{animation:ufBob .42s ease-in-out infinite alternate;transform-origin:50% 100%}
+      .bx-ring-uf .uf-f{width:26%;min-width:84px;max-width:140px;transition:left .18s ease-out,top .12s ease-out;will-change:left,top}
+      .bx-ring-uf .uf-g{width:42%;bottom:-12%;transition:transform .1s ease-out}
+      .bx-ring-uf .uf-f.bx-hit{filter:brightness(1.5) saturate(1.25)}
+      .bx-opp.bx-windup .uf-body{animation:none;transform:translateY(-4px) rotate(-4deg) scale(1.04);filter:drop-shadow(0 0 8px #f87171)}
+      .bx-opp.bx-windup .uf-g.l{transform:translate(-28%,-38%) scale(1.32) rotate(24deg)}
+      .bx-opp.bx-windup .uf-g.r{transform:translate(-28%,-38%) scale(1.32) rotate(-24deg)}
+      .bx-ring-uf .uf-f.bx-step .uf-body{animation:bxStep .18s ease-out}
+      .bx-warn{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:8;pointer-events:none;display:none;flex-direction:column;align-items:center;gap:3px;width:88%;max-width:420px}
+      .bx-warn.on{display:flex}
+      .bx-warn b{background:rgba(127,29,29,.94);color:#fff;border:1px solid #fca5a5;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:900;letter-spacing:.3px;text-shadow:0 1px 0 #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+      .bx-warn i{display:block;height:5px;width:100%;background:rgba(0,0,0,.35);border-radius:4px;overflow:hidden}
+      .bx-warn i u{display:block;height:100%;width:100%;background:#f87171;text-decoration:none}
       .bx-dmg-layer{position:absolute;inset:0;pointer-events:none;z-index:7}
-      .bx-dmg{position:absolute;font-weight:900;font-size:20px;color:#ffde59;text-shadow:0 2px 0 #000,0 0 8px #000;animation:bxDmgUp .7s ease-out forwards}
+      .bx-dmg{position:absolute;font-weight:900;font-size:22px;color:#ffde59;text-shadow:0 2px 0 #000,0 0 8px #000;animation:bxDmgUp .7s ease-out forwards}
       .bx-dmg.taken{color:#ff5a5a}
       @keyframes bxDmgUp{0%{opacity:1;transform:translate(-50%,-50%) scale(.8)}100%{opacity:0;transform:translate(-50%,-160%) scale(1.25)}}
-      .bx-clock{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px;letter-spacing:.5px;background:#111827;color:#fff;border-radius:8px;padding:7px 12px;margin:6px 0}
+      @keyframes bxStep{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.02)}100%{transform:translateY(0) scale(1)}}
+      .bx-clock{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:16px;letter-spacing:.5px;background:#111827;color:#fff;border-radius:10px;padding:6px 12px;margin:0}
       .bx-clock #bxRound{color:#ffde59}.bx-clock #bxTime{color:#7dd3fc}
-      .bx-hp{width:98%;max-width:720px}.bx-hp-side{width:44%!important}.bx-name{display:block;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .bx-lab{display:block;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#555;margin-top:4px}
-      .bx-hp .uf-bar{height:12px;border-radius:6px}.bx-hp .bx-st{height:9px;border-radius:5px;margin-top:2px}
+      .bx-hp{display:flex;justify-content:space-between;gap:10px;width:100%;max-width:720px}.bx-hp-side{width:48%!important;flex:1;min-width:0}.bx-name{display:block;font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .bx-lab{display:block;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#555;margin-top:3px}
+      .bx-hp .uf-bar{height:13px;border-radius:7px}.bx-hp .bx-st{height:9px;border-radius:5px;margin-top:2px}
       .bx-st{height:9px;background:#e4e4e4;border-radius:5px;margin-top:2px;overflow:hidden}
-      .bx-st u{display:block;height:100%;width:100%;background:#f59e0b;text-decoration:none;transition:width .15s}
-      .bx-log{font-size:12px;line-height:1.45;min-height:42px;max-height:56px;overflow:hidden;background:#111827;color:#e5e7eb;border-radius:8px;padding:7px 10px;margin:5px 0}
-      .bx-pads{align-items:flex-end;gap:12px}.bx-dpad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,52px);grid-template-areas:". up ." "left down right";gap:6px}
+      .bx-st u{display:block;height:100%;width:100%;background:#f59e0b;text-decoration:none;transition:width .12s}
+      .bx-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;opacity:.9;padding:0 2px}
+      .bx-log{font-size:11.5px;line-height:1.35;min-height:32px;max-height:36px;overflow:hidden;background:#111827;color:#e5e7eb;border-radius:8px;padding:6px 9px;margin:0;text-overflow:ellipsis}
+      .bx-pads{display:flex;align-items:stretch;justify-content:space-between;gap:10px;margin-top:2px}
+      .bx-dpad{display:grid;grid-template-columns:repeat(3,minmax(44px,58px));grid-template-rows:repeat(2,minmax(48px,56px));grid-template-areas:". up ." "left down right";gap:6px;flex:0 0 auto}
       .bx-dpad .d-up{grid-area:up}.bx-dpad .d-left{grid-area:left}.bx-dpad .d-down{grid-area:down}.bx-dpad .d-right{grid-area:right}
-      .bx-dpad button,.bx-punch button{border:0;border-radius:12px;color:#fff;font-weight:900;font-size:15px;padding:8px 4px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.35);touch-action:manipulation}
-      .bx-dpad button{background:#334155;font-size:22px}.bx-punch{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
-      .bx-punch button{min-height:54px;font-size:14px}.bx-punch small{font-weight:700;opacity:.8}
-      .bx-punch button:nth-child(1){background:#0ea5e9}.bx-punch button:nth-child(2){background:#16a34a}
-      .bx-punch button:nth-child(3){background:#f59e0b}.bx-punch button:nth-child(4){background:#dc2626}
+      .bx-dpad button,.bx-punch button{border:0;border-radius:14px;color:#fff;font-weight:900;font-size:13px;padding:4px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;transition:transform .06s,box-shadow .06s,filter .06s}
+      .bx-dpad button:active,.bx-punch button:active,.bx-dpad button.bx-down,.bx-punch button.bx-down{transform:translateY(2px) scale(.97);box-shadow:0 1px 0 rgba(0,0,0,.35);filter:brightness(1.15)}
+      .bx-dpad button b,.bx-punch button b{font-size:18px;line-height:1}.bx-dpad button small,.bx-punch button small{font-weight:700;font-size:9px;opacity:.85;margin-top:2px}
+      .bx-dpad button{background:#334155}.bx-dpad .d-up,.bx-dpad .d-down{background:#475569}
+      .bx-dpad button:disabled,.bx-punch button:disabled{opacity:.45}
+      .bx-punch{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex:1;min-width:0}
+      .bx-punch button{min-height:52px;font-size:13px}
+      .bx-punch button[data-bx-punch="jab"]{background:#0ea5e9}
+      .bx-punch button[data-bx-punch="cross"]{background:#16a34a}
+      .bx-punch button[data-bx-punch="hook"]{background:#f59e0b}
+      .bx-punch button[data-bx-punch="uppercut"]{background:#dc2626}
+      .bx-fight-foot{display:flex;justify-content:center;margin-top:2px}
+      #bxForfeit{background:#374151;border:0;border-radius:999px;color:#e5e7eb;font-weight:800;font-size:11px;padding:6px 16px;min-height:32px;cursor:pointer;touch-action:manipulation}
       .bx-result{max-width:520px;margin:0 auto}
       .bx-result table.nt{width:100%;border-collapse:collapse}.bx-result table.nt td{padding:7px 6px;border-bottom:1px solid #e5e7eb;font-size:14px}
+      @media (max-width:420px){
+        .bx-fight{padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px));gap:5px}
+        .bx-fight h4{font-size:14px}
+        .bx-clock{font-size:15px;padding:5px 10px}
+        .uf-ring.bx-ring-uf{height:clamp(150px,30vh,230px);min-height:140px;border-width:4px;box-shadow:inset 0 0 0 2px #b71c1c,inset 0 0 0 6px #f8f8f8,inset 0 0 0 8px #1e3a8a,0 6px 14px rgba(0,0,0,.4)}
+        .bx-dpad{grid-template-columns:repeat(3,minmax(42px,1fr));grid-template-rows:repeat(2,56px);gap:5px}
+        .bx-punch{gap:6px}.bx-punch button{min-height:58px;font-size:12px}.bx-punch button b{font-size:16px}
+        .bx-dpad button{min-height:56px;font-size:11px}.bx-dpad button b{font-size:17px}
+        .bx-log{font-size:11px;min-height:30px;max-height:32px}
+        .bx-warn b{font-size:10px;padding:3px 9px}
+      }
+      @media (max-width:340px){
+        .bx-dpad{grid-template-columns:repeat(3,40px)}
+        .bx-punch button{min-height:54px}
+      }
     `;
     document.head.appendChild(st);
   }
@@ -1033,50 +1107,55 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
   function runFightUI(fight) {
     injectCSS();
     if (uiFight) stopFightUI();
-    uiFight = { fight, timer: null, key: null, finished: false };
+    uiFight = { fight, timer: null, key: null, finished: false, heldMove: null, lastTick: 0 };
     const wrap = evWrap, evEl = ev;
     evWrap.classList.add("open");
-    evEl.style.overflow = "hidden";
+    evEl.style.overflow = "auto";
+    evEl.style.overscrollBehavior = "contain";
     const pNick = esc(B().nickname || "Boxer");
     const oName = esc(fight.opponent.name);
     evEl.innerHTML = `<div class="uf-flash" id="bxFlash"></div><div class="jcw bx-fight" id="bxFightWrap">
-      <div class="jm-tag" style="margin-top:12px">${fight.title ? "Title Fight" : "Fight Night"}</div>
+      <div class="jm-tag">${fight.title ? "Title Fight" : "Fight Night"}</div>
       <h4><img src="fight/icon.png" alt=""><span id="bxFightTitle">${esc(fight.playerName || (state.first || ""))} vs ${oName}</span></h4>
       <div class="bx-clock"><span id="bxRound">ROUND 1/${fight.rounds}</span><span id="bxTime"></span></div>
       <div class="uf-ring bx-ring-uf" id="bxRing">
         <div class="bx-dmg-layer" id="bxDmgLayer"></div>
-        <div class="uf-f" id="bxMe" data-f="0"><div class="uf-body"><i id="bxFaceMe"></i><img class="uf-g l" src="fight/glove-red-left.png" alt=""><img class="uf-g r" src="fight/glove-red-right.png" alt=""></div></div>
-        <div class="uf-f" id="bxOpp" data-f="1"><div class="uf-body"><i id="bxFaceOpp"></i><img class="uf-g l" src="fight/glove-blue-left.png" alt=""><img class="uf-g r" src="fight/glove-blue-right.png" alt=""></div></div>
+        <div class="bx-warn" id="bxWarn" aria-live="polite"></div>
+        <div class="uf-f bx-me" id="bxMe" data-f="0"><div class="uf-body"><i id="bxFaceMe"></i><img class="uf-g l" src="fight/glove-red-left.png" alt=""><img class="uf-g r" src="fight/glove-red-right.png" alt=""></div></div>
+        <div class="uf-f bx-opp" id="bxOpp" data-f="1"><div class="uf-body"><i id="bxFaceOpp"></i><img class="uf-g l" src="fight/glove-blue-left.png" alt=""><img class="uf-g r" src="fight/glove-blue-right.png" alt=""></div></div>
       </div>
       <div class="uf-hp bx-hp">
         <div class="bx-hp-side"><b class="bx-name">You · ${pNick}</b><span class="bx-lab">Health</span><div class="uf-bar"><u id="bxHpMe" style="width:100%"></u></div><span class="bx-lab">Stamina</span><div class="bx-st"><u id="bxStMe" style="width:100%"></u></div></div>
         <div class="bx-hp-side"><b class="bx-name">${oName}</b><span class="bx-lab">Health</span><div class="uf-bar"><u id="bxHpOpp" style="width:100%"></u></div><span class="bx-lab">Stamina</span><div class="bx-st"><u id="bxStOpp" style="width:100%"></u></div></div>
       </div>
-      <div class="bx-meta"><span id="bxDist">Distance ${Math.round(fight.dist)}</span></div>
-      <div class="bx-log" id="bxLog">Arrows move/dodge · J K L U to jab, cross, hook, uppercut.</div>
+      <div class="bx-meta"><span id="bxDist">Distance ${Math.round(fight.dist)}</span><span id="bxCombo">Combo 0</span></div>
+      <div class="bx-log" id="bxLog">Move in/out, dodge with ▲ / ▼. Watch the red warning and strike when the opening appears.</div>
       <div class="bx-pads">
         <div class="bx-dpad">
-          <button type="button" class="d-up" data-bx-move="up" aria-label="Move up">▲</button>
-          <button type="button" class="d-left" data-bx-move="left" aria-label="Move in">◀</button>
-          <button type="button" class="d-down" data-bx-move="down" aria-label="Move down">▼</button>
-          <button type="button" class="d-right" data-bx-move="right" aria-label="Move out">▶</button>
+          <button type="button" class="d-up" data-bx-move="up" aria-label="Dodge up"><b>▲</b><small>Dodge</small></button>
+          <button type="button" class="d-left" data-bx-move="left" aria-label="Move in"><b>◀</b><small>In</small></button>
+          <button type="button" class="d-down" data-bx-move="down" aria-label="Dodge down"><b>▼</b><small>Dodge</small></button>
+          <button type="button" class="d-right" data-bx-move="right" aria-label="Move out"><b>▶</b><small>Out</small></button>
         </div>
         <div class="bx-punch">
-          <button type="button" data-bx-punch="jab">Jab<br><small>J</small></button><button type="button" data-bx-punch="cross">Cross<br><small>K</small></button>
-          <button type="button" data-bx-punch="hook">Hook<br><small>L</small></button><button type="button" data-bx-punch="uppercut">Uppercut<br><small>U</small></button>
+          <button type="button" data-bx-punch="jab"><b>Jab</b><small>J</small></button>
+          <button type="button" data-bx-punch="cross"><b>Cross</b><small>K</small></button>
+          <button type="button" data-bx-punch="hook"><b>Hook</b><small>L</small></button>
+          <button type="button" data-bx-punch="uppercut"><b>Uppercut</b><small>U</small></button>
         </div>
       </div>
-      <button type="button" class="jm-apply ev-btn" id="bxForfeit" style="margin-top:8px">Forfeit fight</button>
+      <div class="bx-fight-foot"><button type="button" id="bxForfeit">Forfeit fight</button></div>
     </div>`;
     const byId = (id) => document.getElementById(id);
-    const vp = { px: 0.5, py: 0.5, ox: 0.5, oy: 0.5, prevMe: fight.player.hp, prevOpp: fight.opponent.hp, kbMe: 0, kbOpp: 0 };
+    const vp = { px: 0.5, py: 0.5, ox: 0.5, oy: 0.5, prevMe: fight.player.hp, prevOpp: fight.opponent.hp, kbMe: 0, kbOpp: 0, prevDist: fight.dist, warnKey: "" };
     const placeFighters = () => {
       const meEl = byId("bxMe"), opEl = byId("bxOpp");
+      if (!meEl || !opEl) return;
       const d = Math.max(0, Math.min(170, fight.dist || 55));
       const sep = 0.08 + (d / 170) * 0.28;
       vp.px = 0.5 - sep - vp.kbMe; vp.ox = 0.5 + sep + vp.kbOpp;
-      if (meEl) { meEl.style.left = (vp.px * 100) + "%"; meEl.style.top = (vp.py * 100) + "%"; meEl.style.transform = "translate(-50%,-50%)"; }
-      if (opEl) { opEl.style.left = (vp.ox * 100) + "%"; opEl.style.top = (vp.oy * 100) + "%"; opEl.style.transform = "translate(-50%,-50%)"; }
+      meEl.style.left = (vp.px * 100) + "%"; meEl.style.top = (vp.py * 100) + "%"; meEl.style.transform = "translate(-50%,-50%)";
+      opEl.style.left = (vp.ox * 100) + "%"; opEl.style.top = (vp.oy * 100) + "%"; opEl.style.transform = "translate(-50%,-50%)";
     };
     const dmgFloat = (who, amount) => {
       const layer = byId("bxDmgLayer"); if (!layer) return;
@@ -1089,13 +1168,26 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       setTimeout(() => { try { sp.remove(); } catch (e) {} }, 750);
     };
     const flash = () => { const fl = byId("bxFlash"); if (!fl) return; fl.classList.remove("on"); fl.offsetWidth; fl.classList.add("on"); };
+    const hitMark = (el) => {
+      if (!el) return;
+      el.classList.add("bx-hit");
+      setTimeout(() => { try { el.classList.remove("bx-hit"); } catch (e) {} }, 150);
+    };
+    const stepMark = (el) => {
+      if (!el) return;
+      el.classList.remove("bx-step"); el.offsetWidth; el.classList.add("bx-step");
+      setTimeout(() => { try { el.classList.remove("bx-step"); } catch (e) {} }, 190);
+    };
+    const gloveTimers = {};
     const swing = (who, punch) => {
       const el = byId(who === "me" ? "bxMe" : "bxOpp");
       if (!el) return;
-      const glove = el.querySelector(punch === "jab" || punch === "hook" ? ".uf-g.l" : ".uf-g.r") || el.querySelector(".uf-g");
+      const isLeft = punch === "jab" || punch === "hook";
+      const glove = el.querySelector(isLeft ? ".uf-g.l" : ".uf-g.r") || el.querySelector(".uf-g");
       if (glove) {
         glove.style.transform = "translate(" + (who === "me" ? "120%" : "-120%") + ",-18%) scale(1.18)";
-        setTimeout(() => { glove.style.transform = ""; }, 150);
+        if (gloveTimers[who]) clearTimeout(gloveTimers[who]);
+        gloveTimers[who] = setTimeout(() => { glove.style.transform = ""; gloveTimers[who] = null; }, 150);
       }
     };
     const command = (kind, val) => {
@@ -1103,18 +1195,55 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       let r;
       if (kind === "move") {
         r = moveFighter(fight, val);
-        if (val === "up") vp.py = Math.max(0.25, vp.py - 0.06);
-        if (val === "down") vp.py = Math.min(0.75, vp.py + 0.06);
-        placeFighters();
+        if (r && r.ok) {
+          if (val === "up") vp.py = Math.max(0.25, vp.py - 0.06);
+          if (val === "down") vp.py = Math.min(0.75, vp.py + 0.06);
+          placeFighters();
+        }
       } else {
         r = playerPunch(fight, val);
-        swing("me", val);
+        if (r && r.ok && r.reason !== "cooldown") swing("me", val);
       }
       if (r && r.hit) { flash(); vp.kbOpp = Math.min(0.14, vp.kbOpp + 0.055); if (r.dmg) dmgFloat("opp", r.dmg); placeFighters(); }
       renderFightBars();
+      return r;
     };
-    evEl.querySelectorAll("[data-bx-move]").forEach((btn) => { btn.onclick = () => command("move", btn.getAttribute("data-bx-move")); });
-    evEl.querySelectorAll("[data-bx-punch]").forEach((btn) => { btn.onclick = () => command("punch", btn.getAttribute("data-bx-punch")); });
+    const bindBtn = (btn, kind, val, repeatable) => {
+      const release = () => {
+        btn.classList.remove("bx-down");
+        btn._bxDownAt = Date.now();
+        if (uiFight && uiFight.heldMove && uiFight.heldMove.btn === btn) uiFight.heldMove = null;
+      };
+      const fire = (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        btn._bxDownAt = Date.now();
+        btn.classList.add("bx-down");
+        command(kind, val);
+        if (repeatable && uiFight) uiFight.heldMove = { btn, kind, val };
+      };
+      if (window.PointerEvent) {
+        btn.addEventListener("pointerdown", (e) => { try { if (btn.setPointerCapture) btn.setPointerCapture(e.pointerId); } catch (err) {} fire(e); });
+        btn.addEventListener("pointerup", release);
+        btn.addEventListener("pointercancel", release);
+        btn.addEventListener("pointerleave", release);
+      } else {
+        btn.addEventListener("touchstart", (e) => { fire(e); }, { passive: false });
+        btn.addEventListener("touchend", release);
+        btn.addEventListener("mousedown", fire);
+        btn.addEventListener("mouseup", release);
+        btn.addEventListener("mouseleave", release);
+      }
+      btn.addEventListener("click", (e) => {
+        if (btn._bxDownAt && Date.now() - btn._bxDownAt < 500) { if (e && e.preventDefault) e.preventDefault(); return; }
+        command(kind, val);
+      });
+      btn.addEventListener("contextmenu", (e) => { if (e && e.preventDefault) e.preventDefault(); });
+    };
+    evEl.querySelectorAll("[data-bx-move]").forEach((btn) => {
+      const val = btn.getAttribute("data-bx-move");
+      bindBtn(btn, "move", val, val === "left" || val === "right");
+    });
+    evEl.querySelectorAll("[data-bx-punch]").forEach((btn) => bindBtn(btn, "punch", btn.getAttribute("data-bx-punch"), false));
     byId("bxForfeit").onclick = () => {
       if (!uiFight || uiFight.finished) return;
       endFight(fight, "opp", "Forfeit", fight.round);
@@ -1132,6 +1261,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     };
     document.addEventListener("keydown", uiFight.key);
     function renderFightBars() {
+      if (!uiFight || uiFight.finished) return;
       const hpMe = byId("bxHpMe"), stMe = byId("bxStMe"), hpOpp = byId("bxHpOpp"), stOpp = byId("bxStOpp");
       if (!hpMe) return;
       const pm = clamp((fight.player.hp / fight.player.maxHp) * 100, 0, 100);
@@ -1142,13 +1272,49 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       hpOpp.style.background = po > 50 ? "#2fa03b" : po > 25 ? "#f5841f" : "#d0312d";
       stMe.style.width = clamp((fight.player.stam / fight.player.maxStam) * 100, 0, 100) + "%";
       stOpp.style.width = clamp((fight.opponent.stam / fight.opponent.maxStam) * 100, 0, 100) + "%";
-      const rEl = byId("bxRound"), tEl = byId("bxTime"), dEl = byId("bxDist"), lEl = byId("bxLog");
+      const rEl = byId("bxRound"), tEl = byId("bxTime"), dEl = byId("bxDist"), cEl = byId("bxCombo"), lEl = byId("bxLog");
       if (rEl) rEl.textContent = `ROUND ${fight.round}/${fight.rounds}`;
       if (tEl) tEl.textContent = `${Math.max(0, Math.ceil((fight.totalMs - fight.t) / 1000))}s`;
-      if (dEl) dEl.textContent = `Distance ${Math.round(fight.dist)} · Combo ${fight.player.combo}`;
-      if (lEl) lEl.textContent = fight.log.slice(-3).join(" · ") || "Fight!";
-      if (fight.opponent.hp < vp.prevOpp) { const d = vp.prevOpp - fight.opponent.hp; flash(); vp.kbOpp = Math.min(0.16, vp.kbOpp + 0.05); dmgFloat("opp", d); swing("opp", "cross"); }
-      if (fight.player.hp < vp.prevMe) { const d = vp.prevMe - fight.player.hp; const meEl = byId("bxMe"); if (meEl) { meEl.style.filter = "brightness(1.4)"; setTimeout(() => { meEl.style.filter = ""; }, 140); } vp.py = Math.min(0.8, vp.py + 0.03); vp.kbMe = Math.min(0.14, vp.kbMe + 0.05); flash(); dmgFloat("me", d); }
+      if (dEl) dEl.textContent = `Distance ${Math.round(fight.dist)}`;
+      if (cEl) cEl.textContent = `Combo ${fight.player.combo}`;
+      if (lEl) lEl.textContent = fight.log.slice(-2).join(" · ") || "Fight!";
+      const o = fight.opponent;
+      const warn = byId("bxWarn"), oppEl = byId("bxOpp"), meEl = byId("bxMe");
+      if (o.pendingPunch && o.windupUntil > fight.t) {
+        const P = PUNCHES[o.pendingPunch] || { name: "Punch" };
+        const key = o.pendingPunch + ":" + Math.round(o.windupUntil);
+        if (vp.warnKey !== key) {
+          vp.warnKey = key;
+          if (warn) {
+            warn.innerHTML = `<b>⚠ ${esc(P.name.toUpperCase())} incoming · tap ▲/▼ to dodge or ▶ to step out</b><i><u id="bxWarnBar"></u></i>`;
+            warn.classList.add("on");
+          }
+          if (oppEl) oppEl.classList.add("bx-windup");
+        }
+        const bar = byId("bxWarnBar");
+        if (bar) {
+          const total = Math.max(1, o.windupUntil - (o.windupStart || 0));
+          bar.style.width = clamp(((o.windupUntil - fight.t) / total) * 100, 0, 100) + "%";
+        }
+      } else if (vp.warnKey) {
+        vp.warnKey = "";
+        if (warn) { warn.classList.remove("on"); warn.innerHTML = ""; }
+        if (oppEl) oppEl.classList.remove("bx-windup");
+      }
+      if (Math.abs(fight.dist - vp.prevDist) > 0.4) {
+        stepMark(oppEl);
+        vp.prevDist = fight.dist;
+      }
+      if (fight.opponent.hp < vp.prevOpp) {
+        const d = vp.prevOpp - fight.opponent.hp;
+        flash(); vp.kbOpp = Math.min(0.16, vp.kbOpp + 0.05); dmgFloat("opp", d); hitMark(oppEl);
+      }
+      if (fight.player.hp < vp.prevMe) {
+        const d = vp.prevMe - fight.player.hp;
+        hitMark(meEl);
+        swing("opp", o.lastPunch || "cross");
+        vp.py = Math.min(0.8, vp.py + 0.03); vp.kbMe = Math.min(0.14, vp.kbMe + 0.05); flash(); dmgFloat("me", d);
+      }
       vp.prevMe = fight.player.hp; vp.prevOpp = fight.opponent.hp;
       vp.kbOpp *= 0.72; vp.kbMe *= 0.72; if (vp.kbOpp < 0.002) vp.kbOpp = 0; if (vp.kbMe < 0.002) vp.kbMe = 0;
       placeFighters();
@@ -1159,13 +1325,22 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       if (fOp && typeof npcFace === "function") fOp.replaceWith(npcFace(fight.opp.look || (fight.opponent && fight.opponent.look), fight.opp.g || "m", fight.opp.age || 26, "happy", "face"));
     } catch (e) {}
     renderFightBars();
-    uiFight.timer = setInterval(() => {
+    const step = () => {
       if (!uiFight || uiFight.finished) return;
-      tickFight(fight, 100);
+      const now = Date.now();
+      const dt = uiFight.lastTick ? Math.max(16, Math.min(120, now - uiFight.lastTick)) : 50;
+      uiFight.lastTick = now;
+      if (uiFight.heldMove && !fight.over && fight.t >= (fight.player.moveCooldownUntil || 0)) command("move", uiFight.heldMove.val);
+      const out = tickFight(fight, dt);
+      if (out && out.events) {
+        out.events.forEach((evt) => {
+          if (evt && evt.punch) swing("opp", evt.punch);
+        });
+      }
       renderFightBars();
       if (fight.over) finishFightUI();
-    }, 100);
-    // expose for tests
+    };
+    uiFight.timer = setInterval(step, 50);
     uiFight.command = command;
     uiFight.fight = fight;
     window.__BX_UI = uiFight;
@@ -1174,6 +1349,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     if (!uiFight) return;
     if (uiFight.timer) { clearInterval(uiFight.timer); uiFight.timer = null; }
     if (uiFight.key) { document.removeEventListener("keydown", uiFight.key); uiFight.key = null; }
+    uiFight.heldMove = null;
   }
   function finishFightUI() {
     if (!uiFight || uiFight.finished) return;
