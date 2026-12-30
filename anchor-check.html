@@ -51,7 +51,7 @@
   </select>
   <select id="fFam" title="Familia"><option value="all">Todas las familias</option></select>
   <input type="text" id="fSearch" placeholder="Buscar arma..." />
-  <button id="btnSave" class="primary">Guardar JSON</button>
+  <button id="btnSave" class="primary" title="Exporta solo los accesorios movidos o reescalados">Guardar JSON (movidos)</button>
   <button id="btnClear" title="Borra las marcas y ajustes guardados en este navegador">Borrar cambios locales</button>
   <span class="counts" id="counts"></span>
 </header>
@@ -122,6 +122,38 @@
     if (!edits.placements[wid]) edits.placements[wid] = {};
     edits.placements[wid][id] = Object.assign({}, w.placements[id]);
     saveEdits();
+    refreshCounts();
+  }
+  function baselinePlacement(wid, id) {
+    const a = data.attachments[id];
+    const bw = BASE_W[wid];
+    if (!a || !bw) return null;
+    const base = bw.placements && bw.placements[id];
+    if (base) return base;
+    const sc = a.scale;
+    const iw = Math.max(1, Math.round(a.size[0] * sc));
+    const ih = Math.max(1, Math.round(a.size[1] * sc));
+    const wa = (bw.anchors && bw.anchors[a.kind]) || [0, 0];
+    return { x: Math.round((wa[0] - a.anchor[0] * iw) * 10) / 10, y: Math.round((wa[1] - a.anchor[1] * ih) * 10) / 10, scale: sc };
+  }
+  function isMoved(wid, id) {
+    const w = data.weapons[wid];
+    const a = data.attachments[id];
+    const cur = w && w.placements && w.placements[id];
+    if (!a || !cur || typeof cur.x !== "number" || typeof cur.y !== "number") return false;
+    const bp = baselinePlacement(wid, id);
+    if (!bp) return false;
+    const cs = cur.scale != null ? cur.scale : a.scale;
+    const bs = bp.scale != null ? bp.scale : a.scale;
+    return Math.abs(cur.x - bp.x) > 0.05 || Math.abs(cur.y - bp.y) > 0.05 || Math.abs(cs - bs) > 0.0005;
+  }
+  function countMoved() {
+    let n = 0;
+    for (const [wid, m] of Object.entries(edits.placements)) {
+      if (!m) continue;
+      for (const aid of Object.keys(m)) if (isMoved(wid, aid)) n++;
+    }
+    return n;
   }
   function applySavedEdits() {
     for (const [wid, m] of Object.entries(edits.segura)) {
@@ -198,7 +230,7 @@
   function refreshCounts() {
     const ws = Object.values(data.weapons);
     const safe = ws.filter((w) => w.segura).length;
-    counts.textContent = `${safe} seguras · ${ws.length - safe} no seguras · ${ws.length} armas`;
+    counts.textContent = `${safe} seguras · ${ws.length - safe} no seguras · ${ws.length} armas · ${countMoved()} movidos`;
   }
 
   function orderedIds() {
@@ -238,7 +270,7 @@
       <div class="controls">
         <button class="ok">Marcar segura</button>
         <button class="bad">Marcar no segura</button>
-        <span class="hint">Arrastra cada cargador o mira para su propia posicion. Usa el slider o la rueda para su escala.</span>
+        <span class="hint">Arrastra cada accesorio para su propia posicion. Usa el slider o la rueda para su escala. Guardar JSON exporta solo los accesorios movidos.</span>
       </div>`;
     const canvas = card.querySelector("canvas");
     const controls = card.querySelector(".controls");
@@ -358,6 +390,7 @@
           if (!Object.keys(edits.placements[wid]).length) delete edits.placements[wid];
           saveEdits();
         }
+        refreshCounts();
         drawCard(wid);
       };
       lab.append(rng, out, reset);
@@ -420,13 +453,53 @@
     }
   }
 
+  function buildMovedExport() {
+    const weapons = {};
+    const used = new Set();
+    for (const wid of Object.keys(data.weapons)) {
+      const w = data.weapons[wid];
+      const bw = BASE_W[wid] || w;
+      if (!w || !w.placements || !bw) continue;
+      const placements = {};
+      for (const aid of Object.keys(w.placements)) {
+        if (!data.attachments[aid] || !isMoved(wid, aid)) continue;
+        placements[aid] = Object.assign({}, w.placements[aid]);
+        used.add(aid);
+      }
+      if (!Object.keys(placements).length) continue;
+      weapons[wid] = {
+        name: bw.name || w.name,
+        family: bw.family || w.family,
+        png: bw.png || w.png,
+        size: bw.size || w.size,
+        anchors: JSON.parse(JSON.stringify(bw.anchors || w.anchors || {})),
+        accepts: JSON.parse(JSON.stringify(bw.accepts || w.accepts || {})),
+        placements,
+      };
+    }
+    const attachments = {};
+    for (const aid of Object.keys(data.attachments)) {
+      if (used.has(aid)) attachments[aid] = Object.assign({}, data.attachments[aid]);
+    }
+    return {
+      version: 1,
+      updated: new Date().toISOString().slice(0, 19),
+      notes: "Solo accesorios movidos o reescalados en anchor-check.html. weapons[wid].placements[attId] = {x, y, size:[w,h], scale}. Copia de weapons[wid] con name, family, png, size, anchors y accepts; attachments[attId] con anchor, scale, kind y types para usar el accesorio movido como referencia en las otras armas.",
+      weapons,
+      attachments,
+    };
+  }
   document.getElementById("btnSave").onclick = () => {
-    const data2 = Object.assign({}, data, { updated: new Date().toISOString().slice(0, 19) });
+    const data2 = buildMovedExport();
+    if (!Object.keys(data2.weapons).length) {
+      alert("No hay accesorios movidos.");
+      return;
+    }
     const txt = JSON.stringify(data2, null, 1);
     const blob = new Blob([txt], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "weapons.json";
+    a.download = "weapons-moved.json";
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
