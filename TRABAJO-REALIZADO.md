@@ -8,6 +8,7 @@ Este documento resume todo lo pedido y trabajado durante la sesión, con estado 
 
 | Trabajo | Estado | Evidencia |
 |---|---|---|
+| Military Career upgrade (`military-career.js`) | DONE (jsdom) | Military career upgrade without new units: fixed Spetsnaz/Sayeret/Legion crest swap and checked all mapping; unique entry mini-game for each of the 25 elite units (name, instruction and mechanic differ; Health/Smarts-based difficulty; withdraw, RTU/washed out, medical injury and yearly retry kept); named operations board by unit type with country, objective, risk and phase choices; named squad with roles, loyalty, wounds, death and memorial; loadout using owned guns and attachments that changes odds/noise; MOS mini-games for sniper, medic, sapper and pilot; aftermath with medals, injuries, promotions and service record. Reviewed standard boot camp and fixed the post-graduation callback when resuming from a save. Old saves work with lazy `state.milCareer`. `military_career_test.js`: MILITARY CAREER OK; `military_career_ui_test.js`: MILITARY CAREER UI OK; `sfworld_test.js`: TODO OK; all 25 entry games and full boot camp flow passed in temporary jsdom drivers. Sin prueba visual real en navegador. |
 | Boxing Career jugable | PARTIAL | Flujo jsdom OK (`boxing_test.js`, 42 checks). Corregidos después navegación, visuales, resultado, retiro/comback, apodo y UI. Sin prueba visual real. |
 | Música indie expandida | DONE (jsdom) | `music_test.js`: 29 checks OK. |
 | Royalty Expansion | DONE (jsdom) | `royalty_fixes_test.js`: 21 checks OK. |

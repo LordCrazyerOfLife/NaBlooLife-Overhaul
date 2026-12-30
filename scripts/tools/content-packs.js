@@ -423,10 +423,18 @@
       desc: "MOS careers (sniper, medic, pilot and more), Special Forces selection, wars, real medals and rank insignia, battle scars and war reunions. It used to need the code 06061944; now it is just a switch. The Special Forces World pack builds on this one.",
     },
     {
+      id: "military-career",
+      name: "Military Career Upgrade",
+      icon: "mil/medal-military.png",
+      src: "../mod/content-packs/military-career.js?v=2",
+      desc: "Upgrades the existing military units without adding new ones: a different interactive entry mini-game for every elite unit (25 in total: 7 US SOF and 18 international) with injury and retry, a named operations board with phases and choices, a named squad with loyalty and casualties, loadout from your own guns and attachments, MOS mini-games for sniper, medic, sapper and pilot, and a full aftermath with medals, injuries, promotions and memorials.",
+    },
+    {
       id: "special-forces-world",
       name: "Special Forces World",
       icon: "mil/sf-sas.png",
-      src: "../mod/content-packs/special-forces-world.js?v=6",
+      src: "../mod/content-packs/special-forces-world.js?v=8",
+      deps: ["../mod/content-packs/military-career.js?v=2"],
       desc: "13 foreign elite units (SAS, SBS, Spetsnaz, Sayeret Matkal, Foreign Legion, GIGN and more), each with its own way in (survivability tests, loyalty score, intelligence rating...), missions only that unit does, and a political layer: work for Israel and then Iran and it will catch up with you; the Legion covers your identity under France. Needs Military Expanded.",
     },
     {

@@ -331,6 +331,7 @@
     j.sfTry = state.age;
     screen.classList.remove("open");
     say(`I volunteered to try out for the ${u.name}.`);
+    if (window.FL_MILCAREER && typeof window.FL_MILCAREER.tryoutSFW === "function") return window.FL_MILCAREER.tryoutSFW(u, join);
     let k = 0;
     const loadLevel = () => (m(u.phases[k].score) - u.phases[k].need) / 100;
     const step = () => {
@@ -375,9 +376,10 @@
   function unitCard(u) {
     const rows = reqRows(u), ok = rows.every((x) => x[0] === "✅");
     const d = u.drawbacks;
+    const eg = window.FL_MILCAREER && typeof window.FL_MILCAREER.entryGameInfo === "function" ? window.FL_MILCAREER.entryGameInfo(u.id) : null;
     jCard({
       tag: "Military", iconSrc: `mil/${u.icon}.png`, title: u.name, close: !0,
-      lead: `${u.how}<br><br>About ${Math.round(100 * u.pass)}% of candidates make it. ${u.phases.length} phases: ${u.phases.map((p) => p.t).join(", ")}.<br><br><b>Perks:</b> ${u.perks.join("; ")}.<br><b>Drawbacks:</b> death risk x${d.riskMul}${d.happyDrain ? ", less free time" : ""}${d.secrecy >= 3 ? ", high secrecy" : d.secrecy ? ", some secrecy" : ""}.${ok ? "" : "<br><br><b>You don't meet all the requirements yet.</b>"}`,
+      lead: `${u.how}<br><br>About ${Math.round(100 * u.pass)}% of candidates make it.${eg ? `<br><br><b>Entry game:</b> ${eg.name}. ${eg.instruction}` : ""}<br><br><b>Perks:</b> ${u.perks.join("; ")}.<br><b>Drawbacks:</b> death risk x${d.riskMul}${d.happyDrain ? ", less free time" : ""}${d.secrecy >= 3 ? ", high secrecy" : d.secrecy ? ", some secrecy" : ""}.${ok ? "" : "<br><br><b>You don't meet all the requirements yet.</b>"}`,
       rows,
       choices: ok ? [["Volunteer for selection", () => runSelection(u)], ["Not now", () => {}]] : [["OK", () => {}]],
     });
