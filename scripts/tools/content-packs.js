@@ -854,7 +854,7 @@
       id: "weapon-attachments",
       name: "Weapon Attachments",
       icon: "emoji/1f527.png",
-      src: "../mod/content-packs/weapon-attachments.js?v=9",
+      src: "../mod/content-packs/weapon-attachments.js?v=10",
       desc: "Weapon attachments shop and customizer: buy every attachment with its PNG and price, then open a gun from Gun Dealers / My Arsenal to see only the slots it accepts (optic, back grip, front grip, magazine, stock, Glock switch), install parts, preview the assembled gun and raise its power. Find the Attachment Shop inside Gun Dealers and in Activities.",
     },
   ];

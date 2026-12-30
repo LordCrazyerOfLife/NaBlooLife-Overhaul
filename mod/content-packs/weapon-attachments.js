@@ -398,6 +398,35 @@
   }
 
   // ---------------------------------------------------------------- canvas preview
+  function newGunPng(gun) {
+    const data = DATA();
+    const wid = mapWeapon(gun);
+    return wid && data && data.weapons && data.weapons[wid] ? data.weapons[wid].png : null;
+  }
+  function applyGunImage(img, gun) {
+    if (!img || !gun) return;
+    const png = newGunPng(gun);
+    if (png) img.src = png;
+  }
+  function fixArsenalGunImages() {
+    if (typeof sList === "undefined" || !sList || typeof sList.querySelectorAll !== "function") return;
+    sList.querySelectorAll("[id^='aG_']").forEach((r) => {
+      const uid = Number(String(r.id).slice(3));
+      if (isNaN(uid)) return;
+      const gun = findGun(uid);
+      if (!gun) return;
+      const im = r.querySelector("img");
+      if (!im) return;
+      const png = newGunPng(gun);
+      if (png) {
+        im.src = png;
+        if (im.classList && !im.classList.contains("gunpic")) im.classList.add("gunpic");
+        const b = r.querySelector(".t b");
+        if (b) b.textContent = gunName(gun);
+      }
+    });
+  }
+
   function drawPreview(canvas, gun) {
     const data = DATA();
     const R = RND();
@@ -406,7 +435,7 @@
     if (!wid || !data.weapons[wid]) return Promise.resolve(false);
     try {
       const atts = Object.assign({}, gunWa(gun).att);
-      return Promise.resolve(R.draw(canvas, data, wid, atts, { bg: "#2b2d34" }))
+      return Promise.resolve(R.draw(canvas, data, wid, atts, {}))
         .then(() => true)
         .catch(() => false);
     } catch (e) {
@@ -420,13 +449,13 @@
     if (typeof document !== "undefined" && document.head) {
       if (!document.querySelector('script[data-wa="renderer"]')) {
         const a = document.createElement("script");
-        a.src = "weapon-attachments.js?v=9";
+        a.src = "weapon-attachments.js?v=10";
         a.dataset.wa = "renderer";
         document.head.append(a);
       }
       if (!document.querySelector('script[data-wa="data"]')) {
         const b = document.createElement("script");
-        b.src = "../weapons-data.js?v=9";
+        b.src = "../weapons-data.js?v=10";
         b.dataset.wa = "data";
         document.head.append(b);
       }
@@ -473,7 +502,7 @@
       .wa-cols{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;justify-content:center}
       .wa-left{flex:1 1 320px;min-width:280px;max-width:520px;display:flex;flex-direction:column;gap:10px}
       .wa-right{flex:1 1 360px;min-width:280px;max-width:560px;display:flex;flex-direction:column;gap:8px}
-      .wa-stage{background:#2b2d34;border-radius:12px;padding:12px;display:flex;justify-content:center;align-items:center;min-height:200px}
+      .wa-stage{background:transparent;border-radius:12px;padding:12px;display:flex;justify-content:center;align-items:center;min-height:200px}
       .wa-stage canvas,#waDetailCanvas{max-width:100%;height:auto;max-height:210px}
       .wa-power{background:#20232b;border:1px solid #33363f;border-radius:10px;padding:10px 12px;line-height:1.45}
       .wa-power b{color:#fff}
@@ -1082,7 +1111,15 @@
     const data = DATA();
     const R = RND();
     const supported = !!(wid && data && data.weapons && data.weapons[wid] && R);
-    if (supported) removeOldAttachmentUi();
+    if (supported) {
+      removeOldAttachmentUi();
+      const infoEl = sList.querySelector("#gInfo");
+      if (infoEl) {
+        applyGunImage(infoEl.querySelector("img"), gun);
+        const headerDiv = infoEl.previousElementSibling;
+        if (headerDiv && headerDiv.querySelector) applyGunImage(headerDiv.querySelector("img"), gun);
+      }
+    }
 
     let html = `<div id="waDetailSection"><div class="sec">Attachments</div>`;
     if (!supported) {
@@ -1138,6 +1175,7 @@
         const title = String((typeof sTitle !== "undefined" && sTitle && sTitle.textContent) || "").trim().toUpperCase();
         if (title === "GHOST") injectGhostShop();
         else if (DEALER_SHOPS[title]) injectDealerShop(title, DEALER_SHOPS[title]);
+        if (sList.querySelector("[id^='aG_']")) fixArsenalGunImages();
       }
     } catch (e) {
       console.warn("[weapon-attachments]", e);

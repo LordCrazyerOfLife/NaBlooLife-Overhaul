@@ -128,13 +128,22 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const carried = w.FL_ARMS.carried();
   ok(carried && Math.abs(carried.power - (baseGlock + bonusG)) < 1e-9 && carried.bonus === bonusG, "FL_ARMS.carried() includes attachment bonus");
 
+  // My Arsenal rows use the new gun PNG instead of the old arms.js icon.
+  w.sTitle.textContent = "GUN DEALERS";
+  w.sList.innerHTML = `<div class="row" id="aG_1"><img class="gunpic" src="guns/glock/glock07-icon.png?v=2"></div>`;
+  G.refresh();
+  await wait(10);
+  ok(w.sList.querySelector("#aG_1 img").getAttribute("src") === w.WEAPONS_DATA.weapons["glock-19"].png, "My Arsenal row uses the new gun PNG");
+
   // Gun detail injection: click owned row first so the pack knows the uid.
   w.document.getElementById("aG_1").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
   w.sTitle.textContent = "GLOCK 19";
-  w.sList.innerHTML = `<div class="sec">Glock 19</div><div class="row" id="gInfo"></div><div class="row" id="gCarry"></div><div class="sec">Magazine</div><div class="row" id="gMag"></div><div class="sec">Attachments</div><div class="row" id="gS_optic"></div><div class="row" id="gS_trigger"></div><div class="sec">Get Rid of It</div><div class="row" id="gSell"></div>`;
+  w.sList.innerHTML = `<div class="sec">Glock 19</div><div style="text-align:center;padding:6px 0 2px"><img id="oldHeader" src="guns/glock/glock07-icon.png?v=2" alt=""></div><div class="row" id="gInfo"><img id="oldInfo" src="guns/glock/glock07-icon.png?v=2"><div class="t"></div></div><div class="row" id="gCarry"></div><div class="sec">Magazine</div><div class="row" id="gMag"></div><div class="sec">Attachments</div><div class="row" id="gS_optic"></div><div class="row" id="gS_trigger"></div><div class="sec">Get Rid of It</div><div class="row" id="gSell"></div>`;
   G.refresh();
   await wait(30);
   ok(!!w.document.getElementById("waDetailSection"), "gun detail gets the attachments section");
+  ok(w.document.getElementById("oldHeader").getAttribute("src") === w.WEAPONS_DATA.weapons["glock-19"].png, "gun detail header uses the new gun PNG");
+  ok(w.document.getElementById("oldInfo").getAttribute("src") === w.WEAPONS_DATA.weapons["glock-19"].png, "gun detail info row uses the new gun PNG");
   ok(!!w.document.getElementById("waPowerRow") && /Power/.test(w.document.getElementById("waPowerRow").textContent), "gun detail shows total power");
   const detailSlots = [...w.document.querySelectorAll("[id^='waSlot_']")].map((el) => el.id);
   ok(JSON.stringify(detailSlots) === JSON.stringify(["waSlot_optic", "waSlot_mag", "waSlot_switch"]), "Gun detail shows only Optic, Magazine, Switch for the Glock");
@@ -150,6 +159,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok(!!ov.querySelector(".wa-picker") && ov.querySelectorAll(".wa-picker .wa-opt").length > 0, "slot picker lists compatible attachments");
   ok(ov.querySelectorAll(".wa-picker img").length > 0 && [...ov.querySelectorAll(".wa-picker img")].every((im) => /guns\/attachments\//.test(im.getAttribute("src"))), "slot picker shows attachment PNGs");
   ok(!ov.querySelector("#waTabShop") && !ov.querySelector(".wa-card"), "Attachment Shop tab/cards are removed from the overlay");
+  ok(/\.wa-stage\{background:transparent/.test(w.document.getElementById("waGameStyles").textContent), "customizer preview stage has a transparent background");
   ov.querySelector("#waClose").click();
   ok(!w.document.getElementById("waGame"), "close button closes the overlay");
 
