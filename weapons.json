@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updated": "2026-12-29T19:58:22",
+ "updated": "2026-12-29T20:14:33",
  "notes": "weapons[wid].placements[attId] = {x, y, size:[w,h], scale} in weapon PNG pixels (top-left of the attachment). Each magazine/sight has its own separate placement. Magazines (all families and drums) are drawn BEHIND the weapon (layer back); sights stay in front. anchors is only the base used to build defaults. attachments[attId].anchor is normalized [0..1] in its PNG.",
  "families": {
   "ak": {
@@ -18,6 +18,12 @@
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -11498,11 +11504,25 @@
     "optic": [
      118,
      4
+    ],
+    "backgrip": [
+     74,
+     105
+    ],
+    "frontgrip": [
+     215,
+     46
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -11619,6 +11639,222 @@
       112
      ],
      "scale": 0.45
+    },
+    "ar-backgrip-classic-black": {
+     "x": 50.4,
+     "y": 58.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 50.5,
+     "y": 58.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 51.2,
+     "y": 58.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 50.7,
+     "y": 58.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 50.4,
+     "y": 46.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 50.4,
+     "y": 46.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 51.1,
+     "y": 47.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 50.6,
+     "y": 47.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 50.6,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 50.7,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 50.1,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 49.8,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 46.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 46.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 46.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 46.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 46.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 46.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 46.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 46.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 46.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 46.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 46.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 46.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -11642,11 +11878,25 @@
     "optic": [
      119,
      4
+    ],
+    "backgrip": [
+     74,
+     105
+    ],
+    "frontgrip": [
+     215,
+     46
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -11763,6 +12013,222 @@
       112
      ],
      "scale": 0.45
+    },
+    "ar-backgrip-classic-black": {
+     "x": 50.4,
+     "y": 58.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 50.5,
+     "y": 58.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 51.2,
+     "y": 58.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 50.7,
+     "y": 58.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 50.4,
+     "y": 46.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 50.4,
+     "y": 46.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 51.1,
+     "y": 47.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 50.6,
+     "y": 47.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 50.6,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 50.7,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 50.1,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 49.8,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 46.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 46.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 46.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 46.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 46.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 46.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 46.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 46.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 46.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 46.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 46.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 46.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -11786,11 +12252,25 @@
     "optic": [
      146,
      21
+    ],
+    "backgrip": [
+     73,
+     106
+    ],
+    "frontgrip": [
+     215,
+     48
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -11990,6 +12470,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 49.4,
+     "y": 59.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 49.5,
+     "y": 59.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 50.2,
+     "y": 59.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 49.7,
+     "y": 59.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 49.4,
+     "y": 47.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 49.4,
+     "y": 47.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 50.1,
+     "y": 48.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 49.6,
+     "y": 48.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 49.6,
+     "y": 47.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 49.7,
+     "y": 47.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 49.1,
+     "y": 47.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 48.8,
+     "y": 47.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 48.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 48.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 48.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 48.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 48.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 48.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 48.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 48.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 48.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 48.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 48.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 48.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -12013,11 +12709,25 @@
     "optic": [
      118,
      3
+    ],
+    "backgrip": [
+     88,
+     125
+    ],
+    "frontgrip": [
+     215,
+     56
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -12134,6 +12844,222 @@
       112
      ],
      "scale": 0.45
+    },
+    "ar-backgrip-classic-black": {
+     "x": 64.4,
+     "y": 78.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 64.5,
+     "y": 78.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 65.2,
+     "y": 78.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 64.7,
+     "y": 78.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 64.4,
+     "y": 66.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 64.4,
+     "y": 66.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 65.1,
+     "y": 67.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 64.6,
+     "y": 67.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 64.6,
+     "y": 66.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 64.7,
+     "y": 66.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 64.1,
+     "y": 66.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 63.8,
+     "y": 66.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 56.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 56.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 56.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 56.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 56.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 56.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 56.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 56.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 56.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 56.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 56.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 56.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -12157,11 +13083,25 @@
     "optic": [
      141,
      22
+    ],
+    "backgrip": [
+     78,
+     118
+    ],
+    "frontgrip": [
+     215,
+     52
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -12361,6 +13301,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 54.4,
+     "y": 71.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 54.5,
+     "y": 71.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 55.2,
+     "y": 71.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 54.7,
+     "y": 71.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 54.4,
+     "y": 59.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 54.4,
+     "y": 59.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 55.1,
+     "y": 60.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 54.6,
+     "y": 60.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 54.6,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 54.7,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 54.1,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 53.8,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -12384,11 +13540,25 @@
     "optic": [
      141,
      22
+    ],
+    "backgrip": [
+     80,
+     118
+    ],
+    "frontgrip": [
+     215,
+     52
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -12588,6 +13758,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 56.4,
+     "y": 71.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 56.5,
+     "y": 71.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 57.2,
+     "y": 71.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 56.7,
+     "y": 71.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 56.4,
+     "y": 59.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 56.4,
+     "y": 59.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 57.1,
+     "y": 60.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 56.6,
+     "y": 60.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 56.6,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 56.7,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 56.1,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 55.8,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -12611,11 +13997,25 @@
     "optic": [
      148,
      4
+    ],
+    "backgrip": [
+     94,
+     109
+    ],
+    "frontgrip": [
+     215,
+     36
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -12815,6 +14215,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 70.4,
+     "y": 62.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 70.5,
+     "y": 62.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 71.2,
+     "y": 62.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 70.7,
+     "y": 62.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 70.4,
+     "y": 50.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 70.4,
+     "y": 50.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 71.1,
+     "y": 51.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 70.6,
+     "y": 51.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 70.6,
+     "y": 50.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 70.7,
+     "y": 50.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 70.1,
+     "y": 50.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 69.8,
+     "y": 50.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 36.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 36.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 36.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 36.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 36.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 36.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 36.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 36.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 36.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 36.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 36.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 36.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -12838,11 +14454,25 @@
     "optic": [
      116,
      3
+    ],
+    "backgrip": [
+     85,
+     131
+    ],
+    "frontgrip": [
+     215,
+     59
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -13042,6 +14672,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 61.4,
+     "y": 84.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 61.5,
+     "y": 84.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 62.2,
+     "y": 84.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 61.7,
+     "y": 84.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 61.4,
+     "y": 72.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 61.4,
+     "y": 72.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 62.1,
+     "y": 73.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 61.6,
+     "y": 73.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 61.6,
+     "y": 72.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 61.7,
+     "y": 72.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 61.1,
+     "y": 72.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 60.8,
+     "y": 72.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 59.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 59.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 59.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 59.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 59.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 59.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 59.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 59.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 59.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 59.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 59.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 59.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -13065,11 +14911,25 @@
     "optic": [
      148,
      3
+    ],
+    "backgrip": [
+     81,
+     105
+    ],
+    "frontgrip": [
+     215,
+     34
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -13269,6 +15129,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 57.4,
+     "y": 58.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 57.5,
+     "y": 58.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 58.2,
+     "y": 58.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 57.7,
+     "y": 58.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 57.4,
+     "y": 46.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 57.4,
+     "y": 46.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 58.1,
+     "y": 47.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 57.6,
+     "y": 47.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 57.6,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 57.7,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 57.1,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 56.8,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 34.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 34.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 34.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 34.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 34.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 34.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 34.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 34.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 34.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 34.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 34.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 34.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -13292,11 +15368,25 @@
     "optic": [
      148,
      2
+    ],
+    "backgrip": [
+     80,
+     101
+    ],
+    "frontgrip": [
+     215,
+     28
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -13496,6 +15586,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 56.4,
+     "y": 54.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 56.5,
+     "y": 54.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 57.2,
+     "y": 54.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 56.7,
+     "y": 54.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 56.4,
+     "y": 42.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 56.4,
+     "y": 42.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 57.1,
+     "y": 43.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 56.6,
+     "y": 43.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 56.6,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 56.7,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 56.1,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 55.8,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 28.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 28.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 28.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 28.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 28.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 28.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 28.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -13519,11 +15825,25 @@
     "optic": [
      148,
      23
+    ],
+    "backgrip": [
+     77,
+     120
+    ],
+    "frontgrip": [
+     215,
+     50
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -13723,6 +16043,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 53.4,
+     "y": 73.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 53.5,
+     "y": 73.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 54.2,
+     "y": 73.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 53.7,
+     "y": 73.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 53.4,
+     "y": 61.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 53.4,
+     "y": 61.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 54.1,
+     "y": 62.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 53.6,
+     "y": 62.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 53.6,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 53.7,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 53.1,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 52.8,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 50.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 50.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 50.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 50.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 50.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 50.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 50.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 50.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 50.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 50.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 50.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 50.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -13746,11 +16282,25 @@
     "optic": [
      148,
      3
+    ],
+    "backgrip": [
+     82,
+     100
+    ],
+    "frontgrip": [
+     215,
+     29
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -13950,6 +16500,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 58.4,
+     "y": 53.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 58.5,
+     "y": 53.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 59.2,
+     "y": 53.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 58.7,
+     "y": 53.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 58.4,
+     "y": 41.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 58.4,
+     "y": 41.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 59.1,
+     "y": 42.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 58.6,
+     "y": 42.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 58.6,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 58.7,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 58.1,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 57.8,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 29.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 29.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 29.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 29.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 29.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 29.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 29.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 29.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 29.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 29.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 29.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 29.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -13973,11 +16739,25 @@
     "optic": [
      142,
      22
+    ],
+    "backgrip": [
+     77,
+     118
+    ],
+    "frontgrip": [
+     215,
+     51
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -14177,6 +16957,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 53.4,
+     "y": 71.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 53.5,
+     "y": 71.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 54.2,
+     "y": 71.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 53.7,
+     "y": 71.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 53.4,
+     "y": 59.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 53.4,
+     "y": 59.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 54.1,
+     "y": 60.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 53.6,
+     "y": 60.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 53.6,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 53.7,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 53.1,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 52.8,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 51.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 51.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 51.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 51.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 51.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 51.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 51.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 51.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 51.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 51.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 51.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 51.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -14200,11 +17196,25 @@
     "optic": [
      141,
      23
+    ],
+    "backgrip": [
+     78,
+     119
+    ],
+    "frontgrip": [
+     215,
+     53
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -14404,6 +17414,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 54.4,
+     "y": 72.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 54.5,
+     "y": 72.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 55.2,
+     "y": 72.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 54.7,
+     "y": 72.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 54.4,
+     "y": 60.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 54.4,
+     "y": 60.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 55.1,
+     "y": 61.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 54.6,
+     "y": 61.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 54.6,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 54.7,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 54.1,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 53.8,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 53.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 53.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 53.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 53.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 53.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 53.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 53.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 53.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 53.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 53.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 53.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 53.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -14427,11 +17653,25 @@
     "optic": [
      140,
      23
+    ],
+    "backgrip": [
+     82,
+     119
+    ],
+    "frontgrip": [
+     215,
+     52
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -14631,6 +17871,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 58.4,
+     "y": 72.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 58.5,
+     "y": 72.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 59.2,
+     "y": 72.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 58.7,
+     "y": 72.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 58.4,
+     "y": 60.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 58.4,
+     "y": 60.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 59.1,
+     "y": 61.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 58.6,
+     "y": 61.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 58.6,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 58.7,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 58.1,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 57.8,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -14654,11 +18110,25 @@
     "optic": [
      114,
      17
+    ],
+    "backgrip": [
+     88,
+     123
+    ],
+    "frontgrip": [
+     215,
+     54
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -14858,6 +18328,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 64.4,
+     "y": 76.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 64.5,
+     "y": 76.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 65.2,
+     "y": 76.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 64.7,
+     "y": 76.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 64.4,
+     "y": 64.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 64.4,
+     "y": 64.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 65.1,
+     "y": 65.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 64.6,
+     "y": 65.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 64.6,
+     "y": 64.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 64.7,
+     "y": 64.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 64.1,
+     "y": 64.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 63.8,
+     "y": 64.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -14881,11 +18567,25 @@
     "optic": [
      148,
      3
+    ],
+    "backgrip": [
+     82,
+     101
+    ],
+    "frontgrip": [
+     215,
+     29
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -15085,6 +18785,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 58.4,
+     "y": 54.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 58.5,
+     "y": 54.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 59.2,
+     "y": 54.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 58.7,
+     "y": 54.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 58.4,
+     "y": 42.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 58.4,
+     "y": 42.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 59.1,
+     "y": 43.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 58.6,
+     "y": 43.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 58.6,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 58.7,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 58.1,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 57.8,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 29.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 29.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 29.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 29.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 29.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 29.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 29.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 29.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 29.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 29.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 29.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 29.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -15108,11 +19024,25 @@
     "optic": [
      148,
      22
+    ],
+    "backgrip": [
+     80,
+     119
+    ],
+    "frontgrip": [
+     215,
+     49
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -15312,6 +19242,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 56.4,
+     "y": 72.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 56.5,
+     "y": 72.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 57.2,
+     "y": 72.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 56.7,
+     "y": 72.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 56.4,
+     "y": 60.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 56.4,
+     "y": 60.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 57.1,
+     "y": 61.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 56.6,
+     "y": 61.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 56.6,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 56.7,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 56.1,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 55.8,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 49.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 49.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 49.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -15335,11 +19481,25 @@
     "optic": [
      113,
      3
+    ],
+    "backgrip": [
+     96,
+     112
+    ],
+    "frontgrip": [
+     215,
+     37
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -15539,6 +19699,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 72.4,
+     "y": 65.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 72.5,
+     "y": 65.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 73.2,
+     "y": 65.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 72.7,
+     "y": 65.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 72.4,
+     "y": 53.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 72.4,
+     "y": 53.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 73.1,
+     "y": 54.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 72.6,
+     "y": 54.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 72.6,
+     "y": 53.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 72.7,
+     "y": 53.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 72.1,
+     "y": 53.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 71.8,
+     "y": 53.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 37.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 37.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 37.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 37.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 37.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 37.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 37.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 37.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 37.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 37.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 37.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 37.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -15562,11 +19938,25 @@
     "optic": [
      112,
      18
+    ],
+    "backgrip": [
+     86,
+     123
+    ],
+    "frontgrip": [
+     215,
+     52
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -15766,6 +20156,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 62.4,
+     "y": 76.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 62.5,
+     "y": 76.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 63.2,
+     "y": 76.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 62.7,
+     "y": 76.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 62.4,
+     "y": 64.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 62.4,
+     "y": 64.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 63.1,
+     "y": 65.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 62.6,
+     "y": 65.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 62.6,
+     "y": 64.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 62.7,
+     "y": 64.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 62.1,
+     "y": 64.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 61.8,
+     "y": 64.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -15789,11 +20395,25 @@
     "optic": [
      148,
      3
+    ],
+    "backgrip": [
+     79,
+     105
+    ],
+    "frontgrip": [
+     215,
+     31
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -15993,6 +20613,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 55.4,
+     "y": 58.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 55.5,
+     "y": 58.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 56.2,
+     "y": 58.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 55.7,
+     "y": 58.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 55.4,
+     "y": 46.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 55.4,
+     "y": 46.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 56.1,
+     "y": 47.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 55.6,
+     "y": 47.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 55.6,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 55.7,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 55.1,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 54.8,
+     "y": 46.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 31.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 31.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 31.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 31.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 31.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 31.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 31.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 31.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 31.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 31.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 31.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 31.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -16016,11 +20852,25 @@
     "optic": [
      148,
      2
+    ],
+    "backgrip": [
+     82,
+     100
+    ],
+    "frontgrip": [
+     215,
+     28
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -16220,6 +21070,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 58.4,
+     "y": 53.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 58.5,
+     "y": 53.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 59.2,
+     "y": 53.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 58.7,
+     "y": 53.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 58.4,
+     "y": 41.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 58.4,
+     "y": 41.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 59.1,
+     "y": 42.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 58.6,
+     "y": 42.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 58.6,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 58.7,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 58.1,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 57.8,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 28.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 28.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 28.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 28.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 28.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 28.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 28.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -16243,11 +21309,25 @@
     "optic": [
      140,
      23
+    ],
+    "backgrip": [
+     76,
+     120
+    ],
+    "frontgrip": [
+     215,
+     54
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -16447,6 +21527,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 52.4,
+     "y": 73.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 52.5,
+     "y": 73.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 53.2,
+     "y": 73.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 52.7,
+     "y": 73.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 52.4,
+     "y": 61.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 52.4,
+     "y": 61.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 53.1,
+     "y": 62.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 52.6,
+     "y": 62.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 52.6,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 52.7,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 52.1,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 51.8,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -16470,11 +21766,25 @@
     "optic": [
      140,
      2
+    ],
+    "backgrip": [
+     82,
+     101
+    ],
+    "frontgrip": [
+     215,
+     35
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -16674,6 +21984,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 58.4,
+     "y": 54.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 58.5,
+     "y": 54.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 59.2,
+     "y": 54.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 58.7,
+     "y": 54.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 58.4,
+     "y": 42.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 58.4,
+     "y": 42.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 59.1,
+     "y": 43.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 58.6,
+     "y": 43.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 58.6,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 58.7,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 58.1,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 57.8,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 35.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 35.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 35.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 35.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 35.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 35.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 35.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 35.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 35.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 35.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 35.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 35.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -16697,11 +22223,25 @@
     "optic": [
      112,
      16
+    ],
+    "backgrip": [
+     82,
+     122
+    ],
+    "frontgrip": [
+     215,
+     56
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -16901,6 +22441,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 58.4,
+     "y": 75.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 58.5,
+     "y": 75.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 59.2,
+     "y": 75.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 58.7,
+     "y": 75.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 58.4,
+     "y": 63.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 58.4,
+     "y": 63.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 59.1,
+     "y": 64.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 58.6,
+     "y": 64.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 58.6,
+     "y": 63.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 58.7,
+     "y": 63.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 58.1,
+     "y": 63.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 57.8,
+     "y": 63.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 56.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 56.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 56.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 56.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 56.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 56.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 56.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 56.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 56.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 56.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 56.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 56.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -16924,11 +22680,25 @@
     "optic": [
      148,
      21
+    ],
+    "backgrip": [
+     79,
+     118
+    ],
+    "frontgrip": [
+     215,
+     52
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -17128,6 +22898,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 55.4,
+     "y": 71.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 55.5,
+     "y": 71.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 56.2,
+     "y": 71.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 55.7,
+     "y": 71.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 55.4,
+     "y": 59.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 55.4,
+     "y": 59.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 56.1,
+     "y": 60.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 55.6,
+     "y": 60.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 55.6,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 55.7,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 55.1,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 54.8,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -17151,11 +23137,25 @@
     "optic": [
      148,
      22
+    ],
+    "backgrip": [
+     80,
+     118
+    ],
+    "frontgrip": [
+     215,
+     48
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -17355,6 +23355,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 56.4,
+     "y": 71.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 56.5,
+     "y": 71.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 57.2,
+     "y": 71.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 56.7,
+     "y": 71.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 56.4,
+     "y": 59.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 56.4,
+     "y": 59.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 57.1,
+     "y": 60.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 56.6,
+     "y": 60.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 56.6,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 56.7,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 56.1,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 55.8,
+     "y": 59.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 48.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 48.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 48.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 48.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 48.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 48.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 48.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 48.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 48.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 48.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 48.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 48.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -17378,11 +23594,25 @@
     "optic": [
      142,
      22
+    ],
+    "backgrip": [
+     82,
+     119
+    ],
+    "frontgrip": [
+     215,
+     52
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -17582,6 +23812,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 58.4,
+     "y": 72.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 58.5,
+     "y": 72.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 59.2,
+     "y": 72.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 58.7,
+     "y": 72.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 58.4,
+     "y": 60.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 58.4,
+     "y": 60.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 59.1,
+     "y": 61.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 58.6,
+     "y": 61.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 58.6,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 58.7,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 58.1,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 57.8,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -17605,11 +24051,25 @@
     "optic": [
      148,
      22
+    ],
+    "backgrip": [
+     86,
+     119
+    ],
+    "frontgrip": [
+     215,
+     50
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -17809,6 +24269,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 62.4,
+     "y": 72.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 62.5,
+     "y": 72.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 63.2,
+     "y": 72.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 62.7,
+     "y": 72.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 62.4,
+     "y": 60.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 62.4,
+     "y": 60.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 63.1,
+     "y": 61.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 62.6,
+     "y": 61.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 62.6,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 62.7,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 62.1,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 61.8,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 50.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 50.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 50.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 50.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 50.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 50.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 50.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 50.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 50.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 50.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 50.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 50.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -17832,11 +24508,25 @@
     "optic": [
      148,
      4
+    ],
+    "backgrip": [
+     80,
+     108
+    ],
+    "frontgrip": [
+     215,
+     38
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -18036,6 +24726,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 56.4,
+     "y": 61.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 56.5,
+     "y": 61.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 57.2,
+     "y": 61.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 56.7,
+     "y": 61.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 56.4,
+     "y": 49.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 56.4,
+     "y": 49.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 57.1,
+     "y": 50.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 56.6,
+     "y": 50.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 56.6,
+     "y": 49.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 56.7,
+     "y": 49.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 56.1,
+     "y": 49.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 55.8,
+     "y": 49.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 38.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 38.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 38.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 38.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 38.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 38.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 38.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 38.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 38.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 38.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 38.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 38.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -18059,11 +24965,25 @@
     "optic": [
      148,
      22
+    ],
+    "backgrip": [
+     83,
+     120
+    ],
+    "frontgrip": [
+     215,
+     54
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -18263,6 +25183,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 59.4,
+     "y": 73.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 59.5,
+     "y": 73.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 60.2,
+     "y": 73.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 59.7,
+     "y": 73.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 59.4,
+     "y": 61.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 59.4,
+     "y": 61.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 60.1,
+     "y": 62.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 59.6,
+     "y": 62.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 59.6,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 59.7,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 59.1,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 58.8,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -18286,11 +25422,25 @@
     "optic": [
      112,
      18
+    ],
+    "backgrip": [
+     92,
+     122
+    ],
+    "frontgrip": [
+     215,
+     55
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -18490,6 +25640,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 68.4,
+     "y": 75.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 68.5,
+     "y": 75.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 69.2,
+     "y": 75.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 68.7,
+     "y": 75.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 68.4,
+     "y": 63.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 68.4,
+     "y": 63.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 69.1,
+     "y": 64.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 68.6,
+     "y": 64.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 68.6,
+     "y": 63.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 68.7,
+     "y": 63.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 68.1,
+     "y": 63.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 67.8,
+     "y": 63.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 55.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 55.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 55.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 55.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 55.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 55.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 55.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 55.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 55.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 55.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 55.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 55.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -18513,11 +25879,25 @@
     "optic": [
      148,
      24
+    ],
+    "backgrip": [
+     87,
+     124
+    ],
+    "frontgrip": [
+     215,
+     51
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -18717,6 +26097,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 63.4,
+     "y": 77.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 63.5,
+     "y": 77.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 64.2,
+     "y": 77.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 63.7,
+     "y": 77.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 63.4,
+     "y": 65.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 63.4,
+     "y": 65.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 64.1,
+     "y": 66.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 63.6,
+     "y": 66.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 63.6,
+     "y": 65.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 63.7,
+     "y": 65.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 63.1,
+     "y": 65.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 62.8,
+     "y": 65.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 51.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 51.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 51.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 51.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 51.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 51.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 51.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 51.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 51.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 51.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 51.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 51.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -18740,11 +26336,25 @@
     "optic": [
      148,
      23
+    ],
+    "backgrip": [
+     84,
+     121
+    ],
+    "frontgrip": [
+     215,
+     49
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -18944,6 +26554,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 60.4,
+     "y": 74.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 60.5,
+     "y": 74.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 61.2,
+     "y": 74.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 60.7,
+     "y": 74.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 60.4,
+     "y": 62.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 60.4,
+     "y": 62.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 61.1,
+     "y": 63.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 60.6,
+     "y": 63.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 60.6,
+     "y": 62.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 60.7,
+     "y": 62.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 60.1,
+     "y": 62.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 59.8,
+     "y": 62.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 49.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 49.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 49.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -18967,11 +26793,25 @@
     "optic": [
      118,
      4
+    ],
+    "backgrip": [
+     74,
+     116
+    ],
+    "frontgrip": [
+     215,
+     52
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -19088,6 +26928,222 @@
       112
      ],
      "scale": 0.45
+    },
+    "ar-backgrip-classic-black": {
+     "x": 50.4,
+     "y": 69.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 50.5,
+     "y": 69.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 51.2,
+     "y": 69.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 50.7,
+     "y": 69.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 50.4,
+     "y": 57.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 50.4,
+     "y": 57.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 51.1,
+     "y": 58.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 50.6,
+     "y": 58.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 50.6,
+     "y": 57.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 50.7,
+     "y": 57.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 50.1,
+     "y": 57.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 49.8,
+     "y": 57.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -19111,11 +27167,25 @@
     "optic": [
      120,
      4
+    ],
+    "backgrip": [
+     80,
+     119
+    ],
+    "frontgrip": [
+     215,
+     54
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -19232,6 +27302,222 @@
       112
      ],
      "scale": 0.45
+    },
+    "ar-backgrip-classic-black": {
+     "x": 56.4,
+     "y": 72.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 56.5,
+     "y": 72.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 57.2,
+     "y": 72.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 56.7,
+     "y": 72.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 56.4,
+     "y": 60.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 56.4,
+     "y": 60.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 57.1,
+     "y": 61.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 56.6,
+     "y": 61.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 56.6,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 56.7,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 56.1,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 55.8,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 54.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -19255,11 +27541,25 @@
     "optic": [
      126,
      2
+    ],
+    "backgrip": [
+     90,
+     104
+    ],
+    "frontgrip": [
+     185,
+     31
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -19459,6 +27759,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 66.4,
+     "y": 57.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 66.5,
+     "y": 57.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 67.2,
+     "y": 57.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 66.7,
+     "y": 57.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 66.4,
+     "y": 45.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 66.4,
+     "y": 45.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 67.1,
+     "y": 46.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 66.6,
+     "y": 46.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 66.6,
+     "y": 45.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 66.7,
+     "y": 45.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 66.1,
+     "y": 45.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 65.8,
+     "y": 45.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 171.5,
+     "y": 31.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 171.5,
+     "y": 31.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 171.5,
+     "y": 31.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 171.5,
+     "y": 31.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 153.0,
+     "y": 31.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 153.0,
+     "y": 31.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 153.0,
+     "y": 31.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 153.0,
+     "y": 31.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 169.5,
+     "y": 31.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 169.5,
+     "y": 31.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 169.5,
+     "y": 31.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 171.5,
+     "y": 31.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -19482,11 +27998,25 @@
     "optic": [
      112,
      16
+    ],
+    "backgrip": [
+     82,
+     119
+    ],
+    "frontgrip": [
+     215,
+     52
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -19686,6 +28216,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 58.4,
+     "y": 72.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 58.5,
+     "y": 72.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 59.2,
+     "y": 72.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 58.7,
+     "y": 72.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 58.4,
+     "y": 60.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 58.4,
+     "y": 60.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 59.1,
+     "y": 61.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 58.6,
+     "y": 61.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 58.6,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 58.7,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 58.1,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 57.8,
+     "y": 60.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 52.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 52.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 52.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -19709,11 +28455,25 @@
     "optic": [
      126,
      3
+    ],
+    "backgrip": [
+     92,
+     110
+    ],
+    "frontgrip": [
+     184,
+     39
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -19913,6 +28673,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 68.4,
+     "y": 63.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 68.5,
+     "y": 63.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 69.2,
+     "y": 63.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 68.7,
+     "y": 63.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 68.4,
+     "y": 51.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 68.4,
+     "y": 51.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 69.1,
+     "y": 52.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 68.6,
+     "y": 52.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 68.6,
+     "y": 51.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 68.7,
+     "y": 51.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 68.1,
+     "y": 51.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 67.8,
+     "y": 51.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 170.5,
+     "y": 39.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 170.5,
+     "y": 39.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 170.5,
+     "y": 39.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 170.5,
+     "y": 39.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 152.0,
+     "y": 39.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 152.0,
+     "y": 39.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 152.0,
+     "y": 39.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 152.0,
+     "y": 39.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 168.5,
+     "y": 39.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 168.5,
+     "y": 39.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 168.5,
+     "y": 39.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 170.5,
+     "y": 39.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -19936,11 +28912,25 @@
     "optic": [
      114,
      3
+    ],
+    "backgrip": [
+     83,
+     100
+    ],
+    "frontgrip": [
+     168,
+     54
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -20140,6 +29130,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 59.4,
+     "y": 53.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 59.5,
+     "y": 53.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 60.2,
+     "y": 53.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 59.7,
+     "y": 53.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 59.4,
+     "y": 41.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 59.4,
+     "y": 41.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 60.1,
+     "y": 42.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 59.6,
+     "y": 42.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 59.6,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 59.7,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 59.1,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 58.8,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 154.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 154.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 154.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 154.5,
+     "y": 54.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 136.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 136.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 136.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 136.0,
+     "y": 54.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 152.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 152.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 152.5,
+     "y": 54.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 154.5,
+     "y": 54.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -20163,10 +29369,24 @@
     "optic": [
      121,
      4
+    ],
+    "backgrip": [
+     80,
+     121
+    ],
+    "frontgrip": [
+     215,
+     55
     ]
    },
    "accepts": {
     "mag": [],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
+    ],
     "stock": [
      "ar-tube"
     ],
@@ -20174,7 +29394,224 @@
    },
    "segura": false,
    "motivo": "cargador ya dibujado en el sprite base",
-   "placements": {}
+   "placements": {
+    "ar-backgrip-classic-black": {
+     "x": 56.4,
+     "y": 74.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 56.5,
+     "y": 74.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 57.2,
+     "y": 74.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 56.7,
+     "y": 74.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 56.4,
+     "y": 62.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 56.4,
+     "y": 62.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 57.1,
+     "y": 63.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 56.6,
+     "y": 63.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 56.6,
+     "y": 62.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 56.7,
+     "y": 62.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 56.1,
+     "y": 62.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 55.8,
+     "y": 62.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 55.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 55.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 55.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 55.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 55.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 55.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 55.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 55.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 55.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 55.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 55.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 55.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
+    }
+   }
   },
   "rock-river-lar-9": {
    "name": "Rock River LAR-9",
@@ -20196,10 +29633,24 @@
     "optic": [
      122,
      3
+    ],
+    "backgrip": [
+     82,
+     100
+    ],
+    "frontgrip": [
+     177,
+     32
     ]
    },
    "accepts": {
     "mag": [],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
+    ],
     "stock": [
      "ar-tube"
     ],
@@ -20290,6 +29741,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 58.4,
+     "y": 53.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 58.5,
+     "y": 53.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 59.2,
+     "y": 53.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 58.7,
+     "y": 53.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 58.4,
+     "y": 41.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 58.4,
+     "y": 41.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 59.1,
+     "y": 42.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 58.6,
+     "y": 42.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 58.6,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 58.7,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 58.1,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 57.8,
+     "y": 41.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 163.5,
+     "y": 32.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 163.5,
+     "y": 32.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 163.5,
+     "y": 32.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 163.5,
+     "y": 32.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 145.0,
+     "y": 32.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 145.0,
+     "y": 32.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 145.0,
+     "y": 32.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 145.0,
+     "y": 32.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 161.5,
+     "y": 32.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 161.5,
+     "y": 32.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 161.5,
+     "y": 32.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 163.5,
+     "y": 32.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -20313,11 +29980,25 @@
     "optic": [
      148,
      1
+    ],
+    "backgrip": [
+     85,
+     101
+    ],
+    "frontgrip": [
+     215,
+     28
     ]
    },
    "accepts": {
     "mag": [
      "ar10"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -20517,6 +30198,222 @@
       99
      ],
      "scale": 0.36
+    },
+    "ar-backgrip-classic-black": {
+     "x": 61.4,
+     "y": 54.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 61.5,
+     "y": 54.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 62.2,
+     "y": 54.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 61.7,
+     "y": 54.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 61.4,
+     "y": 42.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 61.4,
+     "y": 42.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 62.1,
+     "y": 43.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 61.6,
+     "y": 43.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 61.6,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 61.7,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 61.1,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 60.8,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 28.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 28.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 28.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 28.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 28.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 28.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 28.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 28.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -20540,11 +30437,25 @@
     "optic": [
      126,
      2
+    ],
+    "backgrip": [
+     92,
+     101
+    ],
+    "frontgrip": [
+     184,
+     32
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -20744,6 +30655,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 68.4,
+     "y": 54.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 68.5,
+     "y": 54.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 69.2,
+     "y": 54.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 68.7,
+     "y": 54.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 68.4,
+     "y": 42.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 68.4,
+     "y": 42.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 69.1,
+     "y": 43.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 68.6,
+     "y": 43.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 68.6,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 68.7,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 68.1,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 67.8,
+     "y": 42.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 170.5,
+     "y": 32.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 170.5,
+     "y": 32.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 170.5,
+     "y": 32.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 170.5,
+     "y": 32.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 152.0,
+     "y": 32.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 152.0,
+     "y": 32.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 152.0,
+     "y": 32.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 152.0,
+     "y": 32.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 168.5,
+     "y": 32.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 168.5,
+     "y": 32.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 168.5,
+     "y": 32.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 170.5,
+     "y": 32.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -20767,11 +30894,25 @@
     "optic": [
      104,
      2
+    ],
+    "backgrip": [
+     76,
+     125
+    ],
+    "frontgrip": [
+     193,
+     56
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -20971,6 +31112,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 52.4,
+     "y": 78.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 52.5,
+     "y": 78.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 53.2,
+     "y": 78.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 52.7,
+     "y": 78.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 52.4,
+     "y": 66.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 52.4,
+     "y": 66.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 53.1,
+     "y": 67.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 52.6,
+     "y": 67.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 52.6,
+     "y": 66.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 52.7,
+     "y": 66.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 52.1,
+     "y": 66.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 51.8,
+     "y": 66.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 179.5,
+     "y": 56.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 179.5,
+     "y": 56.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 179.5,
+     "y": 56.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 179.5,
+     "y": 56.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 161.0,
+     "y": 56.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 161.0,
+     "y": 56.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 161.0,
+     "y": 56.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 161.0,
+     "y": 56.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 177.5,
+     "y": 56.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 177.5,
+     "y": 56.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 177.5,
+     "y": 56.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 179.5,
+     "y": 56.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -20994,11 +31351,25 @@
     "optic": [
      102,
      18
+    ],
+    "backgrip": [
+     80,
+     120
+    ],
+    "frontgrip": [
+     195,
+     50
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -21198,6 +31569,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 56.4,
+     "y": 73.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 56.5,
+     "y": 73.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 57.2,
+     "y": 73.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 56.7,
+     "y": 73.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 56.4,
+     "y": 61.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 56.4,
+     "y": 61.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 57.1,
+     "y": 62.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 56.6,
+     "y": 62.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 56.6,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 56.7,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 56.1,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 55.8,
+     "y": 61.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 181.5,
+     "y": 50.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 181.5,
+     "y": 50.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 181.5,
+     "y": 50.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 181.5,
+     "y": 50.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 163.0,
+     "y": 50.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 163.0,
+     "y": 50.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 163.0,
+     "y": 50.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 163.0,
+     "y": 50.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 179.5,
+     "y": 50.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 179.5,
+     "y": 50.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 179.5,
+     "y": 50.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 181.5,
+     "y": 50.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -21221,11 +31808,25 @@
     "optic": [
      132,
      22
+    ],
+    "backgrip": [
+     82,
+     121
+    ],
+    "frontgrip": [
+     193,
+     49
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -21425,6 +32026,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 58.4,
+     "y": 74.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 58.5,
+     "y": 74.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 59.2,
+     "y": 74.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 58.7,
+     "y": 74.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 58.4,
+     "y": 62.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 58.4,
+     "y": 62.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 59.1,
+     "y": 63.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 58.6,
+     "y": 63.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 58.6,
+     "y": 62.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 58.7,
+     "y": 62.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 58.1,
+     "y": 62.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 57.8,
+     "y": 62.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 179.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 179.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 179.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 179.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 161.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 161.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 161.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 161.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 177.5,
+     "y": 49.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 177.5,
+     "y": 49.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 177.5,
+     "y": 49.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 179.5,
+     "y": 49.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -21448,11 +32265,25 @@
     "optic": [
      148,
      23
+    ],
+    "backgrip": [
+     86,
+     122
+    ],
+    "frontgrip": [
+     215,
+     49
     ]
    },
    "accepts": {
     "mag": [
      "ar556"
+    ],
+    "backgrip": [
+     "ar-backgrip"
+    ],
+    "frontgrip": [
+     "ar-frontgrip"
     ],
     "stock": [
      "ar-tube"
@@ -21652,6 +32483,222 @@
       35
      ],
      "scale": 0.35
+    },
+    "ar-backgrip-classic-black": {
+     "x": 62.4,
+     "y": 75.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-tan": {
+     "x": 62.5,
+     "y": 75.0,
+     "size": [
+      41,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-grooved-olive": {
+     "x": 63.2,
+     "y": 75.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-classic-wood": {
+     "x": 62.7,
+     "y": 75.0,
+     "size": [
+      40,
+      47
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-black": {
+     "x": 62.4,
+     "y": 63.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-tan": {
+     "x": 62.4,
+     "y": 63.0,
+     "size": [
+      40,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-olive": {
+     "x": 63.1,
+     "y": 64.0,
+     "size": [
+      44,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-beavertail-wood": {
+     "x": 62.6,
+     "y": 64.0,
+     "size": [
+      40,
+      58
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-black": {
+     "x": 62.6,
+     "y": 63.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-tan": {
+     "x": 62.7,
+     "y": 63.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-olive": {
+     "x": 62.1,
+     "y": 63.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-backgrip-stippled-wood": {
+     "x": 61.8,
+     "y": 63.0,
+     "size": [
+      37,
+      59
+     ],
+     "scale": 0.23
+    },
+    "ar-frontgrip-vertical-black": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-tan": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-olive": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-vertical-metal": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      49
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-black": {
+     "x": 183.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-tan": {
+     "x": 183.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-olive": {
+     "x": 183.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-angled-dark": {
+     "x": 183.0,
+     "y": 49.0,
+     "size": [
+      64,
+      34
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-black": {
+     "x": 199.5,
+     "y": 49.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-tan": {
+     "x": 199.5,
+     "y": 49.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-olive": {
+     "x": 199.5,
+     "y": 49.0,
+     "size": [
+      31,
+      43
+     ],
+     "scale": 0.24
+    },
+    "ar-frontgrip-stubby-metal": {
+     "x": 201.5,
+     "y": 49.0,
+     "size": [
+      27,
+      43
+     ],
+     "scale": 0.24
     }
    }
   },
@@ -30743,6 +41790,462 @@
    ],
    "scale": 0.34,
    "layer": "back"
+  },
+  "ar-backgrip-classic-black": {
+   "name": "AR Backgrip Classic Black",
+   "kind": "backgrip",
+   "types": [
+    "ar-backgrip"
+   ],
+   "family": "Backgrip AR",
+   "png": "guns/attachments/ar-backgrips/ar-backgrip-classic-black.png",
+   "size": [
+    178,
+    203
+   ],
+   "anchor": [
+    0.5758,
+    1.0
+   ],
+   "scale": 0.23,
+   "layer": "front"
+  },
+  "ar-backgrip-classic-tan": {
+   "name": "AR Backgrip Classic Tan",
+   "kind": "backgrip",
+   "types": [
+    "ar-backgrip"
+   ],
+   "family": "Backgrip AR",
+   "png": "guns/attachments/ar-backgrips/ar-backgrip-classic-tan.png",
+   "size": [
+    178,
+    203
+   ],
+   "anchor": [
+    0.573,
+    1.0
+   ],
+   "scale": 0.23,
+   "layer": "front"
+  },
+  "ar-backgrip-grooved-olive": {
+   "name": "AR Backgrip Grooved Olive",
+   "kind": "backgrip",
+   "types": [
+    "ar-backgrip"
+   ],
+   "family": "Backgrip AR",
+   "png": "guns/attachments/ar-backgrips/ar-backgrip-grooved-olive.png",
+   "size": [
+    176,
+    205
+   ],
+   "anchor": [
+    0.571,
+    1.0
+   ],
+   "scale": 0.23,
+   "layer": "front"
+  },
+  "ar-backgrip-classic-wood": {
+   "name": "AR Backgrip Classic Wood",
+   "kind": "backgrip",
+   "types": [
+    "ar-backgrip"
+   ],
+   "family": "Backgrip AR",
+   "png": "guns/attachments/ar-backgrips/ar-backgrip-classic-wood.png",
+   "size": [
+    176,
+    204
+   ],
+   "anchor": [
+    0.5824,
+    1.0
+   ],
+   "scale": 0.23,
+   "layer": "front"
+  },
+  "ar-backgrip-beavertail-black": {
+   "name": "AR Backgrip Beavertail Black",
+   "kind": "backgrip",
+   "types": [
+    "ar-backgrip"
+   ],
+   "family": "Backgrip AR",
+   "png": "guns/attachments/ar-backgrips/ar-backgrip-beavertail-black.png",
+   "size": [
+    176,
+    255
+   ],
+   "anchor": [
+    0.5909,
+    1.0
+   ],
+   "scale": 0.23,
+   "layer": "front"
+  },
+  "ar-backgrip-beavertail-tan": {
+   "name": "AR Backgrip Beavertail Tan",
+   "kind": "backgrip",
+   "types": [
+    "ar-backgrip"
+   ],
+   "family": "Backgrip AR",
+   "png": "guns/attachments/ar-backgrips/ar-backgrip-beavertail-tan.png",
+   "size": [
+    176,
+    255
+   ],
+   "anchor": [
+    0.5909,
+    1.0
+   ],
+   "scale": 0.23,
+   "layer": "front"
+  },
+  "ar-backgrip-beavertail-olive": {
+   "name": "AR Backgrip Beavertail Olive",
+   "kind": "backgrip",
+   "types": [
+    "ar-backgrip"
+   ],
+   "family": "Backgrip AR",
+   "png": "guns/attachments/ar-backgrips/ar-backgrip-beavertail-olive.png",
+   "size": [
+    192,
+    254
+   ],
+   "anchor": [
+    0.5208,
+    1.0
+   ],
+   "scale": 0.23,
+   "layer": "front"
+  },
+  "ar-backgrip-beavertail-wood": {
+   "name": "AR Backgrip Beavertail Wood",
+   "kind": "backgrip",
+   "types": [
+    "ar-backgrip"
+   ],
+   "family": "Backgrip AR",
+   "png": "guns/attachments/ar-backgrips/ar-backgrip-beavertail-wood.png",
+   "size": [
+    173,
+    254
+   ],
+   "anchor": [
+    0.5838,
+    1.0
+   ],
+   "scale": 0.23,
+   "layer": "front"
+  },
+  "ar-backgrip-stippled-black": {
+   "name": "AR Backgrip Stippled Black",
+   "kind": "backgrip",
+   "types": [
+    "ar-backgrip"
+   ],
+   "family": "Backgrip AR",
+   "png": "guns/attachments/ar-backgrips/ar-backgrip-stippled-black.png",
+   "size": [
+    162,
+    255
+   ],
+   "anchor": [
+    0.6327,
+    1.0
+   ],
+   "scale": 0.23,
+   "layer": "front"
+  },
+  "ar-backgrip-stippled-tan": {
+   "name": "AR Backgrip Stippled Tan",
+   "kind": "backgrip",
+   "types": [
+    "ar-backgrip"
+   ],
+   "family": "Backgrip AR",
+   "png": "guns/attachments/ar-backgrips/ar-backgrip-stippled-tan.png",
+   "size": [
+    161,
+    256
+   ],
+   "anchor": [
+    0.6304,
+    1.0
+   ],
+   "scale": 0.23,
+   "layer": "front"
+  },
+  "ar-backgrip-stippled-olive": {
+   "name": "AR Backgrip Stippled Olive",
+   "kind": "backgrip",
+   "types": [
+    "ar-backgrip"
+   ],
+   "family": "Backgrip AR",
+   "png": "guns/attachments/ar-backgrips/ar-backgrip-stippled-olive.png",
+   "size": [
+    161,
+    256
+   ],
+   "anchor": [
+    0.646,
+    1.0
+   ],
+   "scale": 0.23,
+   "layer": "front"
+  },
+  "ar-backgrip-stippled-wood": {
+   "name": "AR Backgrip Stippled Wood",
+   "kind": "backgrip",
+   "types": [
+    "ar-backgrip"
+   ],
+   "family": "Backgrip AR",
+   "png": "guns/attachments/ar-backgrips/ar-backgrip-stippled-wood.png",
+   "size": [
+    161,
+    255
+   ],
+   "anchor": [
+    0.6553,
+    1.0
+   ],
+   "scale": 0.23,
+   "layer": "front"
+  },
+  "ar-frontgrip-vertical-black": {
+   "name": "AR Frontgrip Vertical Black",
+   "kind": "frontgrip",
+   "types": [
+    "ar-frontgrip"
+   ],
+   "family": "front grip ar",
+   "png": "guns/attachments/ar-frontgrips/ar-frontgrip-vertical-black.png",
+   "size": [
+    112,
+    206
+   ],
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "scale": 0.24,
+   "layer": "front"
+  },
+  "ar-frontgrip-vertical-tan": {
+   "name": "AR Frontgrip Vertical Tan",
+   "kind": "frontgrip",
+   "types": [
+    "ar-frontgrip"
+   ],
+   "family": "front grip ar",
+   "png": "guns/attachments/ar-frontgrips/ar-frontgrip-vertical-tan.png",
+   "size": [
+    112,
+    206
+   ],
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "scale": 0.24,
+   "layer": "front"
+  },
+  "ar-frontgrip-vertical-olive": {
+   "name": "AR Frontgrip Vertical Olive",
+   "kind": "frontgrip",
+   "types": [
+    "ar-frontgrip"
+   ],
+   "family": "front grip ar",
+   "png": "guns/attachments/ar-frontgrips/ar-frontgrip-vertical-olive.png",
+   "size": [
+    112,
+    206
+   ],
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "scale": 0.24,
+   "layer": "front"
+  },
+  "ar-frontgrip-vertical-metal": {
+   "name": "AR Frontgrip Vertical Metal",
+   "kind": "frontgrip",
+   "types": [
+    "ar-frontgrip"
+   ],
+   "family": "front grip ar",
+   "png": "guns/attachments/ar-frontgrips/ar-frontgrip-vertical-metal.png",
+   "size": [
+    112,
+    206
+   ],
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "scale": 0.24,
+   "layer": "front"
+  },
+  "ar-frontgrip-angled-black": {
+   "name": "AR Frontgrip Angled Black",
+   "kind": "frontgrip",
+   "types": [
+    "ar-frontgrip"
+   ],
+   "family": "front grip ar",
+   "png": "guns/attachments/ar-frontgrips/ar-frontgrip-angled-black.png",
+   "size": [
+    268,
+    143
+   ],
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "scale": 0.24,
+   "layer": "front"
+  },
+  "ar-frontgrip-angled-tan": {
+   "name": "AR Frontgrip Angled Tan",
+   "kind": "frontgrip",
+   "types": [
+    "ar-frontgrip"
+   ],
+   "family": "front grip ar",
+   "png": "guns/attachments/ar-frontgrips/ar-frontgrip-angled-tan.png",
+   "size": [
+    268,
+    143
+   ],
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "scale": 0.24,
+   "layer": "front"
+  },
+  "ar-frontgrip-angled-olive": {
+   "name": "AR Frontgrip Angled Olive",
+   "kind": "frontgrip",
+   "types": [
+    "ar-frontgrip"
+   ],
+   "family": "front grip ar",
+   "png": "guns/attachments/ar-frontgrips/ar-frontgrip-angled-olive.png",
+   "size": [
+    268,
+    143
+   ],
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "scale": 0.24,
+   "layer": "front"
+  },
+  "ar-frontgrip-angled-dark": {
+   "name": "AR Frontgrip Angled Dark",
+   "kind": "frontgrip",
+   "types": [
+    "ar-frontgrip"
+   ],
+   "family": "front grip ar",
+   "png": "guns/attachments/ar-frontgrips/ar-frontgrip-angled-dark.png",
+   "size": [
+    268,
+    143
+   ],
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "scale": 0.24,
+   "layer": "front"
+  },
+  "ar-frontgrip-stubby-black": {
+   "name": "AR Frontgrip Stubby Black",
+   "kind": "frontgrip",
+   "types": [
+    "ar-frontgrip"
+   ],
+   "family": "front grip ar",
+   "png": "guns/attachments/ar-frontgrips/ar-frontgrip-stubby-black.png",
+   "size": [
+    128,
+    179
+   ],
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "scale": 0.24,
+   "layer": "front"
+  },
+  "ar-frontgrip-stubby-tan": {
+   "name": "AR Frontgrip Stubby Tan",
+   "kind": "frontgrip",
+   "types": [
+    "ar-frontgrip"
+   ],
+   "family": "front grip ar",
+   "png": "guns/attachments/ar-frontgrips/ar-frontgrip-stubby-tan.png",
+   "size": [
+    130,
+    180
+   ],
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "scale": 0.24,
+   "layer": "front"
+  },
+  "ar-frontgrip-stubby-olive": {
+   "name": "AR Frontgrip Stubby Olive",
+   "kind": "frontgrip",
+   "types": [
+    "ar-frontgrip"
+   ],
+   "family": "front grip ar",
+   "png": "guns/attachments/ar-frontgrips/ar-frontgrip-stubby-olive.png",
+   "size": [
+    129,
+    179
+   ],
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "scale": 0.24,
+   "layer": "front"
+  },
+  "ar-frontgrip-stubby-metal": {
+   "name": "AR Frontgrip Stubby Metal",
+   "kind": "frontgrip",
+   "types": [
+    "ar-frontgrip"
+   ],
+   "family": "front grip ar",
+   "png": "guns/attachments/ar-frontgrips/ar-frontgrip-stubby-metal.png",
+   "size": [
+    112,
+    179
+   ],
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "scale": 0.24,
+   "layer": "front"
   }
  }
 }

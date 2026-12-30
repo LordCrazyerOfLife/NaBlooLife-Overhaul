@@ -35,7 +35,7 @@ def load_real_names():
 
 FAMILIES = {
     "ak": {"label": "AK", "accepts": {"mag": ["ak762"], "stock": [], "optic": []}},
-    "ar": {"label": "AR", "accepts": {"mag": ["ar556"], "stock": ["ar-tube"], "optic": ["picatinny"]}},
+    "ar": {"label": "AR", "accepts": {"mag": ["ar556"], "backgrip": ["ar-backgrip"], "frontgrip": ["ar-frontgrip"], "stock": ["ar-tube"], "optic": ["picatinny"]}},
     "glock": {"label": "Glocks", "accepts": {"mag": ["glock9"], "stock": [], "optic": ["glock-sight"]}},
     "pistols": {"label": "Pistolas", "accepts": {"mag": ["glock9"], "stock": [], "optic": []}},
 }
@@ -61,6 +61,8 @@ SCALE = {
     "ak-mags": 0.34,
     "ar-mags": 0.36,
     "ar10-mags": 0.36,
+    "ar-backgrips": 0.23,
+    "ar-frontgrips": 0.24,
     "glock-mags": 0.42,
     "glock-custom-mags": 0.42,
     "glock-sights": 0.28,
@@ -162,6 +164,51 @@ def anchor_optic_pistol(al):
     return [x, max(0, y)]
 
 
+def anchor_backgrip_ar(al):
+    """Centro de la empuñadura existente, en la parte superior de la nueva."""
+    H, W = al.shape
+    top, bot = contours(al)
+    lo, hi = int(0.04 * W), int(0.30 * W)
+    seg = bot[lo:hi]
+    if len(seg) == 0 or seg.max() < 0:
+        return [int(round(0.20 * W)), int(round(0.60 * H))]
+    mx = int(seg.max())
+    xs = np.where(seg >= mx - 1)[0] + lo
+    cx = int(round(float(xs.mean())))
+    return [cx, mx + 2]
+
+
+def grip_bottom_anchor(al):
+    """Ancla en el centro de la base de la empuñadura (para alinear el grip nuevo)."""
+    H, W = al.shape
+    ys, xs = np.where(al)
+    if len(ys) == 0:
+        return [0.5, 1.0]
+    bot = int(ys.max())
+    band = al[max(0, bot - 1):bot + 1]
+    cols = np.where(band.any(0))[0]
+    if len(cols) == 0:
+        return [0.5, 1.0]
+    return [float(cols.mean()) / W, 1.0]
+
+
+def anchor_frontgrip_ar(al):
+    """Punto bajo el guardamanos para la empuñadura delantera."""
+    H, W = al.shape
+    top, bot = contours(al)
+    x = int(round(0.58 * W))
+    if bot[x] < 0:
+        for d in range(1, 30):
+            if x + d < W and bot[x + d] >= 0:
+                x += d
+                break
+            if x - d >= 0 and bot[x - d] >= 0:
+                x -= d
+                break
+    y = int(bot[x]) if bot[x] >= 0 else int(round(0.50 * H))
+    return [x, max(0, y - 1)]
+
+
 def anchor_stock(al):
     H, W = al.shape
     cols = al[:, :4]
@@ -192,6 +239,10 @@ def mask_bottom_center(al):
 
 
 def attachment_kind_and_types(src_out, name):
+    if src_out.endswith("ar-backgrips"):
+        return "backgrip", ["ar-backgrip"], "front"
+    if src_out.endswith("ar-frontgrips"):
+        return "frontgrip", ["ar-frontgrip"], "front"
     if src_out.endswith("ak-mags"):
         return "mag", ["ak762"], "back"
     if src_out.endswith("ar-mags"):
@@ -471,6 +522,16 @@ def build_placements(wid, w, attachments, prev, reset=False):
             ih = max(1, round(a["size"][1] * sc))
             out[aid] = {"x": float(tx), "y": float(ty), "size": [iw, ih], "scale": round(sc, 4)}
             continue
+        # Empunaduras AR (front grip / back grip): posicion fija desde el ancla del arma.
+        if kind in ("backgrip", "frontgrip"):
+            sc = float(a["scale"])
+            iw = max(1, round(a["size"][0] * sc))
+            ih = max(1, round(a["size"][1] * sc))
+            wa = anchors.get(kind) or [0, 0]
+            x = wa[0] - a["anchor"][0] * iw
+            y = wa[1] - a["anchor"][1] * ih
+            out[aid] = {"x": round(x, 1), "y": round(y, 1), "size": [iw, ih], "scale": round(sc, 4)}
+            continue
         if kind != "mag":
             # Miras/culatas: no cambian; conservar su bloque si existe.
             if has_pe:
@@ -572,12 +633,18 @@ def main(reset=False):
             rel = out + "/" + name + ".png"
             if out.startswith("guns/attachments"):
                 kind, types, layer = attachment_kind_and_types(out, name)
-                if kind == "mag" and "glock-mags" not in out and "glock-custom-mags" not in out:
+                if kind == "backgrip":
+                    ax, ay = grip_bottom_anchor(al)
+                elif kind == "frontgrip":
+                    ax, ay = 0.5, 0.0
+                elif kind == "mag" and "glock-mags" not in out and "glock-custom-mags" not in out:
                     ax, ay = mask_top_center(al)
                 else:
                     ax, ay = mask_bottom_center(al)
                 sheet = os.path.basename(out)
                 prev = old_a.get(name, {})
+                anchor = [round(ax, 4), round(ay, 4)] if kind in ("backgrip", "frontgrip") else prev.get("anchor", [round(ax, 4), round(ay, 4)])
+                scale = SCALE.get(sheet, 0.35) if kind in ("backgrip", "frontgrip") else prev.get("scale", SCALE.get(sheet, 0.35))
                 attachments[name] = {
                     "name": pretty(name),
                     "kind": kind,
@@ -585,8 +652,8 @@ def main(reset=False):
                     "family": sh["file"].replace(".webp", ""),
                     "png": rel,
                     "size": [W, H],
-                    "anchor": prev.get("anchor", [round(ax, 4), round(ay, 4)]),
-                    "scale": prev.get("scale", SCALE.get(sheet, 0.35)),
+                    "anchor": anchor,
+                    "scale": scale,
                     "layer": layer,
                 }
                 continue
@@ -614,6 +681,9 @@ def main(reset=False):
             if name in MAG_ACCEPTS_OVERRIDE:
                 accepts["mag"] = list(MAG_ACCEPTS_OVERRIDE[name])
             anchors = {"mag": mag, "stock": stock, "optic": optic}
+            if fam == "ar":
+                anchors["backgrip"] = anchor_backgrip_ar(al)
+                anchors["frontgrip"] = anchor_frontgrip_ar(al)
             if name in overrides:
                 for k, v in overrides[name].get("anchors", {}).items():
                     anchors[k] = v

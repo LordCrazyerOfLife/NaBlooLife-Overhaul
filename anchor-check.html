@@ -58,8 +58,8 @@
 <main id="grid"></main>
 <div class="empty" id="empty" style="display:none">Sin resultados.</div>
 
-<script src="weapons-data.js?v=2"></script>
-<script src="unsorted/weapon-attachments.js?v=2"></script>
+<script src="weapons-data.js?v=3"></script>
+<script src="unsorted/weapon-attachments.js?v=3"></script>
 <script>
 (() => {
   const data = window.WEAPONS_DATA;
@@ -156,7 +156,7 @@
     const w = data.weapons[wid];
     const d = R.defaults(wid, data);
     const out = {};
-    for (const kind of ["mag", "stock", "optic"]) {
+    for (const kind of ["mag", "frontgrip", "backgrip", "stock", "optic"]) {
       const comp = R.compatible(data, wid, kind);
       if (!comp.length) continue;
       out[kind] = d[kind] && comp.includes(d[kind]) ? d[kind] : comp[0];
@@ -244,7 +244,7 @@
     const controls = card.querySelector(".controls");
     const scales = card.querySelector(".scales");
     const sel = attsOf(wid);
-    for (const kind of ["mag", "stock", "optic"]) {
+    for (const kind of ["mag", "frontgrip", "backgrip", "stock", "optic"]) {
       const comp = R.compatible(data, wid, kind);
       if (!comp.length) continue;
       const lab = document.createElement("label");

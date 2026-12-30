@@ -830,8 +830,8 @@
       id: "weapon-attachments",
       name: "Weapon Attachments",
       icon: "emoji/1f527.png",
-      src: "../mod/content-packs/weapon-attachments.js?v=2",
-      desc: "Weapon attachments workbench: pick a weapon and equip compatible magazines, stocks and optics for each anchor (mag, stock, optic). The image is assembled from weapons.json anchors and only compatible attachments are shown. Find it in Activities.",
+      src: "../mod/content-packs/weapon-attachments.js?v=3",
+      desc: "Weapon attachments workbench: pick a weapon and equip compatible magazines, front grips, back grips, stocks and optics for each anchor. The image is assembled from weapons.json anchors and only compatible attachments are shown. Find it in Activities.",
     },
   ];
 

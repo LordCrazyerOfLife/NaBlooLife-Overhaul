@@ -1,4 +1,4 @@
-// Focused check for weapon attachments: no optics on classic ARs and new AK drums.
+// Focused check for weapon attachments: no optics on classic ARs, new AK drums and AR grips.
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
@@ -13,7 +13,7 @@ const data = ctx.window.WEAPONS_DATA;
 vm.runInNewContext(fs.readFileSync(path.join(uns, "weapon-attachments.js"), "utf8"), ctx);
 const R = ctx.window.FL_WEAPON_ATTACH;
 
-ok(Object.keys(data.weapons).length === 120 && Object.keys(data.attachments).length === 93, "120 weapons and 93 attachments after adding 12 drums");
+ok(Object.keys(data.weapons).length === 120 && Object.keys(data.attachments).length === 117, "120 weapons and 117 attachments after adding 12 drums and 24 AR grips");
 ok(Object.keys(json.attachments).length === Object.keys(data.attachments).length && JSON.stringify(Object.keys(json.attachments)) === JSON.stringify(Object.keys(data.attachments)), "weapons-data.js matches weapons.json attachments");
 
 const noOptic = ["car-15", "colt-ro635", "diemaco-c7", "m16a2", "m16a1", "xm16e1"];
@@ -43,6 +43,28 @@ for (const wid of ["saiga-mk", "saiga-12", "saiga-5-45"]) {
 }
 const sampleLayout = R.layout(data, "akm", { mag: "ak-drum-ribbed-black-large" });
 ok(sampleLayout && sampleLayout.items.length === 1 && sampleLayout.items[0].layer === "back" && sampleLayout.items[0].w > 0 && sampleLayout.items[0].h > 0, "AKM layout draws a new drum behind the rifle");
+
+const backgrips = Object.keys(json.attachments).filter((a) => json.attachments[a].kind === "backgrip");
+const frontgrips = Object.keys(json.attachments).filter((a) => json.attachments[a].kind === "frontgrip");
+ok(backgrips.length === 12 && frontgrips.length === 12, "Twelve backgrips and twelve frontgrips added from NO TOCAR sheets");
+ok(backgrips.every((a) => { const at = json.attachments[a]; return at.kind === "backgrip" && at.layer === "front" && at.types.includes("ar-backgrip") && at.png.indexOf("ar-backgrips/") >= 0 && fs.existsSync(path.join(uns, at.png)); }), "Backgrips are front-layer AR grips with existing PNGs");
+ok(frontgrips.every((a) => { const at = json.attachments[a]; return at.kind === "frontgrip" && at.layer === "front" && at.types.includes("ar-frontgrip") && at.png.indexOf("ar-frontgrips/") >= 0 && fs.existsSync(path.join(uns, at.png)); }), "Frontgrips are front-layer AR grips with existing PNGs");
+const arWeapons = Object.keys(json.weapons).filter((wid) => json.weapons[wid].family === "ar");
+ok(arWeapons.length === 48, "48 AR-family weapons");
+ok(arWeapons.every((wid) => {
+  const w = json.weapons[wid];
+  return w.anchors.backgrip && w.anchors.frontgrip && backgrips.every((a) => R.compatible(data, wid, "backgrip").includes(a) && w.placements[a]) && frontgrips.every((a) => R.compatible(data, wid, "frontgrip").includes(a) && w.placements[a]);
+}), "Every AR accepts and places all 12 backgrips and all 12 frontgrips");
+const nonArGrips = Object.keys(json.weapons).filter((wid) => {
+  const w = json.weapons[wid];
+  if (w.family === "ar") return false;
+  return R.compatible(data, wid, "backgrip").length || R.compatible(data, wid, "frontgrip").length || w.anchors.backgrip || w.anchors.frontgrip || backgrips.some((a) => w.placements[a]) || frontgrips.some((a) => w.placements[a]);
+});
+ok(nonArGrips.length === 0, "No non-AR weapon accepts, anchors or places AR grips");
+const gripDef = R.defaults("m4a1", data);
+const gripLayout = R.layout(data, "m4a1", { ...gripDef, backgrip: "ar-backgrip-classic-black", frontgrip: "ar-frontgrip-vertical-black" });
+ok(!gripDef.backgrip && !gripDef.frontgrip, "Grips are optional and not selected by default");
+ok(gripLayout && gripLayout.items.filter((it) => it.kind === "backgrip" || it.kind === "frontgrip").length === 2 && gripLayout.items.filter((it) => it.kind === "backgrip" || it.kind === "frontgrip").every((it) => it.layer === "front" && it.w > 0 && it.h > 0), "M4A1 layout draws selected backgrip and frontgrip in front layer");
 
 console.log(fails ? "WEAPON_ATTACHMENTS FAILS=" + fails : "WEAPON_ATTACHMENTS TODO OK");
 process.exit(fails ? 1 : 0);

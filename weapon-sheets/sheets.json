@@ -385,6 +385,48 @@
         "ak-drum-tan-large",
         "ak-drum-windowed-large"
       ]
+    },
+    {
+      "file": "Backgrip AR.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "magenta",
+      "out": "guns/attachments/ar-backgrips",
+      "names": [
+        "ar-backgrip-classic-black",
+        "ar-backgrip-classic-tan",
+        "ar-backgrip-grooved-olive",
+        "ar-backgrip-classic-wood",
+        "ar-backgrip-beavertail-black",
+        "ar-backgrip-beavertail-tan",
+        "ar-backgrip-beavertail-olive",
+        "ar-backgrip-beavertail-wood",
+        "ar-backgrip-stippled-black",
+        "ar-backgrip-stippled-tan",
+        "ar-backgrip-stippled-olive",
+        "ar-backgrip-stippled-wood"
+      ]
+    },
+    {
+      "file": "front grip ar.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "magenta",
+      "out": "guns/attachments/ar-frontgrips",
+      "names": [
+        "ar-frontgrip-vertical-black",
+        "ar-frontgrip-vertical-tan",
+        "ar-frontgrip-vertical-olive",
+        "ar-frontgrip-vertical-metal",
+        "ar-frontgrip-angled-black",
+        "ar-frontgrip-angled-tan",
+        "ar-frontgrip-angled-olive",
+        "ar-frontgrip-angled-dark",
+        "ar-frontgrip-stubby-black",
+        "ar-frontgrip-stubby-tan",
+        "ar-frontgrip-stubby-olive",
+        "ar-frontgrip-stubby-metal"
+      ]
     }
   ]
 }
