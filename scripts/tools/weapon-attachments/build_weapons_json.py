@@ -12,6 +12,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import sys
 
 import numpy as np
@@ -496,6 +497,71 @@ AR_PLACEMENT_TEMPLATE = {
 }
 
 
+def attachment_subclass(aid, a):
+    if a["kind"] != "mag":
+        return ""
+    fam = a.get("family", "")
+    low = aid.lower()
+    if "drum" in low or "drum" in fam.lower():
+        return "drum"
+    if fam == "mags personalizados glock":
+        return "custom"
+    m = re.search(r"-(20|30|40)-", aid)
+    if m:
+        return "mag" + m.group(1)
+    if "-short-" in aid:
+        return "short"
+    if "-std-" in aid:
+        return "std"
+    if "-ext-" in aid:
+        return "ext"
+    return "mag"
+
+
+def _norm_placement(a, sc, x, y):
+    sc = round(float(sc), 4)
+    iw = max(1, round(a["size"][0] * sc))
+    ih = max(1, round(a["size"][1] * sc))
+    return {"x": round(float(x), 1), "y": round(float(y), 1),
+            "size": [iw, ih], "scale": sc}
+
+
+def apply_placement_references(wid, w, attachments, refs):
+    """Aplica las referencias movidas en anchor-check sobre los defaults del arma.
+    Los placements movidos se usan exactos; el resto de accesorios del mismo tipo
+    en el arma reciben la mediana local (dx,dy de ancla y factor de escala) y,
+    si el arma no tiene movimientos propios, la mediana global por tipo+subtipo."""
+    moved = (refs.get("moved") or {}).get(wid) or {}
+    local = (refs.get("localRefs") or {}).get(wid) or {}
+    glob = refs.get("globalRefs") or {}
+    defaults = build_placements(wid, w, attachments, {})
+    out = {}
+    for aid, q in defaults.items():
+        a = attachments.get(aid)
+        if not a:
+            continue
+        if aid in moved:
+            p = moved[aid]
+            out[aid] = _norm_placement(a, p.get("scale", q["scale"]), p.get("x", q["x"]), p.get("y", q["y"]))
+            continue
+        ref = local.get(a["kind"])
+        if not ref:
+            typ = (a.get("types") or [""])[0]
+            ref = glob.get(f"{typ}|{a['kind']}|{attachment_subclass(aid, a)}")
+        if not ref:
+            continue
+        dx = float(ref.get("dx", 0)); dy = float(ref.get("dy", 0)); sr = float(ref.get("sr", 1))
+        ax = q["x"] + a["anchor"][0] * q["size"][0]
+        ay = q["y"] + a["anchor"][1] * q["size"][1]
+        sc = round(float(q["scale"]) * sr, 4)
+        iw = max(1, round(a["size"][0] * sc))
+        ih = max(1, round(a["size"][1] * sc))
+        x = ax + dx - a["anchor"][0] * iw
+        y = ay + dy - a["anchor"][1] * ih
+        out[aid] = {"x": round(x, 1), "y": round(y, 1), "size": [iw, ih], "scale": sc}
+    return out
+
+
 def build_placements(wid, w, attachments, prev, reset=False):
     """Un bloque por attachment compatible: posicion [x, y] relativa al PNG del arma,
     size [w, h] en pixeles del arma y scale propio. Cada cargador/mira tiene el suyo.
@@ -638,6 +704,10 @@ def main(reset=False):
     ovp = os.path.join(SHEETS, "anchors-overrides.json")
     if os.path.exists(ovp):
         overrides = json.load(open(ovp, encoding="utf-8"))
+    placement_refs = None
+    refp = os.path.join(SHEETS, "placement-references.json")
+    if os.path.exists(refp):
+        placement_refs = json.load(open(refp, encoding="utf-8"))
 
     weapons = {}
     attachments = {}
@@ -760,7 +830,10 @@ def main(reset=False):
     # Los cargadores se colocan DETRAS del arma; los defaults se calculan con la
     # silueta real y los ajustes hechos a mano se conservan.
     for wid, w in weapons.items():
-        w["placements"] = build_placements(wid, w, attachments, prevs.get(wid, {}), reset)
+        pls = build_placements(wid, w, attachments, prevs.get(wid, {}), reset)
+        if placement_refs:
+            pls.update(apply_placement_references(wid, w, attachments, placement_refs))
+        w["placements"] = pls
 
     # Revision de huecos: solo informa, no modifica nada.
     gap_issues = []
