@@ -150,29 +150,55 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok(!w.document.getElementById("gS_optic") && !w.document.getElementById("gMag"), "old duplicate attachment rows are removed");
   ok(/Power/.test(w.document.getElementById("waPowerRow").textContent) && /attachments/.test(w.document.getElementById("waPowerRow").textContent), "gun detail power reflects installed parts");
 
-  // Overlay: slot picker only (customizer, no shop).
-  G.openForGun(1, "optic");
+  // Preview canvas must be transparent.
+  let drawOpts = null;
+  const origDraw = w.FL_WEAPON_ATTACH.draw;
+  w.FL_WEAPON_ATTACH.draw = (cv, d, wid, atts, opts) => { drawOpts = opts; return Promise.resolve(null); };
+  const oldDetail = w.document.getElementById("waDetailSection");
+  if (oldDetail) oldDetail.remove();
+  G.refresh();
   await wait(20);
-  const ov = w.document.getElementById("waGame");
-  ok(!!ov && !!ov.querySelector("#waCanvas"), "customizer overlay opens with preview canvas");
-  ok(ov.querySelectorAll("[data-wa-slot]").length === 3, "customizer shows 3 slots for the Glock");
-  ok(!!ov.querySelector(".wa-picker") && ov.querySelectorAll(".wa-picker .wa-opt").length > 0, "slot picker lists compatible attachments");
-  ok(ov.querySelectorAll(".wa-picker img").length > 0 && [...ov.querySelectorAll(".wa-picker img")].every((im) => /guns\/attachments\//.test(im.getAttribute("src"))), "slot picker shows attachment PNGs");
-  ok(!ov.querySelector("#waTabShop") && !ov.querySelector(".wa-card"), "Attachment Shop tab/cards are removed from the overlay");
-  ok(/\.wa-stage\{background:transparent/.test(w.document.getElementById("waGameStyles").textContent), "customizer preview stage has a transparent background");
-  ov.querySelector("#waClose").click();
-  ok(!w.document.getElementById("waGame"), "close button closes the overlay");
+  ok(!!drawOpts && !drawOpts.bg, "detail preview draws with a transparent background");
+  w.FL_WEAPON_ATTACH.draw = origDraw;
 
-  // Not owned part shows a Ghost note instead of a buy button.
+  // Saved placements: weapons-moved.json overrides weapons (6).json, and renderer uses saved size.
+  const movedPl = w.WEAPONS_DATA.weapons.akm.placements["ak-mag-30-steel"];
+  ok(movedPl && movedPl.x === 93.5 && movedPl.y === 37 && movedPl.size[0] === 69 && movedPl.size[1] === 123, "weapons.json uses the moved saved placement");
+  const basePl = w.WEAPONS_DATA.weapons.akm.placements["ak-mag-20-steel"];
+  ok(basePl && basePl.x === 97.5 && basePl.y === 40 && basePl.size[0] === 45 && basePl.size[1] === 69, "weapons.json uses weapons (6).json placements");
+  const akmLay = w.FL_WEAPON_ATTACH.layout(w.WEAPONS_DATA, "akm", { mag: "ak-mag-30-steel" });
+  ok(!!akmLay && akmLay.items[0] && akmLay.items[0].w === 69 && akmLay.items[0].h === 123, "renderer draws with the saved placement size");
+
+  // Choosing Optic opens a new screen in the main UI, not a separate overlay.
+  const opticSlotEl = w.document.getElementById("waSlot_optic");
+  ok(!!opticSlotEl, "detail has a clickable Optic row");
+  opticSlotEl.click();
+  await wait(20);
+  ok(!w.document.getElementById("waGame"), "no separate customizer overlay is created");
+  ok(!!w.document.getElementById("waSlotScreen"), "choosing a slot opens a screen in the main UI");
+  ok(w.sTitle.textContent === "OPTIC", "slot screen uses the main screen title");
+  const ownedOpts = [...w.document.querySelectorAll("#waSlotScreen [data-wa-pick]")];
+  ok(ownedOpts.length > 0 && ownedOpts.every((el) => !!w.state.weaponAttach.owned[el.dataset.waPick]), "slot screen lists only owned compatible parts");
+  ok(ownedOpts.every((el) => { const im = el.querySelector("img"); return im && /guns\/attachments\//.test(im.getAttribute("src")); }), "slot screen shows attachment PNGs");
+  ok(typeof w.sBack.onclick === "function", "slot screen sets the main back button");
+  const pickOptic = ownedOpts.find((el) => el.dataset.waPick !== gun.wa.att.optic) || ownedOpts[0];
+  pickOptic.click();
+  await wait(10);
+  ok(gun.wa.att.optic === pickOptic.dataset.waPick, "clicking an owned part equips it");
+  const rem = w.document.getElementById("waSlotRemove");
+  ok(!!rem, "equipped part offers Remove");
+  rem.click();
+  await wait(10);
+  ok(!gun.wa.att.optic, "Remove clears the slot");
+
+  // Unowned parts are not listed in the slot screen.
   const equippedMag = gun.wa.att.mag;
   const unownedId = ids.find((id) => id !== equippedMag && json.attachments[id].kind === "mag" && w.WEAPONS_DATA.weapons["glock-19"].accepts.mag.some((t) => json.attachments[id].types.includes(t)));
   delete w.state.weaponAttach.owned[unownedId];
-  G.openForGun(1, "mag");
-  await wait(20);
-  const ovPick = w.document.getElementById("waGame");
-  const unownedOpt = [...ovPick.querySelectorAll(".wa-picker .wa-opt")].find((el) => el.textContent.includes(json.attachments[unownedId].name));
-  ok(!!unownedOpt && /sold by Ghost/.test(unownedOpt.textContent) && !unownedOpt.querySelector("button"), "unowned part says it is sold by Ghost (no buy button in customizer)");
-  ovPick.querySelector("#waClose").click();
+  G.openSlot(1, "mag");
+  await wait(10);
+  const pickIds = [...w.document.querySelectorAll("#waSlotScreen [data-wa-pick]")].map((el) => el.dataset.waPick);
+  ok(!pickIds.includes(unownedId), "unowned part is not shown in the slot screen");
 
   // Gun Dealers menu: no Attachment Shop row.
   w.sTitle.textContent = "GUN DEALERS";

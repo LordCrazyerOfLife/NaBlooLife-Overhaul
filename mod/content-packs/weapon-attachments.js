@@ -449,13 +449,13 @@
     if (typeof document !== "undefined" && document.head) {
       if (!document.querySelector('script[data-wa="renderer"]')) {
         const a = document.createElement("script");
-        a.src = "weapon-attachments.js?v=10";
+        a.src = "weapon-attachments.js?v=11";
         a.dataset.wa = "renderer";
         document.head.append(a);
       }
       if (!document.querySelector('script[data-wa="data"]')) {
         const b = document.createElement("script");
-        b.src = "../weapons-data.js?v=10";
+        b.src = "../weapons-data.js?v=11";
         b.dataset.wa = "data";
         document.head.append(b);
       }
@@ -468,98 +468,6 @@
     };
     wait();
   }
-  function open(uid, slot) {
-    if (loading) return;
-    loading = true;
-    ensure(() => {
-      loading = false;
-      show(uid);
-      if (slot) {
-        ui.slot = slot;
-        render();
-      }
-    });
-  }
-  function openForGun(uid, slot) {
-    open(uid == null ? null : String(uid), slot || null);
-  }
-
-  // ---------------------------------------------------------------- styles
-  function injectStyles() {
-    if (typeof document === "undefined" || document.getElementById("waGameStyles")) return;
-    const st = document.createElement("style");
-    st.id = "waGameStyles";
-    st.textContent = `
-      #waGame{position:fixed;inset:0;z-index:99999;background:#14151aee;color:#e8e9ee;display:flex;flex-direction:column;font:14px system-ui,Segoe UI,Arial,sans-serif}
-      #waGame *{box-sizing:border-box}
-      .wa-head{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid #33363f;flex-wrap:wrap;background:#1c1e25}
-      .wa-head b.wa-title{font-size:16px;margin-right:6px}
-      .wa-tab{background:#242731;color:#cbd1dc;border:1px solid #33363f;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:700}
-      .wa-tab.sel{background:#3b6ef6;color:#fff;border-color:#3b6ef6}
-      .wa-money{margin-left:auto;color:#9fe3a5;font-weight:700;white-space:nowrap}
-      .wa-close{background:#242731;color:#e8e9ee;border:1px solid #33363f;border-radius:8px;padding:7px 12px;cursor:pointer}
-      #waBody{flex:1;overflow:auto;padding:14px}
-      .wa-cols{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;justify-content:center}
-      .wa-left{flex:1 1 320px;min-width:280px;max-width:520px;display:flex;flex-direction:column;gap:10px}
-      .wa-right{flex:1 1 360px;min-width:280px;max-width:560px;display:flex;flex-direction:column;gap:8px}
-      .wa-stage{background:transparent;border-radius:12px;padding:12px;display:flex;justify-content:center;align-items:center;min-height:200px}
-      .wa-stage canvas,#waDetailCanvas{max-width:100%;height:auto;max-height:210px}
-      .wa-power{background:#20232b;border:1px solid #33363f;border-radius:10px;padding:10px 12px;line-height:1.45}
-      .wa-power b{color:#fff}
-      .wa-plus{color:#7ee787;font-weight:700}
-      .wa-note{color:#9aa0ad;font-size:12px;margin-top:3px}
-      .wa-guns{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-      .wa-gunpick{display:flex;align-items:center;gap:10px;text-align:left;background:#242731;border:1px solid #33363f;border-radius:10px;padding:10px 12px;color:#e8e9ee;cursor:pointer;font:inherit}
-      .wa-gunpick:hover{border-color:#5b7cfa}
-      .wa-gunpick small{display:block;color:#9aa0ad}
-      .wa-gunpick span.wa-pw{margin-left:auto;color:#7ee787;font-weight:700;white-space:nowrap}
-      .wa-gunsel{width:100%;background:#242731;color:#e8e9ee;border:1px solid #33363f;border-radius:8px;padding:8px;font:inherit}
-      .wa-slots{display:flex;flex-direction:column;gap:7px}
-      .wa-slot{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#242731;border:1px solid #33363f;border-radius:10px;padding:8px 10px;color:#e8e9ee;cursor:pointer;font:inherit}
-      .wa-slot:hover,.wa-slot.sel{border-color:#5b7cfa;background:#2a2e3a}
-      .wa-slot img{width:56px;height:40px;object-fit:contain;flex:0 0 auto;background:#1b1d23;border-radius:6px}
-      .wa-slot-ico{width:56px;height:40px;display:flex;align-items:center;justify-content:center;font-size:20px;background:#1b1d23;border-radius:6px;flex:0 0 auto}
-      .wa-slot-t{display:flex;flex-direction:column;min-width:0}
-      .wa-slot-t b{font-size:13px}
-      .wa-slot-t small{color:#9aa0ad;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
-      .wa-chev{margin-left:auto;color:#9aa0ad;font-size:18px}
-      .wa-picker{background:#1b1e25;border:1px solid #3a3f4b;border-radius:12px;padding:10px;margin-top:4px;display:flex;flex-direction:column;gap:6px}
-      .wa-picker-head{display:flex;align-items:center;gap:8px;margin-bottom:2px}
-      .wa-picker-head b{font-size:14px}
-      .wa-picker-head span{color:#9aa0ad;font-size:11px;flex:1}
-      .wa-picker-head button{background:#242731;color:#e8e9ee;border:1px solid #33363f;border-radius:8px;padding:3px 9px;cursor:pointer}
-      .wa-opt{display:flex;align-items:center;gap:9px;background:#242731;border:1px solid #33363f;border-radius:8px;padding:6px 8px}
-      .wa-opt.eq{border-color:#3fb950}
-      .wa-opt img{width:50px;height:36px;object-fit:contain;background:#1a1c22;border-radius:5px;flex:0 0 auto}
-      .wa-opt-t{display:flex;flex-direction:column;min-width:0;flex:1}
-      .wa-opt-t b{font-size:12px}
-      .wa-opt-t small{color:#9aa0ad;font-size:11px}
-      .wa-opt button,.wa-card button.buy{background:#3b6ef6;color:#fff;border:0;border-radius:7px;padding:6px 10px;font-weight:700;cursor:pointer;white-space:nowrap}
-      .wa-opt button:disabled,.wa-card button.buy:disabled{background:#3a3f4b;color:#8b93a1;cursor:not-allowed}
-      .wa-opt button.wa-remove{background:#4b2a30;color:#ffd7dc}
-      .wa-eq{color:#7ee787;font-weight:700;font-size:12px;white-space:nowrap}
-      .wa-shop-top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-      .wa-chip{background:#242731;color:#cbd1dc;border:1px solid #33363f;border-radius:999px;padding:6px 11px;cursor:pointer;font-size:12px;font-weight:700}
-      .wa-chip.sel{background:#3b6ef6;color:#fff;border-color:#3b6ef6}
-      .wa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
-      .wa-card{display:flex;align-items:center;gap:9px;background:#20232b;border:1px solid #33363f;border-radius:10px;padding:8px}
-      .wa-card>img{width:64px;height:46px;object-fit:contain;background:#1a1c22;border-radius:6px;flex:0 0 auto}
-      .wa-card-t{display:flex;flex-direction:column;min-width:0;flex:1}
-      .wa-card-t b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .wa-card-t small{font-size:11px;color:#9aa0ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .wa-card-t small.wa-fits{color:#7f8896}
-      .wa-card-foot{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
-      .wa-price{font-size:12px;font-weight:700;color:#9fe3a5;white-space:nowrap}
-      .wa-owned{font-size:11px;font-weight:700;color:#7ee787;white-space:nowrap}
-      .wa-pad{padding:6px 2px}
-      .wa-empty{background:#20232b;border:1px solid #33363f;border-radius:10px;padding:14px;color:#cbd1dc;line-height:1.5}
-      .wa-empty button{display:inline-block;margin-top:8px;background:#3b6ef6;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
-      #waMsg{background:#3b2427;color:#ffd7dc;border:1px solid #6b343b;border-radius:8px;padding:8px 10px;margin-bottom:10px}
-      @media(max-width:680px){.wa-card{min-height:64px}.wa-head b.wa-title{font-size:14px}.wa-money{margin-left:0;width:100%;order:5}}
-    `;
-    document.head.appendChild(st);
-  }
-
   // ---------------------------------------------------------------- overlay render
   function fitsText(id) {
     const data = DATA();
@@ -582,179 +490,88 @@
     return txt;
   }
 
-  function gunPickerHtml() {
-    const list = ownedGuns();
-          if (!list.length) {
-      return `<div class="wa-empty"><b>No compatible gun in your arsenal.</b><br>Buy a Glock, AK, AR or pistol from Gun Dealers first, then come back to install attachments and raise its power.<br><br>Parts are sold by <b>Ghost</b> (Gun Dealers &gt; Ghost).</div>`;
-    }
-    let h = `<div class="wa-empty" style="margin-bottom:10px"><b>Choose one of your guns</b><br>Only compatible slots are shown for each weapon.</div><div class="wa-guns">`;
-    for (const x of list) {
-      h += `<button type="button" class="wa-gunpick" data-wa-gun="${esc(x.uid)}"><span>${esc(x.name)}<small>Accepts: ${slotKinds(x.wid).map((k) => KIND_LABEL[k]).join(", ") || "none"}</small></span><span class="wa-pw">${pct(x.power)}</span><span class="wa-chev">›</span></button>`;
-    }
-    return h + "</div>";
+  function screenOf(title, back, html) {
+    if (typeof sList === "undefined" || !sList) return;
+    sTitle.textContent = title;
+    if (typeof sSub !== "undefined" && sSub && sSub.style) sSub.style.display = "none";
+    sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&lt;";
+    sBack.onclick = back;
+    sList.innerHTML = html;
+    sList.scrollTop = 0;
+    if (typeof screen !== "undefined" && screen && screen.classList) screen.classList.add("open");
   }
-
-  function slotPickerHtml(gun, wid, kind) {
+  function backToGun(uid) {
+    lastGunUid = uid == null ? null : String(uid);
+    try {
+      const FA = window.FL_ARMS;
+      if (FA && typeof FA.open === "function") {
+        FA.open();
+        const rowEl = document.getElementById("aG_" + uid);
+        if (rowEl && typeof rowEl.click === "function") rowEl.click();
+      }
+    } catch (e) {}
+  }
+  function kindTitle(kind) {
+    const map = {
+      optic: ["Optic", "Mira", "Mira"],
+      backgrip: ["Backgrip", "Empuñadura trasera", "Empunhadura traseira"],
+      frontgrip: ["Front Grip", "Empuñadura delantera", "Empunhadura dianteira"],
+      mag: ["Magazine", "Cargador", "Pente"],
+      switch: ["Switch", "Switch", "Switch"],
+      stock: ["Stock", "Culata", "Coronha"],
+    };
+    const t = map[kind] || [KIND_LABEL[kind] || kind, KIND_LABEL[kind] || kind, KIND_LABEL[kind] || kind];
+    return tr(t[0], t[1], t[2]);
+  }
+  function openSlotScreen(uid, kind) {
+    if (!ready()) {
+      ensure(() => openSlotScreen(uid, kind));
+      return;
+    }
+    const gun = findGun(uid);
     const data = DATA();
     const R = RND();
-    if (!data || !R) return "";
-    const w = data.weapons[wid];
-    const comp = R.compatible(data, wid, kind);
-    const current = gunWa(gun).att[kind] || "";
-    const st = gameState();
-    let h = `<div class="wa-picker"><div class="wa-picker-head"><b>${KIND_LABEL[kind]}</b><span>Compatible with ${esc(w.name)}</span><button type="button" id="waSlotClose">×</button></div>`;
-    if (current) {
-      const cur = data.attachments[current];
-      h += `<button type="button" class="wa-opt wa-remove" data-wa-remove="${kind}"><span class="wa-opt-t"><b>Remove ${esc(cur ? cur.name : current)}</b><small>Empty this slot</small></span></button>`;
+    if (!gun || !data || !R) return;
+    const wid = mapWeapon(gun);
+    const w = wid && data.weapons && data.weapons[wid];
+    if (!w) return;
+    const cur = gunWa(gun).att[kind] || "";
+    const comp = R.compatible(data, wid, kind).filter((id) => isOwned(id) || id === cur);
+    const chev = typeof CHEV !== "undefined" ? CHEV : "›";
+    let html = `<div id="waSlotScreen" data-wa-uid="${esc(uid)}" data-wa-kind="${esc(kind)}">`;
+    html += `<div class="sec">${esc(kindTitle(kind))}</div>`;
+    html += `<div class="row" style="cursor:default"><img class="gunpic" src="${esc(w.png)}" alt=""><div class="t"><b>${esc(gunName(gun))}</b><span>${esc(kindTitle(kind))} · choose a part you own</span></div></div>`;
+    if (cur) {
+      const ca = data.attachments[cur];
+      html += `<div class="row" id="waSlotRemove"><img src="${esc(ca ? ca.png : ICON)}" alt="" style="object-fit:contain"><div class="t"><b>Remove ${esc(ca ? ca.name : cur)}</b><span>Leave this slot empty</span></div><span style="opacity:.6">${chev}</span></div>`;
+    }
+    if (!comp.length) {
+      html += `<div class="row" style="cursor:default"><img src="${ICON}" alt=""><div class="t"><b>No ${esc(kindTitle(kind))} owned</b><span>Buy parts from Ghost in Gun Dealers.</span></div></div>`;
     }
     for (const id of comp) {
       const a = data.attachments[id];
       const inf = attInfo(id);
       if (!a || !inf) continue;
-      const have = !!st.owned[id];
-      h += `<div class="wa-opt${current === id ? " eq" : ""}"><img src="${esc(a.png)}" alt=""><div class="wa-opt-t"><b>${esc(a.name)}</b><small>+${pct(inf.bonus)} power · ${esc(KIND_LABEL[a.kind])}</small></div>`;
-      if (current === id) h += `<span class="wa-eq">Equipped</span>`;
-      else if (have) h += `<button type="button" data-wa-equip="${esc(id)}" data-kind="${kind}">Equip</button>`;
-      else h += `<span class="wa-eq" style="color:#9aa0ad;font-weight:600">Not owned · sold by Ghost</span>`;
-      h += "</div>";
+      const eq = cur === id;
+      html += `<div class="row" id="waPick_${esc(id)}" data-wa-pick="${esc(id)}"><img src="${esc(a.png)}" alt="" style="object-fit:contain"><div class="t"><b>${esc(a.name)}${eq ? " · Equipped" : ""}</b><span>+${pct(inf.bonus)} power</span></div>${eq ? "" : `<span style="opacity:.6">${chev}</span>`}</div>`;
     }
-    return h + "</div>";
-  }
-
-  function customizeHtml() {
-    const data = DATA();
-    if (!data || !data.weapons) return "";
-    if (!ui.uid) return gunPickerHtml();
-    const gun = findGun(ui.uid);
-    if (!gun) {
-      ui.uid = null;
-      return gunPickerHtml();
-    }
-    const wid = mapWeapon(gun);
-    if (!wid || !data.weapons[wid]) {
-      return `<div class="wa-empty"><b>No attachment data for this weapon.</b><br>Pick another gun from your arsenal.</div>`;
-    }
-    const w = data.weapons[wid];
-    const kinds = slotKinds(wid);
-    const att = gunWa(gun).att;
-    const base = rawPower(gun);
-    const bonus = bonusFor(gun);
-    const total = base + bonus;
-    const list = ownedGuns();
-    let h = `<div class="wa-left" style="max-width:none;margin-bottom:10px"><select id="waGunSel" class="wa-gunsel"><option value="">— Choose another gun —</option>`;
-    for (const x of list) h += `<option value="${esc(x.uid)}"${String(x.uid) === String(ui.uid) ? " selected" : ""}>${esc(x.name)} · ${pct(x.power)}</option>`;
-    h += `</select></div><div class="wa-cols">`;
-    h += `<div class="wa-left"><div class="wa-stage"><canvas id="waCanvas"></canvas></div>`;
-    h += `<div class="wa-power"><div><b>${esc(gunName(gun))}</b> <small>(${esc(w.name)})</small></div><div>Base power ${pct(base)} <span class="wa-plus">+ ${pct(bonus)} from attachments</span> = <b>${pct(total)}</b></div><div class="wa-note">Each installed attachment adds power. Total power is used when you carry this gun.</div></div></div>`;
-    h += `<div class="wa-right"><div class="wa-slots">`;
-    if (!kinds.length) h += `<div class="wa-empty">This weapon does not accept attachments.</div>`;
-    for (const kind of kinds) {
-      const id = att[kind];
-      const a = id ? data.attachments[id] : null;
-      const inf = id ? attInfo(id) : null;
-      h += `<button type="button" class="wa-slot${ui.slot === kind ? " sel" : ""}" data-wa-slot="${kind}">`;
-      if (a) h += `<img src="${esc(a.png)}" alt="">`;
-      else h += `<span class="wa-slot-ico">${KIND_ICON[kind] || "＋"}</span>`;
-      h += `<span class="wa-slot-t"><b>${KIND_LABEL[kind]}</b><small>${a ? esc(a.name) + (inf ? " · +" + pct(inf.bonus) + " power" : "") : "Empty · tap to install"}</small></span><span class="wa-chev">›</span></button>`;
-    }
-    h += `</div>`;
-    if (ui.slot && kinds.includes(ui.slot)) h += slotPickerHtml(gun, wid, ui.slot);
-    h += `<div class="wa-note">Need a part? Buy it from <b>Ghost</b> in Gun Dealers (Gun Dealers &gt; Ghost).</div></div></div>`;
-    return h;
-  }
-
-  function render() {
-    if (typeof document === "undefined") return;
-    const ov = document.getElementById("waGame");
-    if (!ov) return;
-    const cash = moneyNow();
-    let h = `<div class="wa-head"><b class="wa-title">WEAPON ATTACHMENTS</b><span class="wa-money">Cash: ${moneyFmt(cash)}</span><button type="button" class="wa-close" id="waClose">Close</button></div><div id="waBody">`;
-    if (flashMsg) h += `<div id="waMsg">${esc(flashMsg)}</div>`;
-    h += customizeHtml();
-    h += `</div>`;
-    ov.innerHTML = h;
-
-    const on = (id, fn) => {
-      const el = ov.querySelector("#" + id);
-      if (el) el.onclick = fn;
+    html += `</div>`;
+    screenOf(kindTitle(kind).toUpperCase(), () => backToGun(uid), html);
+    const pickRoot = sList.querySelector("#waSlotScreen");
+    if (!pickRoot) return;
+    const rem = pickRoot.querySelector("#waSlotRemove");
+    if (rem) rem.onclick = () => {
+      try { if (typeof play === "function") play("choice"); } catch (e) {}
+      equip(uid, kind, null);
+      openSlotScreen(uid, kind);
     };
-    on("waClose", () => ov.remove());
-    on("waSlotClose", () => {
-      ui.slot = null;
-      render();
-    });
-    const gs = ov.querySelector("#waGunSel");
-    if (gs) {
-      gs.onchange = () => {
-        ui.uid = gs.value || null;
-        ui.slot = null;
-        flashMsg = "";
-        render();
-      };
-    }
-    ov.querySelectorAll("[data-wa-gun]").forEach((el) => {
+    pickRoot.querySelectorAll("[data-wa-pick]").forEach((el) => {
       el.onclick = () => {
-        ui.uid = el.dataset.waGun;
-        ui.slot = null;
-        flashMsg = "";
-        render();
+        try { if (typeof play === "function") play("choice"); } catch (e) {}
+        equip(uid, kind, el.dataset.waPick);
+        openSlotScreen(uid, kind);
       };
     });
-    ov.querySelectorAll("[data-wa-slot]").forEach((el) => {
-      el.onclick = () => {
-        const k = el.dataset.waSlot;
-        ui.slot = ui.slot === k ? null : k;
-        flashMsg = "";
-        render();
-      };
-    });
-    ov.querySelectorAll("[data-wa-filter]").forEach((el) => {
-      el.onclick = () => {
-        ui.filter = el.dataset.waFilter;
-        render();
-      };
-    });
-    ov.querySelectorAll("[data-wa-equip]").forEach((el) => {
-      el.onclick = () => {
-        const r = equip(ui.uid, el.dataset.kind, el.dataset.waEquip);
-        flashMsg = r.ok ? "" : r.error === "not-owned" ? "Buy this attachment from Ghost first." : "That attachment does not fit this weapon.";
-        render();
-      };
-    });
-    ov.querySelectorAll("[data-wa-remove]").forEach((el) => {
-      el.onclick = () => {
-        equip(ui.uid, el.dataset.waRemove, null);
-        flashMsg = "";
-        render();
-      };
-    });
-
-    if (ui.uid) {
-      const gun = findGun(ui.uid);
-      const cv = ov.querySelector("#waCanvas");
-      if (gun && cv) drawPreview(cv, gun);
-    }
-  }
-
-  function show(uid) {
-    injectStyles();
-    ui.uid = uid == null || uid === "" ? null : String(uid);
-    if (ui.uid && !findGun(ui.uid)) ui.uid = null;
-    ui.tab = "customize";
-    ui.slot = null;
-    ui.filter = "all";
-    flashMsg = "";
-    if (!ui.uid) {
-      const list = ownedGuns();
-      if (list.length === 1) ui.uid = String(list[0].uid);
-    }
-    if (typeof document === "undefined" || !document.body) return;
-    if (!document.getElementById("waGame")) {
-      const ov = document.createElement("div");
-      ov.id = "waGame";
-      document.body.appendChild(ov);
-    }
-    render();
   }
 
   // ---------------------------------------------------------------- gun dealers / gun detail injection
@@ -1134,17 +951,17 @@
       const chev = typeof CHEV !== "undefined" ? CHEV : "›";
       html += `<div id="waDetailStage" style="text-align:center;padding:4px 0 2px"><canvas id="waDetailCanvas" style="max-width:100%;height:auto;max-height:190px"></canvas></div>`;
       html += `<div class="row" id="waPowerRow" style="cursor:default"><img src="${ICON}" alt=""><div class="t"><b>Power ${pct(total)}</b><span>Base ${pct(base)} + attachments ${pct(bonus)}</span></div></div>`;
-      html += `<div class="row" id="waCustomizeRow"><img src="${ICON}" alt=""><div class="t"><b>Review &amp; Customize</b><span>${kinds.map((k) => KIND_LABEL[k]).join(" · ") || "No slots"} · preview and install parts</span></div><span style="opacity:.6">${chev}</span></div>`;
       for (const kind of kinds) {
         const id = att[kind];
         const a = id ? data.attachments[id] : null;
         const inf = id ? attInfo(id) : null;
         const icon = a ? a.png : KIND_ICON[kind] || ICON;
-        const title = a ? a.name : KIND_LABEL[kind];
-        const sub = a ? `${KIND_LABEL[kind]}${inf ? " · +" + pct(inf.bonus) + " power" : ""}` : "Empty. Tap to install";
+        const title = a ? a.name : kindTitle(kind);
+        const sub = a ? `${kindTitle(kind)}${inf ? " · +" + pct(inf.bonus) + " power" : ""}` : "Empty. Tap to equip a part you own";
         html += `<div class="row" id="waSlot_${kind}"><img src="${esc(icon)}" alt="" style="object-fit:contain"><div class="t"><b>${esc(title)}</b><span>${esc(sub)}</span></div><span style="opacity:.6">${chev}</span></div>`;
       }
       if (!kinds.length) html += `<div class="row" id="waNoSlotsRow" style="cursor:default"><img src="${ICON}" alt=""><div class="t"><b>No attachment slots</b><span>This ${esc(w.name)} does not accept attachments.</span></div></div>`;
+      html += `<div class="row" id="waPartsNote" style="cursor:default"><img src="${ICON}" alt=""><div class="t"><b>Parts shop</b><span>Ghost sells every attachment in Gun Dealers.</span></div></div>`;
     }
     html += `</div>`;
     const sell = sList.querySelector("#gSell");
@@ -1153,12 +970,10 @@
     if (anchor && anchor.insertAdjacentHTML) anchor.insertAdjacentHTML("beforebegin", html);
     else sList.insertAdjacentHTML("beforeend", html);
 
-    const cust = sList.querySelector("#waCustomizeRow");
-    if (cust) cust.onclick = () => openForGun(uid, null);
     if (supported) {
       for (const kind of slotKinds(wid)) {
         const el = sList.querySelector("#waSlot_" + kind);
-        if (el) el.onclick = () => openForGun(uid, kind);
+        if (el) el.onclick = () => openSlotScreen(uid, kind);
       }
       const cv = sList.querySelector("#waDetailCanvas");
       if (cv) drawPreview(cv, gun);
@@ -1241,13 +1056,11 @@
   }
 
   window.FL_WEAPON_ATTACH_GAME = {
-    open: open,
-    openForGun: openForGun,
+    openSlot: openSlotScreen,
     refresh: () => {
       try {
         scanList();
       } catch (e) {}
-      if (document.getElementById("waGame")) render();
     },
     buy: buy,
     buyEquip: buyEquip,

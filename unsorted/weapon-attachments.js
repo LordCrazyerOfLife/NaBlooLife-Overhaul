@@ -88,11 +88,16 @@
     for (const { kind, id, att } of list) {
       const pl = w.placements && w.placements[id];
       let x, y, sc;
+      let pw = null, ph = null;
       if (pl && typeof pl.x === "number" && typeof pl.y === "number") {
         // Cada cargador/mira tiene su propia posicion, tamano y escala.
         sc = pl.scale || att.scale;
         x = pl.x;
         y = pl.y;
+        if (Array.isArray(pl.size) && pl.size.length === 2) {
+          pw = Math.max(1, Math.round(pl.size[0]));
+          ph = Math.max(1, Math.round(pl.size[1]));
+        }
       } else {
         const ov = (w.attachOverrides && w.attachOverrides[id]) || {};
         sc = att.scale * (ov.scale || 1);
@@ -103,8 +108,8 @@
         x = wa[0] - (att.anchor[0] + (ov.ax || 0)) * iw0 + (ov.dx || 0);
         y = wa[1] - (att.anchor[1] + (ov.ay || 0)) * ih0 + (ov.dy || 0);
       }
-      const iw = Math.max(1, Math.round(att.size[0] * sc));
-      const ih = Math.max(1, Math.round(att.size[1] * sc));
+      const iw = pw != null ? pw : Math.max(1, Math.round(att.size[0] * sc));
+      const ih = ph != null ? ph : Math.max(1, Math.round(att.size[1] * sc));
       // Todos los cargadores van DETRAS del arma; las miras siguen DELANTE.
       const layer = kind === "mag" ? "back" : (att.layer || "front");
       items.push({ id, kind, att, x, y, w: iw, h: ih, layer, src: att.png });
