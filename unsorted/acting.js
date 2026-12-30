@@ -1124,7 +1124,9 @@
               );
           })(a, r, s);
     });
-    if (state.age >= 18 && !state.dead) {
+    // Acting career events (old colleagues, comeback offers) belong to current actors only.
+    // Quitting acting keeps state.acting for the filmography, so state.acting alone is not enough.
+    if (M() && state.age >= 18 && !state.dead) {
       if (!(t.lastGoodAge >= 0)) t.lastGoodAge = state.age;
       const loyal = t.coworkers.filter((x) => x.rel >= 65);
       if (loyal.length && chance(Math.min(0.35, loyal.length * 0.05))) {
@@ -1151,7 +1153,8 @@
           !a.length &&
           t.films.length &&
           (state.art.fame = Math.max(1, (state.art.fame || 0) - rint(0, 2))),
-      w() >= 35 &&
+      M() &&
+        w() >= 35 &&
         !state.prison &&
         chance(Math.min(0.6, w() / 120)) &&
         queuePopup(() => F(I(w() >= 60 && chance(0.6) ? "Lead" : "Supporting"), !0), { level: "high", category: "career", requiresInput: true, timeSensitive: true }),

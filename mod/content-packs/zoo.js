@@ -94,7 +94,7 @@
   const CUSTOM = new Set(["lion", "elephant", "giraffe", "zebra", "rhino", "hippo", "cheetah", "hyena", "gorilla", "tiger", "polarbear", "penguin", "seal", "walrus", "arcticwolf", "arcticfox", "reindeer", "snowleopard", "brownbear", "blackbear", "panda", "sunbear", "slothbear", "spectacledbear", "grizzly", "kodiak", "cinnamonbear", "russetbear", "americanbear", "bananapython", "blackrat", "bluekrait", "forestcobra", "greensnake", "milksnake", "snake", "cobra", "coralsnake", "rattlesnake", "greenpython", "hornedviper", "dolphin", "shark", "parrot", "flamingo", "monkey", "kangaroo", "owl", "lizard"]);
   const SP = {
     lion: { n: "Lion", z: "savanna", d: 3, hex: "1f981", v: 45000, viral: 0.15 },
-    zebra: { n: "Zebra", z: "savanna", d: 1, hex: "1f993", v: 12000, viral: 0.1 },
+    zebra: { n: "Zebra", z: "savanna", d: 1, hex: "1f989", v: 12000, viral: 0.1 },
     giraffe: { n: "Giraffe", z: "savanna", d: 1, hex: null, v: 30000, viral: 0.2 },
     elephant: { n: "Elephant", z: "savanna", d: 2, hex: null, v: 90000, viral: 0.3, life: 40 },
     rhino: { n: "Rhinoceros", z: "savanna", d: 2, hex: null, v: 70000, viral: 0.25, life: 35 },

@@ -694,9 +694,19 @@
               [
                 "Report for duty",
                 () => {
-                  const t = e.after;
-                  (state.bootCamp = null),
-                    "function" == typeof t ? t() : window.__bcAfter && window.__bcAfter();
+                  const t = e.after, branch = e.branch;
+                  state.bootCamp = null;
+                  if ("function" == typeof t) return t();
+                  if (window.__bcAfter) return window.__bcAfter();
+                  // resumed from a save: the function callback cannot be saved, continue the normal flow
+                  const next = () => {
+                    if ("function" == typeof mosCard && "object" == typeof mods && mods.militaryExpanded)
+                      return setTimeout(() => mosCard(!1), 250);
+                    if ("function" == typeof parentsHouseOffer) return parentsHouseOffer();
+                  };
+                  if ("function" == typeof notice)
+                    return notice("Welcome aboard", `Welcome to the ${branch}!`, next, !0);
+                  next();
                 },
               ],
             ],

@@ -277,9 +277,8 @@
     const rows = RULES.map(r => `<div class="row dis"><div class="t"><b>${esc(r.label)}</b><span>${esc(r.desc)}</span></div></div>`).join("");
     const html = `<div class="sec">The Code</div>
       <div class="row dis"><div class="t"><b>Discipline</b><span>${d.code.discipline}/100 · Followed ${d.code.followed} · Broken ${d.code.broken}</span></div></div>
-      <div class="row dis"><div class="t"><b>Urge</b><span>${d.urge}/100 · Higher urge means more pressure to act.</span></div></div>
-      <div class="sec">Rules</div>${rows}
-      <div class="mm-foot" style="padding:10px 14px;text-align:left">Breaking rules raises risk and evidence. Following them keeps you controlled.</div>`;
+      <div class="row dis"><div class="t"><b>Urge</b><span>${d.urge}/100</span></div></div>
+      <div class="sec">Rules</div>${rows}`;
     openScreen("THE CODE", b, html);
   }
 

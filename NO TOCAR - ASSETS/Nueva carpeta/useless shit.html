@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NaBlooLife — Body &amp; Head builder</title>
+<style>
+  :root{color-scheme:dark;--bg:#0c1016;--panel:#151c25;--line:#2b3542;--text:#edf2f8;--muted:#94a3b8}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,sans-serif}
+  .wrap{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;display:grid;justify-items:center;gap:10px}
+  canvas{display:block;width:min(92vw,460px);height:auto;background:radial-gradient(ellipse at 50% 30%,#26303d,#111720 72%);border:1px solid #303b49;border-radius:12px}
+  .meta{font:11px/1.4 ui-monospace,monospace;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="bodyCanvas" width="1080" height="2448"></canvas>
+  <div id="status" class="meta">Building body &amp; head…</div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const BW = 864, BH = 1200;
+  const inPreview = /\/preview\/[^\/]*$/.test(location.pathname);
+  const basePrefix = inPreview ? "../" : "";
+
+  const BODY_PATH = new Path2D("M433.5 58.9Q426.5 58.8 419.6 59.9Q412.8 61.0 407.8 63.0Q402.8 65.0 397.9 68.1Q393.0 71.2 388.8 75.4Q384.5 79.5 380.8 85.0Q377.0 90.5 374.6 96.0Q372.2 101.5 370.2 109.2Q368.2 117.0 367.6 123.4Q367.0 129.8 366.5 130.2Q366.0 130.8 364.8 130.6Q363.5 130.5 361.8 131.1Q360.0 131.8 358.6 133.2Q357.2 134.8 356.6 136.4Q356.0 138.0 356.1 144.9Q356.2 151.8 357.6 156.5Q359.0 161.2 360.5 164.1Q362.0 167.0 364.8 169.9Q367.5 172.8 370.1 173.9Q372.8 175.0 373.5 178.1Q374.2 181.2 375.8 184.8Q377.2 188.2 381.5 194.4Q385.8 200.5 391.2 205.9Q396.8 211.2 401.5 214.9Q406.2 218.5 406.1 227.1Q405.6 235.8 404.6 239.8Q403.5 243.8 399.5 247.2Q395.5 250.8 386.0 254.9Q376.3 259.0 368.2 261.5Q360.1 264.0 350.4 266.0Q340.3 268.0 335.8 269.5Q331.3 271.0 326.1 273.8Q321.3 276.5 318.2 279.2Q315.3 282.0 313.4 284.6Q311.4 287.2 309.7 290.5Q308.0 293.8 305.8 300.6Q303.6 307.5 302.5 314.8Q301.5 322.0 300.9 334.1Q300.4 346.2 291.9 387.8Q287.5 429.2 286.5 433.5Q285.6 437.8 281.7 448.6Q277.9 459.5 276.5 465.6Q275.1 471.8 272.8 500.4Q265.2 529.0 258.5 548.6Q252.0 568.8 250.5 570.8Q249.1 572.8 239.3 579.8Q229.4 586.8 224.4 593.8Q219.3 600.9 215.5 605.2Q211.7 609.4 208.1 612.6Q204.6 615.9 204.2 616.7Q203.8 617.6 204.5 618.6Q205.1 619.7 206.5 620.1Q207.9 620.8 211.7 620.0Q215.3 619.4 217.1 618.3Q218.6 617.2 222.7 613.3Q226.7 609.2 228.7 608.1Q230.7 607.1 231.5 607.5Q232.3 607.9 230.3 615.0Q228.4 622.1 223.8 634.4Q219.2 646.7 217.4 656.9Q215.4 667.2 215.9 668.1Q216.2 668.9 217.7 669.1Q219.1 669.4 221.0 667.6Q222.8 665.9 227.6 652.6Q232.9 639.2 234.4 636.2Q236.0 633.3 237.0 632.9Q237.8 632.5 238.2 634.0Q238.5 635.8 235.5 653.2Q232.9 670.7 232.9 674.6Q233.0 678.6 233.8 679.6Q234.6 680.7 236.6 680.4Q238.5 680.1 239.7 678.2Q240.9 676.4 243.7 660.2Q246.6 644.0 248.1 639.8Q249.6 635.8 250.3 635.8Q251.0 635.8 251.3 636.6Q251.7 637.6 251.2 646.1Q251.0 654.7 251.5 664.0Q252.0 673.4 252.4 674.6Q252.9 675.8 253.6 676.5Q254.4 677.2 255.3 677.2Q256.3 677.2 257.3 676.4Q258.4 675.6 258.9 674.4Q259.4 673.2 260.4 654.7Q261.8 636.2 262.6 635.5Q263.4 634.9 264.1 635.9Q264.9 636.8 267.8 649.8Q271.0 662.7 272.5 664.2Q274.0 665.7 275.4 664.6Q276.8 663.6 276.9 659.1Q277.1 654.7 275.3 644.6Q274.0 634.7 274.3 629.5Q274.7 624.4 276.8 613.5Q278.9 602.6 278.9 591.1Q278.8 579.8 281.0 573.3Q283.2 566.6 287.1 557.4Q291.2 548.5 307.2 515.8Q321.0 483.0 322.4 476.1Q323.8 469.2 324.8 457.2Q325.9 445.2 330.2 428.2Q334.9 411.2 339.1 392.8Q343.9 374.2 344.6 373.6Q345.2 373.0 351.6 400.1Q358.1 427.2 359.1 433.5Q360.0 439.8 360.8 451.9Q361.7 464.0 361.1 473.6Q360.6 483.2 359.1 491.8Q357.5 500.2 355.8 510.6Q354.0 521.0 351.2 532.5Q348.4 544.0 346.0 558.5Q343.5 573.9 341.4 597.3Q339.3 620.8 338.8 642.5Q338.8 664.3 341.0 697.4Q343.2 730.3 347.7 767.8Q352.1 805.2 352.1 825.9Q352.0 846.5 349.0 870.7Q346.1 894.9 345.8 912.1Q345.4 929.4 346.2 941.1Q347.1 952.9 351.4 989.9Q355.7 1026.7 356.8 1047.8Q357.9 1068.8 356.3 1076.6Q354.8 1084.3 354.8 1088.6Q354.8 1092.9 353.8 1095.5Q352.7 1098.2 348.5 1105.8Q344.2 1113.4 340.2 1119.5Q336.1 1125.5 324.9 1138.0Q313.8 1150.6 312.7 1152.8Q311.4 1154.9 311.4 1156.1Q311.4 1157.3 312.1 1158.3Q312.5 1159.4 314.2 1159.8Q315.6 1160.3 317.3 1162.2Q318.8 1164.0 321.1 1164.1Q323.5 1164.3 325.6 1165.7Q327.7 1167.2 329.9 1166.9Q332.1 1166.7 334.3 1168.0Q336.5 1169.4 337.8 1169.4Q339.2 1169.4 341.7 1168.4Q344.4 1167.5 346.0 1168.9Q347.7 1170.4 349.6 1171.0Q351.4 1171.5 354.6 1171.1Q357.9 1170.8 359.8 1169.7Q361.8 1168.6 364.3 1165.5Q366.6 1162.4 368.9 1161.2Q371.1 1160.1 372.7 1158.6Q374.2 1157.1 375.9 1154.3Q377.7 1151.5 378.7 1147.6Q379.7 1144.0 380.8 1142.1Q381.8 1140.2 387.1 1136.7Q392.4 1133.3 394.4 1130.1Q396.4 1126.9 396.4 1121.6Q396.4 1116.4 394.5 1107.2Q392.6 1098.0 393.5 1089.5Q394.4 1081.1 393.3 1074.8Q392.1 1068.5 391.8 1058.5Q391.5 1048.5 393.3 1023.8Q395.2 999.2 398.6 974.2Q402.1 949.3 403.2 938.2Q404.2 927.2 404.3 919.1Q404.5 911.0 403.4 892.3Q402.4 873.7 402.4 866.2Q402.4 858.7 404.8 848.4Q407.3 838.0 408.4 830.7Q409.7 823.4 410.1 799.6Q410.7 775.6 411.9 762.3Q413.0 749.2 417.1 715.1Q421.2 681.1 423.4 650.1Q425.7 619.1 426.1 618.6Q426.6 618.0 431.6 618.0Q436.8 618.0 437.4 619.9Q438.1 621.8 439.9 646.7Q441.6 671.5 447.3 721.8Q452.9 772.1 453.5 798.4Q454.1 824.5 457.8 842.1Q461.5 859.6 461.5 866.1Q461.5 872.7 460.4 889.7Q459.3 906.7 459.3 915.7Q459.3 924.7 459.9 932.9Q460.6 941.1 465.1 975.7Q469.7 1010.3 470.9 1030.4Q472.3 1050.6 471.9 1059.5Q471.7 1068.2 470.5 1075.5Q469.1 1082.7 470.1 1089.9Q471.2 1097.1 469.5 1105.6Q467.7 1114.0 467.4 1119.2Q466.9 1124.4 467.4 1126.2Q467.7 1128.2 468.6 1129.8Q469.5 1131.4 470.8 1132.7Q472.1 1134.1 476.3 1136.5Q480.5 1138.9 481.8 1140.4Q483.1 1141.9 485.2 1148.0Q487.4 1154.1 489.9 1157.1Q492.4 1160.1 494.6 1161.2Q496.8 1162.4 500.1 1166.0Q503.3 1169.7 505.8 1170.4Q508.2 1171.2 511.7 1171.0Q515.3 1170.8 517.4 1169.0Q519.5 1167.5 523.1 1168.4Q526.7 1169.4 529.0 1168.2Q531.4 1166.9 533.8 1167.1Q536.1 1167.2 538.3 1165.7Q540.5 1164.3 542.6 1164.3Q544.7 1164.3 546.4 1162.4Q548.1 1160.5 549.7 1159.8Q551.2 1159.2 551.8 1157.3Q552.3 1155.5 551.3 1153.2Q550.2 1150.9 538.4 1137.7Q526.7 1124.4 519.4 1112.3Q512.2 1100.3 510.5 1096.9Q509.0 1093.4 509.1 1088.7Q509.1 1084.1 508.0 1079.8Q507.0 1075.5 506.4 1070.6Q506.0 1065.9 507.1 1046.2Q508.2 1026.5 512.3 990.8Q516.4 955.0 517.4 941.8Q518.3 928.3 518.0 912.0Q517.7 895.8 514.6 869.0Q511.5 842.3 511.7 821.1Q511.9 799.9 516.7 759.0Q521.7 718.1 523.3 691.0Q525.0 663.8 524.7 639.7Q524.1 615.6 522.1 595.4Q520.3 575.2 517.9 559.6Q515.5 545.0 512.2 531.1Q508.9 517.2 507.6 508.9Q506.3 500.5 504.3 489.2Q502.5 478.0 502.2 471.2Q502.0 464.5 503.0 450.5Q504.1 436.5 504.8 431.2Q505.8 426.0 512.2 399.6Q518.6 373.2 519.3 374.2Q520.2 375.2 524.8 393.2Q529.0 411.2 533.5 428.1Q537.8 445.0 538.6 455.1Q539.3 465.2 541.1 474.8Q542.9 484.2 556.0 515.0Q571.3 545.8 577.7 560.9Q584.1 576.9 584.7 579.9Q585.4 583.0 584.9 591.9Q584.5 600.7 587.0 614.5Q589.5 628.3 589.5 633.7Q589.5 639.2 588.0 648.2Q586.5 657.2 586.7 660.5Q586.9 663.8 588.3 664.8Q589.6 665.7 591.1 664.0Q592.8 662.5 596.1 649.5Q598.9 636.5 599.7 635.9Q600.7 635.1 601.5 636.9Q602.4 638.6 603.3 655.0Q603.8 671.3 604.2 672.8Q604.6 674.3 605.6 675.5Q606.5 676.6 607.4 676.8Q608.3 677.2 609.5 676.5Q610.8 675.8 611.2 673.3Q611.9 670.7 612.2 653.9Q612.1 637.0 612.9 636.4Q613.7 635.8 614.1 636.2Q614.8 636.8 619.0 656.8Q622.8 676.8 624.1 678.7Q625.2 680.4 627.0 680.5Q629.0 680.7 629.9 679.2Q630.9 677.7 630.9 674.6Q630.9 671.5 629.9 662.2Q628.9 652.9 627.3 645.1Q625.4 637.3 625.5 634.9Q625.6 632.5 626.5 632.8Q627.5 633.0 628.7 634.9Q629.8 636.8 635.7 651.8Q641.2 666.8 642.3 667.9Q643.3 668.9 644.8 669.1Q646.2 669.4 647.0 668.7Q647.9 668.1 648.1 667.0Q648.3 665.9 646.1 655.1Q643.7 644.3 640.1 634.7Q636.4 625.1 634.1 616.5Q631.7 607.9 632.4 607.6Q633.1 607.3 634.9 608.3Q636.8 609.2 640.8 613.3Q644.8 617.2 647.9 618.9Q650.9 620.5 654.2 620.3Q657.4 620.1 658.4 619.4Q659.4 618.6 659.5 617.7Q659.5 616.7 654.7 612.0Q649.9 607.3 642.7 597.9Q635.7 588.4 631.9 585.0Q628.1 581.6 621.2 577.2Q614.3 572.8 613.0 570.8Q611.6 568.8 605.6 550.4Q599.6 532.5 591.4 502.5Q588.6 472.5 587.3 466.5Q586.0 460.5 582.5 450.4Q579.1 440.2 577.6 434.4Q576.2 428.5 571.8 387.6Q563.5 346.8 563.0 335.4Q562.4 324.0 561.4 316.2Q560.3 308.5 558.5 302.8Q557.0 297.0 554.6 292.0Q552.2 287.0 550.1 284.1Q548.1 281.2 545.3 278.9Q542.6 276.5 539.1 274.4Q535.1 272.2 528.5 270.0Q522.0 267.8 509.0 264.9Q496.2 262.0 487.4 258.9Q478.7 255.8 471.1 251.9Q463.9 248.0 461.6 245.1Q459.4 242.2 458.6 238.1Q457.8 234.0 457.5 226.1Q457.5 218.2 463.0 214.0Q468.5 209.8 473.0 205.4Q477.5 201.0 480.1 197.6Q482.8 194.2 484.8 190.8Q486.8 187.2 488.9 181.1Q491.0 175.0 494.0 173.5Q497.0 172.0 499.9 168.5Q502.8 165.0 504.2 161.4Q505.8 157.8 506.8 153.5Q507.8 149.2 507.8 144.5Q507.8 139.8 507.2 137.9Q506.8 136.0 505.8 134.4Q504.8 132.8 503.5 131.9Q502.2 131.0 499.5 130.6Q496.8 130.2 495.8 122.1Q494.8 114.0 492.1 105.4Q489.5 96.8 485.6 89.8Q481.8 82.8 477.2 77.9Q472.8 73.0 467.9 69.6Q463.0 66.2 457.1 63.8Q451.2 61.2 445.9 60.1Q440.5 59.0 433.5 58.9ZM480.0 142.2Q481.0 144.2 480.0 146.8Q479.0 149.2 477.0 151.2Q475.0 153.2 472.5 154.5Q470.0 155.8 467.5 156.2Q465.0 156.8 462.2 156.8Q459.5 156.8 456.2 155.9Q453.0 155.0 450.5 153.4Q448.0 151.8 446.8 150.0Q445.5 148.2 446.8 145.9Q448.0 143.5 449.8 141.8Q451.5 140.0 454.1 138.4Q456.8 136.8 459.9 135.8Q463.0 134.8 466.8 134.8Q470.5 134.8 472.9 135.8Q475.2 136.8 477.1 138.5Q479.0 140.2 480.0 142.2ZM383.9 147.0Q382.8 144.5 383.8 142.4Q384.8 140.2 386.6 138.5Q388.5 136.8 391.1 135.8Q393.8 134.8 397.5 134.8Q401.2 134.8 404.2 135.8Q407.2 136.8 409.6 138.2Q412.0 139.8 414.5 142.4Q417.0 145.0 417.6 146.6Q418.2 148.2 416.6 150.2Q415.0 152.2 412.8 153.6Q410.5 155.0 407.8 155.8Q405.0 156.5 401.9 156.6Q398.8 156.8 396.5 156.4Q394.2 156.0 391.4 154.5Q388.5 153.0 386.8 151.2Q385.0 149.5 383.9 147.0Z");
+  const ARM = new Path2D("M392 252 C360 254 328 272 319 308 C313 332 315 350 316 366 C315 388 309 406 307 426 C303 446 298 462 298 480 C298 504 301 524 300 546 Q301 558 313 558 Q325 558 325 546 C327 522 336 500 340 478 C343 462 342 446 344 432 C349 412 355 396 356 376 C357 358 355 344 358 330 L390 290 Z");
+  const APOSE = new DOMMatrix();
+  const ARM_A = new Path2D(); ARM_A.addPath(ARM, APOSE);
+  const NECK = new Path2D("M408 190 L455 190 L455 220 C455 230 457 236 460 242 L460 282 L403 282 L403 242 C406 236 408 230 408 220 Z");
+
+  const PALM = new Path2D("M-13 -2 C-14 10 -19 22 -19 36 C-19 46 -17 52 -12 53 C-3 57 8 56 14 50 C18 40 18 24 15 16 C13 8 12 3 13 -2 Z");
+  const FINGERS = [
+    finger(-14,47, -18,64, -13,78, 9.5,6.8),
+    finger( -6,50,  -9,73,  -4,91, 10.5,7.6),
+    finger(  3,51,   2,76,   7,94, 11,8),
+    finger( 11,47,  15,66,  17,83, 10.5,7.6)
+  ];
+  const THUMB = finger(5,12, 27,30, 24,60, 17,8.5);
+
+  function layer() { const c = document.createElement("canvas"); c.width = BW; c.height = BH; return c; }
+  function poly(g, pts) { g.beginPath(); pts.forEach(([x,y],i) => i ? g.lineTo(x,y) : g.moveTo(x,y)); g.closePath(); }
+  const mirror = pts => pts.concat(pts.slice().reverse().map(([x,y]) => [863-x,y]));
+  function bothSides(g, draw) { draw(); g.save(); g.translate(863,0); g.scale(-1,1); draw(); g.restore(); }
+  function line(g, color, width, d) { g.strokeStyle = color; g.lineWidth = width; g.lineCap = "round"; g.stroke(new Path2D(d)); }
+
+  function hexRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+    if (!m) return [201,143,104];
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function shade(hex, factor) {
+    const c = hexRgb(hex).map(v => Math.max(0, Math.min(255, Math.round(v * factor))));
+    return `rgb(${c[0]},${c[1]},${c[2]})`;
+  }
+  function finger(x0,y0,cx,cy,x1,y1,w0,w1) {
+    const L = [], R = [];
+    for (let i = 0; i <= 14; i++) {
+      const t = i/14, u = 1-t;
+      const x = u*u*x0 + 2*u*t*cx + t*t*x1, y = u*u*y0 + 2*u*t*cy + t*t*y1;
+      const dx = u*(cx-x0) + t*(x1-cx), dy = u*(cy-y0) + t*(y1-cy), n = Math.hypot(dx,dy) || 1;
+      const w = (w0 + (w1-w0)*t)/2 + Math.sin(t*Math.PI*2)**2*.35;
+      L.push([x - dy/n*w, y + dx/n*w]); R.push([x + dy/n*w, y - dx/n*w]);
+    }
+    const p = new Path2D(), a = Math.atan2(y1-cy, x1-cx);
+    p.moveTo(...L[0]); L.forEach(q => p.lineTo(...q));
+    p.arc(x1, y1, w1/2, a+Math.PI/2, a-Math.PI/2, true);
+    R.reverse().forEach(q => p.lineTo(...q)); p.closePath();
+    return p;
+  }
+
+  function torsoShape() {
+    const c = layer(), g = c.getContext("2d");
+    g.save(); poly(g, mirror([[404,232],[345,262],[345,380],[353,470],[325,600],[290,1200]])); g.clip();
+    g.fillStyle = "#fff"; g.fill(BODY_PATH, "evenodd"); g.restore();
+    return c;
+  }
+  function headShape() {
+    const c = layer(), g = c.getContext("2d");
+    g.save(); poly(g, mirror([[290,0],[290,235],[406,235]])); g.clip();
+    g.fillStyle = "#fff"; g.fill(BODY_PATH, "evenodd"); g.restore();
+    return c;
+  }
+  function armsShape() {
+    const c = layer(), g = c.getContext("2d");
+    g.fillStyle = "#fff"; bothSides(g, () => g.fill(ARM_A));
+    return c;
+  }
+  function sideShade(g, rgb, a) {
+    const v = g.createLinearGradient(290,0,573,0);
+    v.addColorStop(0,`rgba(${rgb},${a})`); v.addColorStop(.3,`rgba(${rgb},0)`);
+    v.addColorStop(.7,`rgba(${rgb},0)`); v.addColorStop(1,`rgba(${rgb},${a})`);
+    g.fillStyle = v; g.fillRect(0,0,BW,BH);
+  }
+  function garment(shapes, color, region, grow) {
+    const c = layer(), g = c.getContext("2d");
+    for (const s of shapes) {
+      for (let i = 0; i < 24; i++) g.drawImage(s, Math.cos(i*Math.PI/12)*grow, Math.sin(i*Math.PI/12)*grow);
+      g.drawImage(s,0,0);
+    }
+    g.globalCompositeOperation = "destination-in"; poly(g,region); g.fill();
+    g.globalCompositeOperation = "source-in"; g.fillStyle = color; g.fillRect(0,0,BW,BH);
+    g.globalCompositeOperation = "source-atop"; sideShade(g, "0,0,0", .25);
+    return c;
+  }
+  function tinted(shape, skin) {
+    const c = layer(), g = c.getContext("2d");
+    g.drawImage(shape,0,0);
+    g.globalCompositeOperation = "source-in"; g.fillStyle = skin; g.fillRect(0,0,BW,BH);
+    g.globalCompositeOperation = "source-atop"; sideShade(g, "80,30,10", .26);
+    return c;
+  }
+
+  function drawHands(g, skin) {
+    const dark = shade(skin,.66), light = `rgb(${hexRgb(skin).map((v,i) => Math.round(v*.3 + [240,140,150][i]*.7)).join(",")})`;
+    function part(path) {
+      g.strokeStyle = dark; g.lineWidth = 2; g.stroke(path);
+      g.fillStyle = skin; g.fill(path);
+    }
+    function nail(x,y,rot) {
+      g.save(); g.translate(x,y); g.rotate(rot); g.fillStyle = light; g.globalAlpha = .9;
+      g.beginPath(); g.ellipse(0,0,2.6,4.6,0,0,Math.PI*2); g.fill(); g.strokeStyle = dark; g.lineWidth = .8; g.stroke(); g.restore();
+    }
+    bothSides(g, () => {
+      g.save();
+      const m = APOSE; g.transform(m.a,m.b,m.c,m.d,m.e,m.f);
+      g.translate(312.5,546); g.rotate(.03); g.scale(1.04,1.04); g.lineJoin = "round";
+      part(THUMB); nail(24.6,58,.05);
+      FINGERS.forEach(part);
+      g.fillStyle = skin; g.fill(PALM);
+      nail(-13.1,77,-.2); nail(-4.2,89.5,-.15); nail(6.8,92.5,-.15); nail(16.8,81.5,-.1);
+      g.globalAlpha = .45;
+      line(g, dark, 1.4, "M-16 47 q2.5 -3 5 0 M-9 50 q3 -3.5 6 0 M0 51 q3 -3.5 6 0 M8.5 48 q3 -3 5.5 0");
+      g.globalAlpha = .2;
+      line(g, dark, 1.2, "M-6 14 L-11 40 M-1 14 L-5 42 M4 14 L4 43 M8 14 L11 40");
+      g.restore();
+    });
+  }
+
+  function drawHead(g, skin) {
+    const head = tinted(headShape(), skin);
+    g.drawImage(head, 0, 0);
+
+    // Sombras sutiles de contorno facial y pómulos
+    g.save();
+    g.globalCompositeOperation = "source-atop";
+    const browShade = g.createLinearGradient(0, 58, 0, 125);
+    browShade.addColorStop(0, "rgba(70,25,10,.22)");
+    browShade.addColorStop(1, "rgba(70,25,10,0)");
+    g.fillStyle = browShade;
+    g.fillRect(340, 58, 185, 75);
+
+    const jawShade = g.createLinearGradient(0, 180, 0, 232);
+    jawShade.addColorStop(0, "rgba(70,25,10,0)");
+    jawShade.addColorStop(1, "rgba(70,25,10,.25)");
+    g.fillStyle = jawShade;
+    g.fillRect(350, 180, 165, 55);
+    g.restore();
+  }
+
+  function loadAsset(src) {
+    return new Promise(resolve => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => resolve(null);
+      im.src = encodeURI(src);
+    });
+  }
+
+  function composeBody(opts, assets) {
+    const skin = opts.skin || "#c98f68";
+    const pantsColor = opts.pants || "#28364a";
+    const shirtColor = opts.shirt || "#e8e8e3";
+    const shoeColor = opts.shoes || "#e6e8eb";
+    const topStyle = opts.topStyle || "tshirt";
+    const hoodie = topStyle === "hoodie";
+
+    const torso = torsoShape(), arms = armsShape();
+    const out = layer(), g = out.getContext("2d");
+
+    const legs = tinted(torso, skin), l = legs.getContext("2d");
+    l.globalCompositeOperation = "destination-out"; l.fillStyle = "#000"; l.fillRect(0,1100,BW,100); l.fillRect(0,0,BW,530);
+    g.drawImage(legs,0,0);
+
+    g.fillStyle = skin; g.fill(NECK);
+    const chin = g.createLinearGradient(0,205,0,245);
+    chin.addColorStop(0,"rgba(70,25,10,.35)"); chin.addColorStop(1,"rgba(70,25,10,0)");
+    g.fillStyle = chin; g.fill(NECK);
+
+    // Cabeza construida desde BODY_PATH
+    drawHead(g, skin);
+
+    const pants = garment([torso], pantsColor,
+      mirror([[335,505],[318,624],[335,1030],[350,1108],[406,1108],[423,1030],[431.5,632]]), 7);
+    const p = pants.getContext("2d");
+    p.globalCompositeOperation = "source-atop";
+    line(p, shade(pantsColor,.6), 9, "M335 520 H528");
+    line(p, shade(pantsColor,.6), 2.5, "M432 524 V620 M350 530 Q360 570 392 560 M513 530 Q503 570 471 560 M448 524 Q450 575 432 592");
+    line(p, shade(pantsColor,.7), 3, "M356 818 q22 14 40 4 M507 818 q-22 14 -40 4 M352 1080 q25 8 50 0 M511 1080 q-25 8 -50 0");
+    g.drawImage(pants,0,0);
+
+    const flesh = tinted(arms, skin), f = flesh.getContext("2d");
+    f.globalCompositeOperation = "source-atop";
+    bothSides(f, () => {
+      const soft = (x,y,rx,ry,rot,rgb,a) => {
+        f.save(); f.translate(x,y); f.rotate(rot); f.scale(rx,ry);
+        const r = f.createRadialGradient(0,0,0,0,0,1);
+        r.addColorStop(0,`rgba(${rgb},${a})`); r.addColorStop(1,`rgba(${rgb},0)`);
+        f.fillStyle = r; f.fillRect(-1,-1,2,2); f.restore();
+      };
+      soft(332,392,15,34,.15,"255,220,190",.14);
+      soft(316,466,13,36,.1,"255,220,190",.12);
+      soft(354,385,12,48,.12,"80,30,10",.3);
+      soft(328,434,13,10,0,"80,30,10",.14);
+      soft(336,365,26,12,.2,"60,20,5",.35);
+      soft(324,515,7,32,.12,"80,30,10",.18);
+    });
+    if (hoodie) { f.globalCompositeOperation = "destination-out"; f.fillStyle = "#000"; f.fillRect(0,0,BW,525); }
+    g.drawImage(flesh,0,0);
+
+    const hands = layer(), hg = hands.getContext("2d");
+    drawHands(hg, skin);
+    hg.globalCompositeOperation = "source-atop"; sideShade(hg, "80,30,10", .26);
+    g.drawImage(hands,0,0);
+
+    const HALF = new Path2D("M406 232 C398 246 372 248 352 256 C325 266 316 290 313 318 C310 340 308 354 306 366 Q330 379 358 376 L361 356 C360 385 351 420 352 450 C352 488 345 520 341 548 Q385 556 433 552 L433 262 C418 262 408 250 406 232 Z");
+    const shirt = layer(), t = shirt.getContext("2d");
+    t.fillStyle = shirtColor; bothSides(t, () => t.fill(HALF));
+    t.globalCompositeOperation = "source-atop"; sideShade(t, "0,0,0", .2);
+    line(t, shade(shirtColor,.78), 9, "M406 233 C408 266 455 266 457 233");
+    bothSides(t, () => {
+      line(t, shade(shirtColor,.74), 2.5, "M361 356 Q356 330 368 306 M307 357 Q330 370 357 367");
+      line(t, shade(shirtColor,.82), 2.5, "M368 492 q24 12 50 4");
+    });
+
+    if (hoodie && assets.hoodie && assets.hoodie.naturalWidth > 0) {
+      const hl = layer(), hg2 = hl.getContext("2d");
+      hg2.drawImage(assets.hoodie, 286, 211, 292, 345);
+      g.drawImage(hl, 0, 0);
+    } else {
+      g.drawImage(shirt, 0, 0);
+    }
+
+    g.save(); g.translate(0,39);
+    bothSides(g, () => {
+      g.fillStyle = shoeColor; g.strokeStyle = shade(shoeColor,.5); g.lineWidth = 3; g.lineJoin = "round";
+      const up = new Path2D("M350 1058 Q376 1048 403 1058 L407 1088 Q411 1116 393 1124 L327 1126 Q307 1122 311 1108 Q317 1093 347 1082 Z");
+      g.fill(up); g.stroke(up);
+      g.fillStyle = shade(shoeColor,.78);
+      g.beginPath(); g.roundRect(308,1116,99,15,7); g.fill(); g.stroke();
+      line(g, shade(shoeColor,.5), 3, "M356 1074 l30 7 M349 1084 l31 8 M342 1094 l30 8");
+    });
+    g.restore();
+    return out;
+  }
+
+  const assets = { hoodie: null };
+
+  async function renderBody(canvas, opts = {}) {
+    if (!assets.hoodie) {
+      assets.hoodie = await loadAsset(basePrefix + "fullbody-assets-tops/hoodietest.png");
+    }
+    const body = composeBody(opts, assets);
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const scale = Math.min(canvas.width / BW, canvas.height / BH);
+    const dw = BW * scale, dh = BH * scale;
+    ctx.drawImage(body, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+    return body;
+  }
+
+  window.BodyRenderer = { BW, BH, renderBody };
+
+  const canvas = document.getElementById("bodyCanvas");
+  const status = document.getElementById("status");
+  renderBody(canvas).then(() => {
+    status.textContent = `Body & head ready (${canvas.width}×${canvas.height})`;
+  });
+})();
+</script>
+</body>
+</html>

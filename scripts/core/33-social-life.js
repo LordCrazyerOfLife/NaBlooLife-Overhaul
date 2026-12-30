@@ -876,7 +876,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     if (!spend(1)) return notice("Tired", "You've done enough socializing this year.", null, true);
     const st = appState(appId);
     const s = S();
-    const reach = 2 + Math.round(s.rep.soc / 10 + ri(0, 8) + ((state.stats && state.stats.Looks) || 50) / 20 + (state.fame || 0) / 100);
+    const reach = 2 + Math.round(s.rep.soc / 10 + ri(0, 8) + ((state.stats && state.stats.Looks) || 50) / 20 + ((state.art && state.art.fameOn && Number(state.art.fame)) || 0) / 100);
     st.f += reach;
     s.rep.soc = cl(s.rep.soc + 1);
     st.posts.unshift({ y: nowYear(), t: topic });

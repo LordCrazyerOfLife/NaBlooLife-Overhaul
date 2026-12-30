@@ -1,0 +1,453 @@
+{
+  "sheets": [
+    {
+      "file": "Aks1.webp",
+      "cols": 3,
+      "rows": 4,
+      "bg": "green",
+      "out": "guns/ak",
+      "names": [
+        "akm",
+        "akms",
+        "aks-74u",
+        "ak-105",
+        "ak-74",
+        "ak-74m",
+        "ak-101",
+        "ak-103",
+        "ak-74n",
+        "saiga-mk",
+        "ak-74m3",
+        "ak-74m-km-ak"
+      ]
+    },
+    {
+      "file": "Aks2.webp",
+      "cols": 3,
+      "rows": 4,
+      "bg": "green",
+      "out": "guns/ak",
+      "names": [
+        "aks-74",
+        "type-56",
+        "mpi-km",
+        "ak-108",
+        "ak-109",
+        "ak-202",
+        "ak-203",
+        "ak-12",
+        "rpk",
+        "rpk-74",
+        "aims-74",
+        "type-56-1"
+      ]
+    },
+    {
+      "file": "aks3.webp",
+      "cols": 3,
+      "rows": 4,
+      "bg": "green",
+      "out": "guns/ak",
+      "names": [
+        "ak-104",
+        "ak-15",
+        "ak-19",
+        "aks-74un",
+        "ak-204",
+        "ak-200",
+        "vepr",
+        "ak-205",
+        "ar-m1",
+        "akmn",
+        "ak-47-type-3",
+        "ak-107"
+      ]
+    },
+    {
+      "file": "aks4.webp",
+      "cols": 3,
+      "rows": 4,
+      "bg": "green",
+      "out": "guns/ak",
+      "names": [
+        "wz-88-tantal",
+        "ak-12-2012",
+        "pp-19-01-vityaz",
+        "saiga-12",
+        "ak-103-1",
+        "ak-308",
+        "mpi-ak-74n",
+        "ak-201",
+        "saiga-5-45",
+        "akmsn",
+        "zastava-m70",
+        "ar-m1f"
+      ]
+    },
+    {
+      "file": "ar1.webp",
+      "cols": 3,
+      "rows": 4,
+      "bg": "green",
+      "out": "guns/ar",
+      "names": [
+        "m16a1",
+        "m16a2",
+        "m16a4",
+        "car-15",
+        "m4",
+        "m4a1",
+        "colt-ar-15-sporter",
+        "m4-mws",
+        "m4a1-sopmod-block-1",
+        "m4a1-urgi",
+        "l119a1",
+        "mk18"
+      ]
+    },
+    {
+      "file": "ar2.webp",
+      "cols": 3,
+      "rows": 4,
+      "bg": "green",
+      "out": "guns/ar",
+      "names": [
+        "m16a3",
+        "m4-carbine",
+        "colt-model-727",
+        "colt-model-723",
+        "m4a1-pip",
+        "sig-m400",
+        "m4a1-block-2",
+        "lwrc-m6",
+        "daniel-defense-ddm4",
+        "colt-model-733",
+        "xm4",
+        "sig516"
+      ]
+    },
+    {
+      "file": "ar3.webp",
+      "cols": 3,
+      "rows": 4,
+      "bg": "green",
+      "out": "guns/ar",
+      "names": [
+        "hk416",
+        "hk417",
+        "diemaco-c8",
+        "m4-cqbr",
+        "sw-mp15",
+        "mk12-mod-1",
+        "l119a2",
+        "bushmaster-xm-15",
+        "mk12-mod-0",
+        "kac-sr-15",
+        "diemaco-c7",
+        "xm16e1"
+      ]
+    },
+    {
+      "file": "ar4.webp",
+      "cols": 3,
+      "rows": 4,
+      "bg": "green",
+      "out": "guns/ar",
+      "names": [
+        "pof-p415",
+        "remington-r4",
+        "hk416a5",
+        "mk18-mod-1",
+        "colt-ro635",
+        "rock-river-lar-9",
+        "armalite-ar-10",
+        "fn-15",
+        "lmt-defender",
+        "bcm-recce-16",
+        "t91",
+        "lwrc-m6a2"
+      ]
+    },
+    {
+      "file": "glocks1.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "green",
+      "out": "guns/glock",
+      "names": [
+        "glock-17",
+        "glock-19-gen-4",
+        "glock-26",
+        "glock-19x",
+        "glock-43",
+        "glock-17-gen-5",
+        "glock-19",
+        "glock-34",
+        "glock-17-gen-3",
+        "glock-22",
+        "glock-19-gen-4-two-tone",
+        "glock-19-gen-5-two-tone"
+      ]
+    },
+    {
+      "file": "pistolas1.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "green",
+      "out": "guns/pistols",
+      "names": [
+        "m1911",
+        "beretta-92fs",
+        "beretta-92a1",
+        "sw-mp9",
+        "colt-rail-gun",
+        "beretta-m9",
+        "hk-usp",
+        "hk-p30",
+        "makarov-pm",
+        "walther-ppk",
+        "cz-75-sp-01",
+        "sig-p320"
+      ]
+    },
+    {
+      "file": "miras glock1.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "green",
+      "out": "guns/attachments/glock-sights",
+      "names": [
+        "glock-sight-low-profile",
+        "glock-sight-polymer-tall",
+        "glock-sight-optic-plate",
+        "glock-sight-serrated",
+        "glock-sight-bobbed",
+        "glock-sight-square-notch",
+        "glock-sight-tritium",
+        "glock-sight-suppressor",
+        "glock-sight-mos-plate",
+        "glock-sight-adjustable",
+        "glock-sight-wing",
+        "glock-sight-wide-notch"
+      ]
+    },
+    {
+      "file": "mags GLOCK.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "green",
+      "out": "guns/attachments/glock-mags",
+      "names": [
+        "glock-mag-short-black",
+        "glock-mag-std-black",
+        "glock-mag-ext-black",
+        "glock-mag-drum-black",
+        "glock-mag-short-smoke",
+        "glock-mag-std-smoke",
+        "glock-mag-ext-smoke",
+        "glock-mag-drum-smoke",
+        "glock-mag-short-fde",
+        "glock-mag-std-fde",
+        "glock-mag-ext-fde",
+        "glock-mag-drum-fde"
+      ]
+    },
+    {
+      "file": "mags personalizados glock.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "green",
+      "out": "guns/attachments/glock-custom-mags",
+      "names": [
+        "glock-mag-gold-damascus",
+        "glock-mag-chrome",
+        "glock-mag-black-damascus",
+        "glock-mag-red-dragon",
+        "glock-mag-blue-flames",
+        "glock-mag-galaxy",
+        "glock-mag-snakeskin",
+        "glock-mag-skulls",
+        "glock-mag-dominican",
+        "glock-mag-dollar-bills",
+        "glock-mag-cyberpunk",
+        "glock-mag-white-diamond"
+      ]
+    },
+    {
+      "file": "mags AK.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "green",
+      "out": "guns/attachments/ak-mags",
+      "names": [
+        "ak-mag-20-steel",
+        "ak-mag-30-steel",
+        "ak-mag-40-steel",
+        "ak-drum-steel",
+        "ak-mag-20-polymer",
+        "ak-mag-30-polymer",
+        "ak-mag-40-polymer",
+        "ak-drum-polymer",
+        "ak-mag-20-bakelite",
+        "ak-mag-30-bakelite",
+        "ak-mag-40-bakelite",
+        "ak-drum-bakelite"
+      ]
+    },
+    {
+      "file": "Mags AR.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "green",
+      "out": "guns/attachments/ar-mags",
+      "names": [
+        "ar-mag-20-metal",
+        "ar-mag-30-metal",
+        "ar-mag-40-metal",
+        "ar-drum-metal",
+        "ar-mag-20-polymer",
+        "ar-mag-30-polymer",
+        "ar-mag-40-polymer",
+        "ar-drum-polymer",
+        "ar-mag-20-fde",
+        "ar-mag-30-fde",
+        "ar-mag-40-fde",
+        "ar-drum-fde"
+      ]
+    },
+    {
+      "file": "Sights.webp",
+      "cols": 3,
+      "rows": 3,
+      "bg": "magenta",
+      "out": "guns/attachments/optics",
+      "names": [
+        "red-dot-mini",
+        "acog-4x",
+        "acog-4x-rail",
+        "holo-512",
+        "holo-xps",
+        "acog-4x-dmr",
+        "lpvo-1-6x",
+        "scope-3-9x40",
+        "scope-6-24x50"
+      ]
+    },
+    {
+      "file": "armalite-ar-10.webp",
+      "cols": 1,
+      "rows": 1,
+      "bg": "green",
+      "width": 370,
+      "out": "guns/ar",
+      "names": [
+        "armalite-ar-10"
+      ]
+    },
+    {
+      "file": "mags para armalite-ar-10.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "green",
+      "out": "guns/attachments/ar10-mags",
+      "names": [
+        "ar10-mag-20-metal",
+        "ar10-mag-20-polymer",
+        "ar10-mag-20-fde",
+        "ar10-mag-20-smoke",
+        "ar10-mag-25-metal",
+        "ar10-mag-25-polymer",
+        "ar10-mag-25-fde",
+        "ar10-mag-25-smoke",
+        "ar10-mag-30-metal",
+        "ar10-mag-30-polymer",
+        "ar10-mag-30-fde",
+        "ar10-mag-30-smoke"
+      ]
+    },
+    {
+      "file": "AK drums.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "green",
+      "out": "guns/attachments/ak-mags",
+      "names": [
+        "ak-drum-ribbed-black-compact",
+        "ak-drum-gunmetal-compact",
+        "ak-drum-tan-compact",
+        "ak-drum-windowed-compact",
+        "ak-drum-ribbed-black-standard",
+        "ak-drum-gunmetal-standard",
+        "ak-drum-tan-standard",
+        "ak-drum-windowed-standard",
+        "ak-drum-ribbed-black-large",
+        "ak-drum-gunmetal-large",
+        "ak-drum-tan-large",
+        "ak-drum-windowed-large"
+      ]
+    },
+    {
+      "file": "Backgrip AR.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "magenta",
+      "out": "guns/attachments/ar-backgrips",
+      "names": [
+        "ar-backgrip-classic-black",
+        "ar-backgrip-classic-tan",
+        "ar-backgrip-grooved-olive",
+        "ar-backgrip-classic-wood",
+        "ar-backgrip-beavertail-black",
+        "ar-backgrip-beavertail-tan",
+        "ar-backgrip-beavertail-olive",
+        "ar-backgrip-beavertail-wood",
+        "ar-backgrip-stippled-black",
+        "ar-backgrip-stippled-tan",
+        "ar-backgrip-stippled-olive",
+        "ar-backgrip-stippled-wood"
+      ]
+    },
+    {
+      "file": "front grip ar.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "magenta",
+      "out": "guns/attachments/ar-frontgrips",
+      "names": [
+        "ar-frontgrip-vertical-black",
+        "ar-frontgrip-vertical-tan",
+        "ar-frontgrip-vertical-olive",
+        "ar-frontgrip-vertical-metal",
+        "ar-frontgrip-angled-black",
+        "ar-frontgrip-angled-tan",
+        "ar-frontgrip-angled-olive",
+        "ar-frontgrip-angled-dark",
+        "ar-frontgrip-stubby-black",
+        "ar-frontgrip-stubby-tan",
+        "ar-frontgrip-stubby-olive",
+        "ar-frontgrip-stubby-metal"
+      ]
+    },
+    {
+      "file": "Glock switches.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "green",
+      "out": "guns/attachments/glock-switches",
+      "names": [
+        "glock-switch-crown-blue",
+        "glock-switch-skull-black",
+        "glock-switch-flame-orange",
+        "glock-switch-fox-red",
+        "glock-switch-heart-pink",
+        "glock-switch-dollar-green",
+        "glock-switch-butterfly-purple",
+        "glock-switch-star-orange",
+        "glock-switch-rose-red",
+        "glock-switch-spider-black",
+        "glock-switch-smiley-white",
+        "glock-switch-lightning-blue"
+      ]
+    }
+  ]
+}

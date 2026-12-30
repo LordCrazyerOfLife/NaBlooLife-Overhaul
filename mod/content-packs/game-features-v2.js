@@ -229,7 +229,7 @@ que el usuario diga "es mio" no cuenta.
       actRow("gift", "rel/gift.png", "Send Gift", `Send ${himHer} a thoughtful present`) +
       actRow("ask_gift", "rel/askmoney.png", "Ask for a Gift", `Ask ${himHer} for something in return`) +
       actRow("hookup", "love/date.png", "Booty Call", `Call ${himHer} over for an intimate encounter`) +
-      actRow("reconcile", "stat-emoji/heart-red.png", "Rekindle Romance", `Ask ${himHer} to get back together`);
+      actRow("reconcile", "stat-stat-emoji/heart-red.png", "Rekindle Romance", `Ask ${himHer} to get back together`);
 
     const faceEl = sList.querySelector("i.exf");
     if (faceEl && typeof npcFace === "function") {
@@ -479,7 +479,7 @@ que el usuario diga "es mio" no cuenta.
       if (window.FL_CELEB && typeof FL_CELEB.openCareer === "function") choices.push(["Open Celebrity World", () => FL_CELEB.openCareer()]);
       jCard({
         tag: "Celebrity Life",
-        iconSrc: "stat-emoji/star.png",
+        iconSrc: "stat-stat-emoji/star.png",
         title: "Celebrity Activities",
         lead: `Current Fame: <b>${fame}%</b>.<br>Leverage your celebrity status for massive deals and publicity!`,
         choices

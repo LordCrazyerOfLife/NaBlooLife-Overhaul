@@ -109,7 +109,7 @@
       `<div class="sec">Support</div>` +
       r('data-cu="safe"', "houses/house3.png", "Safe Houses", `${safe.owned.length} in your name · upgrades for the existing My Cartel houses`) +
       r('data-cu="delayed"', "emoji/23f3.png", "Delayed Consequences", `${c.delayed.length} waiting to happen`) +
-      r('data-cu="history"', "emoji/1f4d3.png", "Crime Record", `${c.history.length} entries`);
+      r('data-cu="history"', "emoji/1f4d6.png", "Crime Record", `${c.history.length} entries`);
     openScreen("CRIME NETWORK", () => (typeof openCrime === "function" ? openCrime() : null), html);
     sList.querySelectorAll("[data-cu]").forEach((el) => {
       el.onclick = () => {
@@ -220,12 +220,12 @@
       `<div class="sec">Gear</div>` +
       GEAR_CHOICES.map((g, idx) => {
         const can = (Number(state.money) || 0) >= (g.cost || 0) + (plan.cost || 0);
-        return r(`data-gear="${idx}"`, "emoji/1f9f0.png", `${prep.gearIdx === idx ? "✓ " : ""}${g.name}`, `${g.d} · ${g.cost ? usd(g.cost) : "Free"} · odds ${g.bonus >= 0 ? "+" : ""}${Math.round(g.bonus * 100)}%`, !can);
+        return r(`data-gear="${idx}"`, "emoji/1f527.png", `${prep.gearIdx === idx ? "✓ " : ""}${g.name}`, `${g.d} · ${g.cost ? usd(g.cost) : "Free"} · odds ${g.bonus >= 0 ? "+" : ""}${Math.round(g.bonus * 100)}%`, !can);
       }).join("") +
       `<div class="sec">Planning</div>` +
       PLANS.map((p, idx) => {
         const can = (Number(state.money) || 0) >= (p.cost || 0) + (gear.cost || 0);
-        return r(`data-plan="${idx}"`, "emoji/1f5d3-fe0f.png", `${prep.planIdx === idx ? "✓ " : ""}${p.name}`, `${p.d} · ${p.cost ? usd(p.cost) : "Free"} · odds ${p.bonus >= 0 ? "+" : ""}${Math.round(p.bonus * 100)}%`, !can);
+        return r(`data-plan="${idx}"`, "emoji/1f4c5.png", `${prep.planIdx === idx ? "✓ " : ""}${p.name}`, `${p.d} · ${p.cost ? usd(p.cost) : "Free"} · odds ${p.bonus >= 0 ? "+" : ""}${Math.round(p.bonus * 100)}%`, !can);
       }).join("") +
       `<div class="sec">Ready</div>` +
       `<div class="row sm cu-block"><b>Estimated chance: ${odds}%</b><span>Cost: ${cost ? usd(cost) : "free"} · You have ${usd(state.money || 0)}</span></div>` +
@@ -454,7 +454,7 @@
     }
     const safeRow = sList.querySelector('[data-mc="safe"]');
     if (safeRow && !document.getElementById("cuSafeRow")) {
-      safeRow.insertAdjacentHTML("afterend", `<div class="row" id="cuSafeRow"><img src="emoji/1f9f0.png"><div class="t"><b>Safe House Upgrades</b><span>Fit out the houses you already own</span></div>${dotsIco()}</div>`);
+      safeRow.insertAdjacentHTML("afterend", `<div class="row" id="cuSafeRow"><img src="emoji/1f527.png"><div class="t"><b>Safe House Upgrades</b><span>Fit out the houses you already own</span></div>${dotsIco()}</div>`);
       const row = document.getElementById("cuSafeRow");
       if (row) row.onclick = () => { if (typeof play === "function") play("choice"); openSafeHouses(); };
     }

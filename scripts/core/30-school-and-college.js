@@ -1024,6 +1024,15 @@
             o.gone.push(n), payFor(e, t, a, o);
           },
           c = [];
+        state.giBill &&
+          c.push([
+            "Use my GI Bill",
+            () => {
+              (state.giBill = !1),
+                say(`My GI Bill paid for my education at ${a}.`),
+                enrollCollege(e, t, "Your GI Bill covers your tuition!", a);
+            },
+          ]);
         "uni" === e &&
           state.scholarship &&
           c.push([

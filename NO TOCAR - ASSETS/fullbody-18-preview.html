@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NaBlooLife — Fullbody age 18 preview</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1016;--panel:#151c25;--line:#2b3542;--text:#edf2f8;--muted:#94a3b8;--accent:#e8bd4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,sans-serif}
+.app{max-width:1180px;margin:auto;padding:22px;display:grid;grid-template-columns:minmax(320px,1fr) minmax(300px,370px);gap:20px;align-items:start}
+.preview,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
+.preview{display:grid;justify-items:center;min-width:0}
+h1{font-size:18px;margin:0 0 3px}.sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+canvas{display:block;width:min(100%,460px);height:auto;background:radial-gradient(ellipse at 50% 30%,#26303d,#111720 72%);border:1px solid #303b49;border-radius:12px}
+#status{font:11px/1.5 ui-monospace,monospace;color:var(--muted);margin-top:10px;text-align:center;max-width:100%;overflow-wrap:anywhere}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 11px;padding:9px 11px 12px}
+legend{font-size:11px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;padding:0 4px}
+label{display:flex;align-items:center;gap:9px;margin:8px 0}
+label span{flex:0 0 88px;color:var(--muted);font-size:12px}
+select{flex:1;min-width:0;background:#0e141c;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:7px;font:12px system-ui}
+input[type=color]{width:42px;height:28px;padding:1px;background:#0e141c;border:1px solid var(--line);border-radius:6px}
+button{border:1px solid var(--line);border-radius:8px;background:#252f3d;color:var(--text);padding:8px 11px;cursor:pointer;font:12px system-ui}
+button:hover{background:#303d4d}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.note{font-size:11px;color:var(--muted);margin-top:12px}
+@media(max-width:760px){.app{grid-template-columns:1fr;padding:10px}.panel{order:2}}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="preview">
+  <div style="width:100%"><h1>NaBlooLife · Fullbody preview</h1><p class="sub">Male · 18 years old · adult face stage 3</p></div>
+  <canvas id="bodyCanvas" width="720" height="1320"></canvas>
+  <div id="status">Loading stage-3 face assets…</div>
+  <div class="actions"><button id="exportBtn">Export PNG</button><button id="resetBtn">Reset character</button></div>
+</section>
+<section class="panel">
+  <h1>Character setup</h1><p class="sub">The face uses NaBlooLife's original face PNG layers. The body is a separate adult-proportion renderer.</p>
+  <fieldset><legend>Face</legend>
+    <label><span>Hairstyle</span><select id="hairStyle"></select></label>
+    <label><span>Facial hair</span><select id="beardStyle"></select></label>
+    <label><span>Glasses</span><select id="glassesStyle"></select></label>
+    <label><span>Expression</span><select id="expression"><option value="happy">Happy</option><option value="sad">Neutral / serious</option></select></label>
+    <label><span>Skin</span><input id="skinColor" type="color" value="#c98f68"></label>
+    <label><span>Hair</span><input id="hairColor" type="color" value="#302018"></label>
+    <label><span>Eyes</span><input id="eyeColor" type="color" value="#4a6b8a"></label>
+  </fieldset>
+  <fieldset><legend>Outfit</legend>
+    <label><span>T-shirt</span><input id="shirtColor" type="color" value="#e8e8e3"></label>
+    <label><span>Trousers</span><input id="pantsColor" type="color" value="#28364a"></label>
+    <label><span>Sneakers</span><input id="shoeColor" type="color" value="#e6e8eb"></label>
+  </fieldset>
+  <p class="note">Put this HTML file in <b>NO TOCAR - ASSETS/preview/</b> and open it there. It loads <code>body-faces.js</code> and the original files under <code>unsorted/faces/</code>. It does not overwrite <code>fullbody.js</code> or any existing art assets.</p>
+</section>
+</main>
+<script src="body-faces.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  const W = 720, H = 1400, FACE_STAGE = 3;
+  const cv = document.getElementById("bodyCanvas");
+  const ctx = cv.getContext("2d", { alpha: true });
+  const $ = id => document.getElementById(id);
+  const source = window.BODY_FACES || {};
+  const imageCache = new Map();
+  const tintCache = new Map();
+  let renderToken = 0;
+
+  const state = {
+    skin: "#c98f68", hair: "#302018", eyes: "#4a6b8a",
+    shirt: "#e8e8e3", pants: "#28364a", shoes: "#e6e8eb",
+    expression: "happy", hairFile: "", beardFile: "", glassesFile: ""
+  };
+
+  const stage3Items = (group, re) => (source[group] || [])
+    .filter(item => item && item[0] && re.test(item[0]) && !item[0].includes("/f-"));
+  const hairItems = stage3Items("hair", /\/hair, stage 3\/stage3-hair-base\d+\.png$/)
+    .sort((a,b) => numberFrom(a[0]) - numberFrom(b[0]));
+  const beardItems = stage3Items("beard", /\/facial hair, stage 3\/stage3-facial-hair\d+\.png$/);
+  const glassesItems = stage3Items("glasses", /\/glasses, stage 3\/stage3-glasses\d+\.png$/);
+  const headgearItems = stage3Items("headgear", /\/headgear, stage 3\//);
+
+  function numberFrom(path) {
+    const m = path.match(/(?:base|hair|glasses)(\d+)\.png$/);
+    return m ? Number(m[1]) : 0;
+  }
+  function basename(path) { return path.split("/").pop().replace(/\.png$/i, ""); }
+  function asset(path) { return "../../unsorted/faces/" + path; }
+  function hexRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+    if (!m) return [201,143,104];
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function shade(hex, factor) {
+    const c = hexRgb(hex).map(v => Math.max(0, Math.min(255, Math.round(v * factor))));
+    return `rgb(${c[0]},${c[1]},${c[2]})`;
+  }
+  function lerpColor(hex, factor, alpha=1) {
+    const [r,g,b] = hexRgb(hex);
+    return `rgba(${r},${g},${b},${alpha})`;
+  }
+  function gradient(y0, y1, stops) {
+    const g = ctx.createLinearGradient(0, y0, 0, y1);
+    stops.forEach(([p,c]) => g.addColorStop(p,c));
+    return g;
+  }
+  function path(points, fill, stroke=null, lineWidth=1) {
+    ctx.beginPath();
+    points(ctx);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke(); }
+  }
+  function roundedRect(x,y,w,h,r,fill,stroke=null,lw=1) {
+    ctx.beginPath(); ctx.roundRect(x,y,w,h,r);
+    ctx.fillStyle=fill;ctx.fill();
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}
+  }
+  function loadImage(src) {
+    if (!src) return Promise.resolve(null);
+    if (imageCache.has(src)) return imageCache.get(src);
+    const promise = new Promise(resolve => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => resolve(null);
+      im.src = encodeURI(src);
+    });
+    imageCache.set(src,promise);
+    return promise;
+  }
+  async function tintImage(src,color,mode="flat") {
+    const im = await loadImage(src);
+    if (!im) return null;
+    if (!color) return im;
+    const key = `${src}|${color}|${mode}`;
+    if (tintCache.has(key)) return tintCache.get(key);
+    const c = document.createElement("canvas");
+    c.width=im.naturalWidth;c.height=im.naturalHeight;
+    const g=c.getContext("2d");
+    g.drawImage(im,0,0);
+    if(mode==="flat"){
+      g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,c.width,c.height);
+    } else {
+      g.globalCompositeOperation="multiply";g.fillStyle=color;g.fillRect(0,0,c.width,c.height);
+      g.globalCompositeOperation="destination-in";g.drawImage(im,0,0);
+    }
+    g.globalCompositeOperation="source-over";
+    tintCache.set(key,c);
+    return c;
+  }
+  async function drawFace() {
+    const base = asset("base, stage 3/stage3-base.png");
+    const eyeBase = asset("eye base, stage 3/stage3-eye-base.png");
+    const iris = asset("iris, stage 3/stage3-iris-base.png");
+    const irisLight = asset("iris, stage 3/stage3-iris-lighting.png");
+    const lighting = asset(`lighting, stage 3/stage3-lighting-${state.expression === "happy" ? "happy" : "angry-sad"}.png`);
+    const brow = asset(`eyebrows, stage 3/stage3-eyebrows-${state.expression}1.png`);
+    const tasks = [
+      tintImage(base,state.skin), loadImage(eyeBase), tintImage(iris,state.eyes),
+      loadImage(irisLight), loadImage(lighting), tintImage(brow,shade(state.hair,.82))
+    ];
+    if(state.glassesFile) tasks.push(tintImage(state.glassesFile,"#20252d")); else tasks.push(Promise.resolve(null));
+    if(state.beardFile) tasks.push(tintImage(state.beardFile,state.hair)); else tasks.push(Promise.resolve(null));
+    const hairPath = state.hairFile;
+    tasks.push(hairPath ? tintImage(hairPath,state.hair) : Promise.resolve(null));
+    const hairLightPath = hairPath ? hairPath.replace("hair-base","hair-lighting") : "";
+    tasks.push(hairLightPath ? loadImage(hairLightPath) : Promise.resolve(null));
+    const layers = await Promise.all(tasks);
+    const face = document.createElement("canvas");
+    face.width=250;face.height=250;
+    const f=face.getContext("2d");
+    layers.forEach(layer=>{if(layer)f.drawImage(layer,0,0,250,250)});
+    return face;
+  }
+
+  function drawArm(side) {
+    ctx.save();
+    if(side===1){ctx.translate(W,0);ctx.scale(-1,1);}
+    const skin=state.skin;
+    const armGrad=ctx.createLinearGradient(170,330,236,710);
+    armGrad.addColorStop(0,shade(skin,1.04));armGrad.addColorStop(.42,skin);armGrad.addColorStop(1,shade(skin,.78));
+    // Upper arm and forearm are separate forms so the elbow and wrist read clearly.
+    path(c=>{
+      c.moveTo(244,322);c.bezierCurveTo(211,338,190,379,180,425);
+      c.bezierCurveTo(171,466,176,495,191,512);
+      c.bezierCurveTo(205,522,220,510,226,492);
+      c.bezierCurveTo(242,448,258,397,279,365);
+      c.closePath();
+    },armGrad,shade(skin,.70),2);
+    path(c=>{
+      c.moveTo(181,493);c.bezierCurveTo(169,526,160,575,157,626);
+      c.bezierCurveTo(155,655,159,677,171,686);
+      c.bezierCurveTo(184,695,198,684,201,666);
+      c.bezierCurveTo(210,621,218,569,226,527);
+      c.bezierCurveTo(220,508,201,495,181,493);c.closePath();
+    },armGrad,shade(skin,.70),2);
+    // Soft elbow/wrist highlights; restrained so it stays consistent with the game's illustrated faces.
+    path(c=>{c.ellipse(190,503,14,22,-.2,0,Math.PI*2)},lerpColor("#ffffff",1,.12));
+    path(c=>{c.ellipse(178,668,9,23,-.08,0,Math.PI*2)},lerpColor("#ffffff",1,.12));
+    ctx.restore();
+  }
+
+  function drawHand(side) {
+    ctx.save();
+    if(side===1){ctx.translate(W,0);ctx.scale(-1,1);}
+    const s=state.skin;
+    const handGrad=ctx.createLinearGradient(150,670,205,760);
+    handGrad.addColorStop(0,shade(s,.94));handGrad.addColorStop(.55,s);handGrad.addColorStop(1,shade(s,.78));
+    // Relaxed palm, separated fingers and a thumb angled toward the body.
+    path(c=>{
+      c.moveTo(164,678);c.quadraticCurveTo(174,668,188,679);
+      c.quadraticCurveTo(201,687,203,707);c.lineTo(198,738);
+      c.quadraticCurveTo(196,752,188,748);c.lineTo(184,724);
+      c.lineTo(181,754);c.quadraticCurveTo(177,765,170,754);
+      c.lineTo(169,726);c.lineTo(165,752);c.quadraticCurveTo(158,761,155,747);
+      c.lineTo(157,714);c.quadraticCurveTo(145,727,139,715);
+      c.quadraticCurveTo(135,707,147,693);c.closePath();
+    },handGrad,shade(s,.68),1.6);
+    ctx.strokeStyle=shade(s,.72);ctx.lineWidth=1.2;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(169,709);ctx.quadraticCurveTo(174,716,172,733);ctx.moveTo(181,708);ctx.quadraticCurveTo(186,716,184,733);ctx.moveTo(193,706);ctx.quadraticCurveTo(197,714,195,728);ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawLegs() {
+    const p=state.pants;
+    const pantsGrad=ctx.createLinearGradient(245,650,490,1135);
+    pantsGrad.addColorStop(0,shade(p,1.2));pantsGrad.addColorStop(.18,p);pantsGrad.addColorStop(.72,shade(p,.79));pantsGrad.addColorStop(1,shade(p,.68));
+    // Waist and two independent legs, with a natural small stance rather than a rigid stick figure.
+    path(c=>{
+      c.moveTo(259,639);c.quadraticCurveTo(360,628,461,639);
+      c.lineTo(459,706);c.quadraticCurveTo(430,742,390,748);
+      c.lineTo(360,723);c.lineTo(332,748);
+      c.quadraticCurveTo(286,742,261,706);c.closePath();
+    },pantsGrad,shade(p,.55),2.2);
+    path(c=>{
+      c.moveTo(264,694);c.quadraticCurveTo(310,711,350,727);
+      c.lineTo(340,1114);c.quadraticCurveTo(315,1130,284,1117);
+      c.quadraticCurveTo(274,955,264,819);c.closePath();
+    },pantsGrad,shade(p,.55),2.1);
+    path(c=>{
+      c.moveTo(370,727);c.quadraticCurveTo(413,709,456,694);
+      c.quadraticCurveTo(447,866,434,1117);
+      c.quadraticCurveTo(402,1131,377,1114);c.closePath();
+    },pantsGrad,shade(p,.55),2.1);
+    // Denim folds, front seams and pockets.
+    ctx.strokeStyle=shade(p,1.28);ctx.lineWidth=2;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(361,725);ctx.lineTo(358,1118);ctx.moveTo(267,714);ctx.lineTo(281,742);ctx.moveTo(453,714);ctx.lineTo(437,742);ctx.stroke();
+    ctx.strokeStyle=shade(p,.52);ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(286,742);ctx.quadraticCurveTo(302,756,322,757);ctx.moveTo(398,757);ctx.quadraticCurveTo(424,754,440,740);ctx.stroke();
+    ctx.fillStyle=shade(p,.70);ctx.fillRect(353,650,14,14);
+    // Subtle creases at knees and cuffs.
+    ctx.strokeStyle=shade(p,1.18);ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(282,923);ctx.quadraticCurveTo(309,935,332,927);ctx.moveTo(385,928);ctx.quadraticCurveTo(411,937,436,923);ctx.moveTo(286,1098);ctx.lineTo(338,1101);ctx.moveTo(379,1101);ctx.lineTo(431,1098);ctx.stroke();
+  }
+
+  function drawShoes() {
+    const col=state.shoes;
+    const sole=shade(col,.62);
+    for(const x of [291,402]){
+      const g=ctx.createLinearGradient(x,1100,x+30,1198);
+      g.addColorStop(0,"#ffffff");g.addColorStop(.45,col);g.addColorStop(1,shade(col,.72));
+      path(c=>{
+        c.moveTo(x,1107);c.quadraticCurveTo(x+18,1098,x+39,1110);
+        c.lineTo(x+65,1140);c.quadraticCurveTo(x+76,1151,x+70,1171);
+        c.quadraticCurveTo(x+64,1184,x+43,1186);c.lineTo(x-15,1186);
+        c.quadraticCurveTo(x-27,1183,x-23,1168);c.lineTo(x-9,1123);c.closePath();
+      },g,shade(col,.50),2);
+      roundedRect(x-22,1174,94,15,7,sole,shade(col,.48),1.2);
+      ctx.strokeStyle=shade(col,.54);ctx.lineWidth=1.3;
+      ctx.beginPath();ctx.moveTo(x+10,1129);ctx.lineTo(x+36,1141);ctx.moveTo(x+16,1138);ctx.lineTo(x+42,1150);ctx.moveTo(x+22,1147);ctx.lineTo(x+47,1158);ctx.stroke();
+    }
+  }
+
+  function drawTorsoAndShirt() {
+    const s=state.skin, shirt=state.shirt;
+    // Neck, partly hidden by the collar.
+    const neckGrad=ctx.createLinearGradient(300,190,420,300);
+    neckGrad.addColorStop(0,shade(s,1.05));neckGrad.addColorStop(.55,s);neckGrad.addColorStop(1,shade(s,.78));
+    path(c=>{
+      c.moveTo(319,180);c.lineTo(401,180);c.lineTo(407,300);
+      c.quadraticCurveTo(360,326,313,300);c.closePath();
+    },neckGrad,shade(s,.67),1.8);
+    // T-shirt shape, shaped around shoulders, sleeves and waist instead of a rectangular clothing box.
+    const shirtGrad=ctx.createLinearGradient(240,285,480,680);
+    shirtGrad.addColorStop(0,"#ffffff");shirtGrad.addColorStop(.25,shirt);shirtGrad.addColorStop(.72,shade(shirt,.92));shirtGrad.addColorStop(1,shade(shirt,.78));
+    path(c=>{
+      c.moveTo(290,286);c.quadraticCurveTo(313,269,333,272);
+      c.quadraticCurveTo(360,291,387,272);c.quadraticCurveTo(409,269,430,286);
+      c.lineTo(480,310);c.quadraticCurveTo(494,315,489,336);
+      c.lineTo(465,421);c.quadraticCurveTo(454,432,437,423);
+      c.lineTo(424,394);c.lineTo(443,670);
+      c.quadraticCurveTo(360,693,277,670);c.lineTo(296,394);
+      c.lineTo(282,423);c.quadraticCurveTo(265,432,255,421);
+      c.lineTo(231,336);c.quadraticCurveTo(226,315,240,310);c.closePath();
+    },shirtGrad,shade(shirt,.62),2.4);
+    // Sleeve hems and seams.
+    ctx.strokeStyle=shade(shirt,.70);ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(258,409);ctx.quadraticCurveTo(272,419,288,411);ctx.moveTo(432,411);ctx.quadraticCurveTo(448,419,466,409);ctx.stroke();
+    // Fabric folds and natural light falloff.
+    ctx.strokeStyle=shade(shirt,.78);ctx.lineWidth=1.5;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(302,449);ctx.quadraticCurveTo(316,477,307,512);ctx.moveTo(418,455);ctx.quadraticCurveTo(404,490,415,520);ctx.moveTo(320,638);ctx.quadraticCurveTo(350,646,366,640);ctx.moveTo(393,605);ctx.quadraticCurveTo(411,620,419,644);ctx.stroke();
+    // Collar opening.
+    ctx.fillStyle=shade(s,.90);ctx.beginPath();ctx.ellipse(360,291,36,18,0,0,Math.PI);ctx.fill();
+    ctx.strokeStyle=shade(shirt,.58);ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(360,287,38,18,0,0,Math.PI);ctx.stroke();
+  }
+
+  function drawBody(face) {
+    ctx.clearRect(0,0,W,H);
+    // Soft ground shadow.
+    const shadow=ctx.createRadialGradient(360,1340,20,360,1340,180);
+    shadow.addColorStop(0,"rgba(0,0,0,.38)");shadow.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.fillStyle=shadow;ctx.beginPath();ctx.ellipse(360,1340,180,38,0,0,Math.PI*2);ctx.fill();
+
+    // Slightly lengthen the adult frame below the jaw while preserving the face asset proportions.
+    ctx.save();ctx.translate(0,180);ctx.scale(1,1.12);ctx.translate(0,-180);
+    drawLegs();
+    drawArm(-1);drawArm(1);
+    drawTorsoAndShirt();
+    drawHand(-1);drawHand(1);
+    drawShoes();
+    ctx.restore();
+
+    // Head is the real NaBlooLife stage-3 face composite, not an emoji or a drawn placeholder.
+    if(face){ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(face,264,15,192,192);ctx.restore();}
+  }
+
+  function fillSelect(select, items, noneLabel="None") {
+    select.replaceChildren();
+    if(noneLabel!==null) select.add(new Option(noneLabel,""));
+    for(const item of items){
+      select.add(new Option(item[1],item[0]));
+    }
+  }
+  function setupControls() {
+    const hairSel=$("hairStyle"), beardSel=$("beardStyle"), glassesSel=$("glassesStyle");
+    fillSelect(hairSel,hairItems.map(x=>[x[0],x[1]]),null);
+    fillSelect(beardSel,beardItems.map(x=>[x[0],x[1]]));
+    fillSelect(glassesSel,glassesItems.map(x=>[x[0],x[1]]));
+    state.hairFile=hairItems[0]?.[0]||"";
+    hairSel.value=state.hairFile;
+    hairSel.addEventListener("change",()=>{state.hairFile=hairSel.value;render()});
+    beardSel.addEventListener("change",()=>{state.beardFile=beardSel.value;render()});
+    glassesSel.addEventListener("change",()=>{state.glassesFile=glassesSel.value;render()});
+    const bindings={skinColor:"skin",hairColor:"hair",eyeColor:"eyes",shirtColor:"shirt",pantsColor:"pants",shoeColor:"shoes"};
+    for(const [id,key] of Object.entries(bindings)){
+      $(id).addEventListener("input",e=>{state[key]=e.target.value;render()});
+    }
+    $("expression").addEventListener("change",e=>{state.expression=e.target.value;render()});
+  }
+
+  async function render() {
+    const token=++renderToken;
+    const face=await drawFace();
+    if(token!==renderToken)return;
+    drawBody(face);
+    const failed=[];
+    if(!(await loadImage(asset("base, stage 3/stage3-base.png"))))failed.push("stage-3 base");
+    if(!(await loadImage(asset("eye base, stage 3/stage3-eye-base.png"))))failed.push("eye base");
+    $("status").textContent=failed.length
+      ? "Some face assets could not load: "+failed.join(", ")+". Check that the HTML is inside NO TOCAR - ASSETS/preview/."
+      : `Ready · adult face stage ${FACE_STAGE} · ${hairItems.length} hairstyles · ${beardItems.length} beard layers · ${glassesItems.length} glasses layers`;
+  }
+
+  $("resetBtn").addEventListener("click",()=>{
+    Object.assign(state,{skin:"#c98f68",hair:"#302018",eyes:"#4a6b8a",shirt:"#e8e8e3",pants:"#28364a",shoes:"#e6e8eb",expression:"happy",beardFile:"",glassesFile:"",hairFile:hairItems[0]?.[0]||""});
+    for(const [id,value] of Object.entries({skinColor:state.skin,hairColor:state.hair,eyeColor:state.eyes,shirtColor:state.shirt,pantsColor:state.pants,shoeColor:state.shoes}))$(id).value=value;
+    $("expression").value="happy";$("beardStyle").value="";$("glassesStyle").value="";$("hairStyle").value=state.hairFile;
+    tintCache.clear();render();
+  });
+  $("exportBtn").addEventListener("click",()=>{
+    const a=document.createElement("a");a.download="nabloolife-fullbody-18.png";a.href=cv.toDataURL("image/png");a.click();
+  });
+
+  if(!window.BODY_FACES){
+    $("status").textContent="body-faces.js not found. Keep this HTML beside body-faces.js.";
+  }else{
+    setupControls();render();
+  }
+})();
+</script>
+</body>
+</html>

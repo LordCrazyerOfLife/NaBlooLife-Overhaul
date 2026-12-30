@@ -361,12 +361,14 @@
     const x = X();
     if (state.age < 16) return note("Too young", "You can't pull off a train robbery at your age.", back);
     const scouted = x.rail.scout === state.age;
+    const gun = !!(window.FL_ARMS && window.FL_ARMS.carried && window.FL_ARMS.carried()) || !!(state.equippedGun || state.gun || (state.weapons || []).some((w) => /gun|pistol|rifle|shotgun/i.test(w.type || w.name || "")));
     card({
       iconSrc: "crime/locomotive.png",
       title: "Train Robbery",
-      lead: "A cargo train is passing through town. Pick the cargo, then how you get on.",
-      rows: [["Jobs pulled", String(x.rail.jobs)], ["Scouted this year", scouted ? "Yes (+ odds)" : "No"]],
+      lead: "A cargo train is passing through town. Pick the cargo, then how you get on." + (gun ? "<br><br>You are carrying a gun: better odds, but a much worse sentence if caught." : ""),
+      rows: [["Jobs pulled", String(x.rail.jobs)], ["Scouted this year", scouted ? "Yes (+ odds)" : "No"], ["Gun", gun ? (x.rail.gun ? "Armed (+ odds, worse sentence)" : "Available") : "None"]],
       choices: [
+        ...(gun ? [[x.rail.gun ? "Leave the gun behind" : "Bring your gun (+ odds, worse sentence)", () => { x.rail.gun = !x.rail.gun; train(); }]] : []),
         [scouted ? "Already scouted this year" : "Scout the line first (safe)", () => {
           if (!scouted) {
             x.rail.scout = state.age;
@@ -406,7 +408,8 @@
   function run(c, h, crewOn) {
     const x = X();
     const scouted = x.rail.scout === state.age;
-    const p = cl(c.base + h.mod + (crewOn ? 0.14 : 0) + (scouted ? 0.12 : 0) + ((state.stats && state.stats.Smarts) || 50) / 1000, 0.05, 0.8);
+    const armed = !!x.rail.gun;
+    const p = cl(c.base + h.mod + (crewOn ? 0.14 : 0) + (scouted ? 0.12 : 0) + (armed ? 0.12 : 0) + ((state.stats && state.stats.Smarts) || 50) / 1000, 0.05, 0.8);
     if (h.hurt && ch(h.hurt)) {
       stat("Health", -ri(15, 40));
       sayIt("I broke bones jumping onto a moving train.");
@@ -418,6 +421,7 @@
       g = price(g);
       if (crewOn) g = Math.round(g * 0.75);
       addMoney(g);
+      x.rail.gun = false;
       x.rail.jobs++;
       x.rail.loot += g;
       x.rail.heat = ch(0.5) ? 2 : 1;
@@ -433,7 +437,8 @@
       sayIt("I got shot during a train robbery.");
       return note("Shot", `The guards open fire. You get out with ${money(g)} and a bullet in your side.`, () => caught("assaulting a rail guard", "Hospital, then handcuffs. The cops were waiting."));
     }
-    caught("train robbery", "The guards were ready. A federal agent was riding in the second car and you walk straight into him.");
+    x.rail.gun = false;
+    caught(armed ? "armed train robbery" : "train robbery", armed ? "The guards were ready. They saw your gun, and the federal agent in the second car made sure you were charged with armed robbery." : "The guards were ready. A federal agent was riding in the second car and you walk straight into him.");
   }
 
   // ------------------------------------------------------------------ yearly: shark, feds

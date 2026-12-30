@@ -2279,13 +2279,24 @@ function zodiacSign() {
           r !== 1 && (e = Math.round((Number(e) || 0) * r * 100) / 100);
           // [debt] keep the minus in front of the currency symbol
           e = Number(e) || 0;
+          const a = Math.abs(e);
           const fmt = (v, o) => (window.FL_FMT_NUM ? window.FL_FMT_NUM(v, o) : v.toLocaleString("en-US", o));
+          if (a >= 1000 && Number.isFinite(a)) {
+            const UNITS = ["K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc", "Ud", "Dd", "Td", "Qad", "Qid", "Sxd", "Spd", "Ocd", "Nod", "Vg"];
+            let v = a, i = -1;
+            while (v >= 1000 && i < UNITS.length - 1) { v /= 1000; i++; }
+            const d = v >= 100 ? 0 : v >= 10 ? 1 : 2;
+            let n = Number(v.toFixed(d));
+            if (n >= 1000 && i < UNITS.length - 1) { n = Number((n / 1000).toFixed(2)); i++; }
+            const txt = Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+            return (e < 0 ? "-" : "") + cur() + txt + UNITS[i];
+          }
           return (
             (e < 0 ? "-" : "") +
             cur() +
-            (Math.abs(e) % 1
-              ? fmt(Math.abs(e), { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-              : fmt(Math.abs(e)))
+            (a % 1
+              ? fmt(a, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+              : fmt(a))
           );
         };
       function syncProfile() {

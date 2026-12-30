@@ -565,7 +565,7 @@ que el usuario diga "es mio" no cuenta.
     const d = R();
     if (d.proj) return openProject();
     const last = d.films[0];
-    const mk = (sequel) => {
+    const mk = (sequel, seqType = "direct") => {
       const p = newProj();
       if (sequel && last) {
         const kind = SEQ_LABEL[seqType] ? seqType : "direct";
@@ -1470,6 +1470,13 @@ que el usuario diga "es mio" no cuenta.
     );
     console.log("[director] loaded");
   }
+  window.FL_JOBLINE = window.FL_JOBLINE || [];
+  window.FL_JOBLINE.push(function () {
+    try {
+      if (state.dir && state.dir.active) return ["director/clap.png", "Movie Director"];
+    } catch {}
+    return null;
+  });
   window.FL_DIR = { open: () => openHub(), state: () => R(), tick, sim, evaluate, autoProject, pool, power, rankName: () => rankName(R()) };
   boot();
 })();

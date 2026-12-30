@@ -1119,7 +1119,7 @@
             ["hunting", "Hunting & Fishing", "Hunt game, fish, and sell what you catch"],
             ["identity", "Identity", "Define your identity"],
             ["lawsuit", "Lawsuit", "Sue someone", 1],
-            ["licenses", "Licenses", "Manage your licenses"],
+            ["licenses", "Licenses", "0/7 licenses"],
             ["loan", "Loan", "Borrow money", 1],
             ["lottery", "Lottery", "Play the lottery", 1],
             ["love", "Love", "Find someone to love"],
@@ -1939,10 +1939,12 @@
                       `<table class="nt"><tr><td><b>Legal Fees:</b> ${usd(l)}</td></tr></table>`,
                     )
                   );
-                (state.money += c),
+                (window.__flHackPayout = e.hackLoss > 0 ? Math.max(c, Math.round(e.hackLoss * 2)) : c);
+                const winPay = window.__flHackPayout;
+                (state.money += winPay),
                   renderStats(),
                   new Audio("sounds/a16_sndCasinoWin1.wav").play().catch(() => {}),
-                  say(`I won my lawsuit against ${e.name} and was awarded ${usd(c)}.`);
+                  say(`I won my lawsuit against ${e.name} and was awarded ${usd(winPay)}.`);
                 const h = e.org
                   ? `${e.name} ${pickR(["announced it would appeal the verdict.", "refused to comment.", "blamed the ruling on a rogue manager."])}`
                   : pickR(SUIT_REACT).replace("{n}", `Your ${e.who.toLowerCase()}, ${e.name},`);
@@ -1951,7 +1953,7 @@
                   `You won your lawsuit against ${u}, for ${e.reason}!<br><br>${h}`,
                   null,
                   !0,
-                  `<table class="nt"><tr><td><b>Legal Fees:</b> ${usd(l)}</td></tr><tr><td><b>Payout:</b> ${usd(c)}</td></tr></table>`,
+                  `<table class="nt"><tr><td><b>Legal Fees:</b> ${usd(l)}</td></tr><tr><td><b>Payout:</b> ${usd(winPay)}</td></tr>${e.hackLoss > 0 ? `<tr><td><b>Recovered from hackers:</b> ${usd(e.hackLoss)} + damages</td></tr>` : ""}</table>`,
                 );
               }),
           );

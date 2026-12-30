@@ -713,7 +713,7 @@
     h += row("cast", ico("magic/wand.png", "1fa84"), "Cast a spell", `${SPELLS.filter((s) => s.tier <= rankIdx() + 1).length}/${SPELLS.length} spells available · ${r.castsLeft} cast${r.castsLeft === 1 ? "" : "s"} left this year`);
     h += row("brew", ico("magic/potion.png", "1f9ea"), "Brew a potion", `${POTIONS.filter(potionUnlocked).length}/${POTIONS.length} recipes · ${invCount()} ingredient${invCount() === 1 ? "" : "s"} in the bag`);
     h += row("familiar", ico("magic/familiar.png", "1f408"), "Your familiar", fam + (r.familiar ? (Number(r.lastForageYear) === yearNow() ? " · foraged this year" : " · can forage") : " · adopt one"));
-    h += row("coven", ico("magic/coven.png", "1f56f-fe0f"), "Your coven", cv ? `${cv.name} · ${cv.side === "good" ? "Good" : "Evil"} · standing ${cv.standing}/100 · ${r.coven.passed}/${r.coven.trials} trials passed` : r.expelledId ? `Expelled from ${(COVEN(r.expelledId) || {}).name || "a coven"} · fresh-start witches welcome` : "No coven yet · pick a Good or Evil circle");
+    h += row("coven", ico("magic/coven.png", "1f56f-fe0f"), "Your coven", cv ? `${cv.name} · ${cv.side === "good" ? "Good" : "Evil"} · standing ${cv.standing}/100 · ${r.coven.passed}/${r.coven.trials} trials passed` : r.expelledId ? `Expelled from ${(COVEN(r.expelledId) || {}).name || "a coven"} · fresh-start witches welcome` : "No coven yet");
     h += row("tome", ico("magic/tome.png", "1f4d6"), "Your Tome", `${r.castLog.length} spell${r.castLog.length === 1 ? "" : "s"} cast · ${Object.keys(r.potions).length} potion${Object.keys(r.potions).length === 1 ? "" : "s"} brewed · passes to your heir`);
     sList.innerHTML = h;
     wire({ cast: () => openSpellList(), brew: () => openBrewList(), familiar: () => openFamiliar(), coven: () => openCoven(), tome: () => openTome() });
@@ -724,7 +724,7 @@
     if (!openScreen("CAST A SPELL", openHub)) return;
     const r = R();
     const rk = rankIdx();
-    let h = plainRow("Pick a spell", `Rank ${rankOf().name} · ${r.castsLeft} cast${r.castsLeft === 1 ? "" : "s"} left this year. Higher tiers need a higher rank.`, ico(ICON, "1fa84"));
+    let h = plainRow("Pick a spell", `Rank ${rankOf().name} · ${r.castsLeft} cast${r.castsLeft === 1 ? "" : "s"} left this year`, ico(ICON, "1fa84"));
     for (let tier = 1; tier <= 3; tier++) {
       h += sec("Tier " + tier + " · " + RANKS[tier - 1].name + (tier > rk + 1 ? " (locked)" : ""));
       for (const sp of SPELLS.filter((s) => s.tier === tier)) {
@@ -744,7 +744,7 @@
     h += sec("Who is the target?");
     h += row("self", icoE(sp.fx === "boon" || sp.fx === "charm" ? "2728" : "1fa84"), "Yourself", "Use it on yourself");
     const list = people();
-    if (!list.length) h += plainRow("Nobody around", "You do not know anyone yet.");
+    if (!list.length) h += plainRow("Nobody around", "No known people");
     for (const p of list) h += row("t:" + p.key, icoE(p.ref.g === "f" ? "1f469" : "1f468", null), `${p.name}`, `${p.kind} · relationship ${Math.round(Number(p.ref.rel) || 0)}/100${p.ref.magic ? " · " + p.ref.magic.name : ""}`);
     sList.innerHTML = h;
     const map = { self: () => { const res = castSpell(sp.id, null); note(sp.name, res ? res.text : err(), openHub); } };
@@ -757,8 +757,8 @@
     if (!openScreen("BREW A POTION", openHub)) return;
     const r = R();
     const rk = rankIdx();
-    let h = plainRow("Your bag", invCount() ? invList().join(" · ") : "No ingredients. Send your familiar to forage.", ico("magic/potion.png", "1f9ea"));
-    h += plainRow("Familiar", r.familiar ? `${r.familiar.name} · bond ${r.familiar.bond}/100${Number(r.lastForageYear) === yearNow() ? " · foraged this year" : " · can forage from Your familiar"}` : "No familiar yet. Adopt one in Your familiar.", ico("magic/familiar.png", "1f408"));
+    let h = plainRow("Your bag", invCount() ? invList().join(" · ") : "No ingredients", ico("magic/potion.png", "1f9ea"));
+    h += plainRow("Familiar", r.familiar ? `${r.familiar.name} · bond ${r.familiar.bond}/100${Number(r.lastForageYear) === yearNow() ? " · foraged this year" : " · can forage"}` : "No familiar yet", ico("magic/familiar.png", "1f408"));
     for (let tier = 1; tier <= 3; tier++) {
       h += sec("Tier " + tier + " · " + RANKS[tier - 1].name + (tier > rk + 1 ? " (locked)" : ""));
       for (const p of POTIONS.filter((x) => x.tier === tier)) {
@@ -797,8 +797,7 @@
     const r = R();
     if (!openScreen("YOUR FAMILIAR", openHub)) return;
     if (!r.familiar) {
-      let h = plainRow("No familiar yet", "Pick a companion. It forages ingredients for your potions and grows closer to you every year.", ico("magic/familiar.png", "1f408"));
-      h += sec("Adopt a familiar");
+      let h = sec("Adopt a familiar");
       for (const f of FAMILIARS) h += row("adopt:" + f.id, icoE(f.hex), f.name, f.desc);
       sList.innerHTML = h;
       const map = {};
@@ -809,9 +808,9 @@
     const f = r.familiar;
     const sp = FAMILIARS.find((x) => x.id === f.species) || FAMILIARS[0];
     const yr = yearNow();
-    let h = plainRow(`${f.name} the ${sp.name}`, `Bond ${f.bond}/100 · with you since ${f.since} · higher bond brings more ingredients and more casts`, icoE(sp.hex));
+    let h = plainRow(`${f.name} the ${sp.name}`, `Bond ${f.bond}/100 · with you since ${f.since}`, icoE(sp.hex));
     h += sec("What you can do");
-    h += row("forage", icoE("1f343", null), "Send to forage", Number(r.lastForageYear) === yr ? "Already foraged this year" : "Once a year · brings ingredients (better with higher bond and rank)", Number(r.lastForageYear) === yr);
+    h += row("forage", icoE("1f342", null), "Send to forage", Number(r.lastForageYear) === yr ? "Already foraged this year" : "Once a year · brings ingredients", Number(r.lastForageYear) === yr);
     h += row("bond", icoE("2728"), "Spend time together", Number(r.lastBondYear) === yr ? "Already done this year" : "Once a year · bond +6 to +12", Number(r.lastBondYear) === yr);
     h += sec("Ingredients");
     h += plainRow(invCount() ? invList().join(" · ") : "Empty bag", invCount() + " ingredient" + (invCount() === 1 ? "" : "s"), ico("magic/potion.png", "1f9ea"));
@@ -829,15 +828,13 @@
     if (r.coven) {
       const cv = COVEN(r.coven.id);
       let h = plainRow(cv.name, `${cv.side === "good" ? "Good" : "Evil"} coven · standing ${r.coven.standing}/100 · joined ${r.coven.joinedYear} · ${r.coven.passed}/${r.coven.trials} trials passed`, icoE(cv.hex));
-      h += plainRow("How it works", "Every year the coven sets a trial. Pass to gain standing and power. Fail and you lose standing; below 15 they expel you. Expelled witches can join another coven, or try again after two years.", ico("magic/tome.png", "1f4d6"));
       h += sec("Coven");
       h += row("leave", icoE("1f6ab"), "Leave the coven", "You keep your magic and your Tome");
       sList.innerHTML = h;
       wire({ leave: () => card({ title: "Leave " + cv.name + "?", lead: "You keep everything you learned. The coven will remember it.", choices: [["Leave", () => { leaveCoven(); openCoven(); }], ["Stay", () => {}]] }) });
       return;
     }
-    let h = plainRow("No coven", "Pick a side. The coven sets a trial every year; pass it to climb toward Supreme.", ico("magic/coven.png", "1f56f-fe0f"));
-    if (r.expelledId && COVEN(r.expelledId)) h += plainRow("Expelled from " + COVEN(r.expelledId).name, `Fresh-start witches welcome in any other coven. ${COVEN(r.expelledId).name} will take you back after two years.`, icoE(COVEN(r.expelledId).hex));
+    if (r.expelledId && COVEN(r.expelledId)) h += plainRow("Expelled from " + COVEN(r.expelledId).name, `${COVEN(r.expelledId).name} will take you back after two years.`, icoE(COVEN(r.expelledId).hex));
     if ((Number(state.age) || 0) < 10) h += plainRow("Too young", "Magic wakes at age 10.");
     for (const side of ["good", "evil"]) {
       h += sec((side === "good" ? "Good" : "Evil") + " covens");
@@ -863,7 +860,7 @@
     for (const k of RANKS) h += plainRow(k.name, `${r.power >= k.at ? "Reached" : "At " + k.at + " power"} · ${k.casts} casts a year · tier ${RANKS.indexOf(k) + 1} magic · ${k.desc}`, icoE(r.power >= k.at ? "2b50" : "1f319"));
     h += sec("Recipes brewed (" + Object.keys(r.potions).length + "/" + POTIONS.length + ")");
     const known = POTIONS.filter((p) => r.potions[p.id]);
-    if (!known.length) h += plainRow("None yet", "Brew a potion to write it in the Tome.");
+    if (!known.length) h += plainRow("None yet", "0 brewed");
     for (const p of known) h += plainRow(p.name, p.desc, icoE(p.hex));
     h += sec("Recent magic");
     const log = r.castLog.slice(-10).reverse();

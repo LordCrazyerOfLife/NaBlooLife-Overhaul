@@ -1685,7 +1685,7 @@
       icon: t("locomotive"),
       title: "Train Robbery",
       close: !0,
-      lead: "A cargo train full of valuables is passing through town. Timing is everything.",
+      lead: "A cargo train full of valuables is passing through town. Timing is everything." + ((window.FL_ARMS && window.FL_ARMS.carried && window.FL_ARMS.carried()) ? "<br><br>You are carrying a gun: better odds, but a much worse sentence if caught." : ""),
       html:
         W(
           "mfTime",
@@ -1700,10 +1700,10 @@
             screen.classList.remove("open"),
             mischief(),
             say(`I tried to rob a train in the ${t.toLowerCase()}.`),
-            chance(n + ne()))
+            chance(n + ne() + ((window.FL_ARMS && window.FL_ARMS.carried && window.FL_ARMS.carried()) ? 0.12 : 0)))
           )
             return ie(rint(3, 6)), oe(100 * Math.round((rint(8e4, 9e5) * o) / 100), "robbing a train");
-          crimeSnd("Cops"), busted("train robbery", 4);
+          crimeSnd("Cops"), busted((window.FL_ARMS && window.FL_ARMS.carried && window.FL_ARMS.carried()) ? "armed train robbery" : "train robbery", (window.FL_ARMS && window.FL_ARMS.carried && window.FL_ARMS.carried()) ? 7 : 4);
         };
       },
     });

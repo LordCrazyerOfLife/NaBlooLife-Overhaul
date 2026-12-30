@@ -48,7 +48,7 @@ que el usuario diga "es mio" no cuenta.
     { id: "lot", n: "Abandoned Port Lot", ico: E("1f697"), stage: 0, w: [1.2, 1, 1], risk: 0, ease: 0.04, heat: 14, street: true, txt: "Concrete, cranes and one very tired security guard." },
     { id: "tokyo", n: "Tokyo · Daikoku & the Shuto", ico: E("1f5fc"), stage: 0, w: [1.4, 1, 1], risk: 0.1, ease: 0, heat: 18, street: true, txt: "Neon, tunnels and a parking area full of legends." },
     { id: "local", n: "Local Circuit", ico: E("1f3c1"), stage: 1, w: [1, 1, 1.2], risk: 0.02, ease: 0.03, heat: 0, street: false, txt: "A small track with real judges and real tyre walls." },
-    { id: "hakone", n: "Hakone Turnpike", ico: E("26f0-fe0f"), stage: 1, w: [1, 0.9, 1.5], risk: 0.2, ease: -0.04, heat: 0, street: false, txt: "Mountain hairpins in the mist. One mistake and the guardrail wins." },
+    { id: "hakone", n: "Hakone Turnpike", ico: E("1f3d4-fe0f"), stage: 1, w: [1, 0.9, 1.5], risk: 0.2, ease: -0.04, heat: 0, street: false, txt: "Mountain hairpins in the mist. One mistake and the guardrail wins." },
     { id: "fuji", n: "Fuji Speedway", ico: E("1f3ce-fe0f"), stage: 2, w: [1, 1.5, 1], risk: 0.08, ease: -0.02, heat: 0, street: false, txt: "Long straights, huge crowds and the mountain watching." },
   ];
   const venueById = (id) => VENUES.find((v) => v.id === id) || VENUES[0];

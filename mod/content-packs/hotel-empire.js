@@ -1548,7 +1548,7 @@
       b += infoRow("26a0-fe0f", "Problems: " + (l.problems.slice(0, 2).join("; ") || "unknown"), "Investigate the accounts for the real numbers and hidden debts (" + cash(25000) + ")");
     }
     b += sec("Actions");
-    if (!l.investigated) b += rowA("invest", "1f50d", "Investigate accounts", cash(25000) + " · reveals condition, real profit and hidden debts", l.id);
+    if (!l.investigated) b += rowA("invest", "1f440", "Investigate accounts", cash(25000) + " · reveals condition, real profit and hidden debts", l.id);
     b += rowA("offer", "1f91d", "Make an offer", "Negotiate below the asking price", l.id);
     b += rowA("buy", "1f4b0", "Buy at asking price", money(l.asking), l.id);
     b += rowA("market", "1f4b0", "Back to listings", "");

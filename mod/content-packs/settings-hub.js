@@ -782,6 +782,66 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
       return out;
     }
   }
+  function bytesToB64(u8) {
+    let bin = "";
+    const CH = 0x8000;
+    for (let i = 0; i < u8.length; i += CH) bin += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+    return btoa(bin);
+  }
+  function b64ToBytes(b64) {
+    const bin = atob(String(b64 || ""));
+    const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return u8;
+  }
+  // Compress the export with gzip + base64. A long life save can be many megabytes of JSON,
+  // which phones refuse to copy or paste. The compressed text is still valid JSON.
+  function packSaveText(json) {
+    if (typeof CompressionStream === "undefined" || typeof TextEncoder === "undefined") return Promise.resolve(json);
+    try {
+      const bytes = new TextEncoder().encode(json);
+      const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"));
+      return new Response(stream)
+        .arrayBuffer()
+        .then((buf) =>
+          JSON.stringify({ app: "NaBlooLife", kind: "life-save-gz", version: 1, encoding: "gzip", data: bytesToB64(new Uint8Array(buf)) }),
+        )
+        .catch(() => json);
+    } catch {
+      return Promise.resolve(json);
+    }
+  }
+  function unpackSaveText(txt) {
+    let obj;
+    try {
+      obj = JSON.parse(String(txt || "").trim());
+    } catch {
+      return Promise.reject(new Error("bad json"));
+    }
+    if (!obj || obj.kind !== "life-save-gz") return Promise.resolve(obj);
+    if (typeof DecompressionStream === "undefined") return Promise.reject(new Error("no gzip"));
+    try {
+      const bytes = b64ToBytes(obj.data);
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(obj.encoding === "deflate-raw" ? "deflate-raw" : "gzip"));
+      return new Response(stream)
+        .text()
+        .then((json) => JSON.parse(json));
+    } catch (err) {
+      return Promise.reject(err);
+    }
+  }
+  function importSaveText(txt) {
+    unpackSaveText(txt).then(
+      (data) => {
+        try {
+          importData(data);
+        } catch {
+          notify("Import Failed", "That file is not a valid save file.");
+        }
+      },
+      () => notify("Import Failed", "That file is not a valid save file."),
+    );
+  }
   function downloadByLink(fileName, blob, content) {
     let url = "";
     try {
@@ -898,11 +958,7 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
   window.__flNativeResult = function (action, status, data) {
     if (action === "import") {
       if (status === "OK" && data) {
-        try {
-          importData(JSON.parse(b64ToText(data)));
-        } catch {
-          notify("Import Failed", "That file is not a valid save file.");
-        }
+        importSaveText(b64ToText(data));
       } else if (status !== "CANCEL") notify("Import Failed", "Could not read that file.");
     } else if (action === "export") {
       if (status === "OK") notify("Exported", "The JSON file was saved.");
@@ -922,7 +978,7 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
         rec.summary = summaryFrom(rec.state, rec.surname, rec.summary);
         const data = { app: "NaBlooLife", kind: "life-save", version: 1, exportedAt: Date.now(), record: rec };
         const name = liveName(rec.summary || { first: rec.state.first, last: rec.surname }).replace(/[^\w-]+/g, "_");
-        deliverExport(`nabloolife-${name || "save"}.json`, safeJson(data));
+        return packSaveText(safeJson(data)).then((content) => deliverExport(`nabloolife-${name || "save"}.json`, content));
       })
       .catch(() => notify("Export Failed", "Could not read the save."));
   }
@@ -950,24 +1006,12 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
       if (typeof file.text === "function") {
         file
           .text()
-          .then((txt) => {
-            try {
-              importData(JSON.parse(String(txt || "")));
-            } catch {
-              notify("Import Failed", "That file is not a valid save file.");
-            }
-          })
+          .then((txt) => importSaveText(txt))
           .catch(() => notify("Import Failed", "Could not read that file."));
         return;
       }
       const fr = new FileReader();
-      fr.onload = () => {
-        try {
-          importData(JSON.parse(String(fr.result || "")));
-        } catch {
-          notify("Import Failed", "That file is not a valid save file.");
-        }
-      };
+      fr.onload = () => importSaveText(fr.result || "");
       fr.onerror = () => notify("Import Failed", "Could not read that file.");
       fr.readAsText(file);
     };

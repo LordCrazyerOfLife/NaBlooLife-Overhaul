@@ -597,7 +597,7 @@
               `<div class="row"><img src="${a.art || artFor(a.id)}"><div class="t"><b>${a.id}</b><span>${a.year}${a.name && a.name !== "You" ? ` · ${a.name}` : ""}</span></div></div>`
           )
           .join("")
-      : '<div class="row"><img src="school/awards/sa-01.png"><div class="t"><b>No awards yet</b><span>Grades, clubs and duties build your case. The ceremony is every year.</span></div></div>';
+      : '<div class="row"><img src="school/awards/sa-01.png"><div class="t"><b>No awards yet</b></div></div>';
     sList.scrollTop = 0;
     screen.classList.add("open");
   }

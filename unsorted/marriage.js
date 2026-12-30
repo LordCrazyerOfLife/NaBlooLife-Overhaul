@@ -691,12 +691,13 @@
     });
   }
   function x(e, t) {
-    if (e.g === BIO() || (state.babies || []).length) return 0;
+    if (e.g === BIO()) return 0;
     const bcOn = E(e);
     if (bcOn && t) return 0; // birth control + protection: safe
+    // [fix] an existing baby does not block a new pregnancy; each attempt is rolled on its own.
     const o = "f" === BIO(),
       r = o ? state.age : loverAge(e);
-    if (r < 16 || r > 45) return 0;
+    if (r < 18 || r > 45) return 0;
     const a = o
         ? state.attrs && null != state.attrs.Fertility
           ? state.attrs.Fertility
@@ -745,12 +746,16 @@
           ? `I lost my virginity to my ${r}, ${e.first}.`
           : `I made love to my ${r}, ${e.first}${t ? "" : " without protection"}.`,
       );
-    const s = chance(x(e, t));
+    const odds = x(e, t);
+    const s = odds > 0 && Math.random() < odds;
+    state.lastConceptionRoll = { odds: odds, hit: s, age: state.age };
+    const resultLine = s
+      ? `<br><br><b>You're expecting a baby! 🍼</b>`
+      : !t && !a && E(e) ? `<br><br>${"f" === e.g ? "She is" : "You are"} on birth control (Relationships > Birth Control).` : `<br><br>No pregnancy this time.`;
     notice(
-      a ? "Rite of passage" : any(["Steamy", "Hot stuff", "Sparks flew"]),
-      (a ? `You lost your virginity to your ${r}, ${e.first}.` : `You made love to your ${r}, ${e.first}.`) +
-        (!s && !t && !a && E(e) ? `<br><br>${"f" === e.g ? "She is" : "You are"} on birth control (Relationships > Birth Control).` : ""),
-      s ? () => queuePopup(() => N(e, { partner: e })) : f(e),
+      s ? "You're expecting a baby!" : a ? "Rite of passage" : any(["Steamy", "Hot stuff", "Sparks flew"]),
+      (a ? `You lost your virginity to your ${r}, ${e.first}.` : `You made love to your ${r}, ${e.first}.`) + resultLine,
+      s ? () => { N(e, { partner: e }); } : f(e),
       !0,
       ((e, t, o) =>
         `<div class="ev-bars nb"><b>Your Enjoyment</b><i><u style="width:${t}%;background:${barCol(t)}"></u></i><b>${e.His} Enjoyment</b><i><u style="width:${o}%;background:${barCol(o)}"></u></i></div>`)(

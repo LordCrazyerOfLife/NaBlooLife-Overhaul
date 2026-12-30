@@ -212,6 +212,9 @@
         if (!state.lifeId) state.lifeId = e;
         // [fix] mark the life live as soon as the state is in memory, before DOM work that may fail.
         lifeLive = !0;
+        // [fix] the life is already in memory here. A clean-up or DOM error below must not
+        // reject the load: the game can keep running with this life.
+        try {
         // [fix] old or damaged saves can miss core data that later systems assume exists
         // (Age Up threw on props.reduce, the main menu on state.acc, and the avatar on state.mod)
         for (const k of [
@@ -360,35 +363,52 @@
           })(),
           (() => {
             try { window.Engine && Engine.Events && Engine.Events.emit("life:loaded", { id: state.lifeId }); } catch {}
-          })(),
-          window.dispatchEvent(new Event("bl-life-ready"));
+          })();
+        } catch (err) {
+          console.warn("[load] could not finish restoring the life", err);
+        }
+        try { window.dispatchEvent(new Event("bl-life-ready")); } catch {}
       }
       RESUME_ID &&
         (document.querySelector(".phone").classList.add("picking"),
-        restoreLife(RESUME_ID)
-          .catch((e) => {
-            console.warn("Could not load the saved life", e);
-            const gone = e && "no playable save" === e.message;
-            // [fix] only forget the active life when the record is really gone; a database error
-            // must not throw the player into character creation.
-            if (gone) {
-              try {
-                localStorage.removeItem(ACTIVE_KEY);
-              } catch {}
-              return showStartScreen(), "new";
-            }
-            document.querySelector(".phone")?.classList.remove("picking");
-            notice(
-              "Could not load your life",
-              "Your saved life could not be loaded this time. Reload the game and try again before starting a new life.",
-              null,
-              true,
-            );
-            return "error";
-          })
-          .then((e) => {
-            "new" !== e && document.querySelector(".phone").classList.remove("picking");
-          })),
+        (() => {
+          let tries = 0;
+          const release = () => {
+            try {
+              document.querySelector(".phone")?.classList.remove("picking");
+            } catch {}
+          };
+          const attempt = () => {
+            let active = null;
+            try {
+              active = localStorage.getItem(ACTIVE_KEY);
+            } catch {}
+            // stop if the player already moved on to another life or picker
+            if ((state.lifeId && state.lifeId !== RESUME_ID) || (active && active !== RESUME_ID)) return;
+            restoreLife(RESUME_ID).then(release, (e) => {
+              console.warn("Could not load the saved life", e);
+              const gone = e && "no playable save" === e.message;
+              // [fix] only forget the active life when the record is really gone; a database error
+              // must not throw the player into character creation.
+              if (gone) {
+                try {
+                  localStorage.removeItem(ACTIVE_KEY);
+                } catch {}
+                release();
+                showStartScreen();
+                return;
+              }
+              // [fix] a failed load is silent now: no blocking popup. If the life is already in
+              // memory (only a late step failed), keep playing. If the save could not be read
+              // yet, release the screen and try again quietly in the background.
+              if (state.lifeId === RESUME_ID) return release();
+              release();
+              tries++;
+              setTimeout(attempt, Math.min(30000, 800 * Math.pow(1.6, tries - 1)));
+            });
+          };
+          attempt();
+        })()),
         window.FL_SAVES && Object.assign(window.FL_SAVES, { restoreLife, switchLife });
       // [settings-hub] autosave can be switched off and its interval changed from the Save & System screen
       (() => {

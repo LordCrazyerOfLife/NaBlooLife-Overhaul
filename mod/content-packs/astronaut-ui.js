@@ -113,7 +113,7 @@
     if (!A.onDuty()) return openAstronaut();
     const p = A.A(), yr = A.YR(p);
     const left = Math.max(0, 3 - (yr.train || 0));
-    const html = `<div class="row sm" style="display:block"><b>Astronaut training</b><span>Three sessions a year. Each session raises Training and Performance. Some drills can hurt you.</span></div>` +
+    const html = `<div class="row sm" style="display:block"><b>Astronaut training</b><span>${yr.train || 0}/3 sessions used this year</span></div>` +
       TRAINING.map((t) => {
         const locked = left <= 0 || (t.minRank && p.rank < t.minRank);
         const fx = [];
@@ -140,8 +140,8 @@
   function openMissions() {
     if (!A.onDuty()) return openAstronaut();
     const p = A.A(), yr = A.YR(p);
-    const html = `<div class="row sm" style="display:block"><b>Flight assignments</b><span>One mission a year. Rank, Training, previous flights, Health and special skills decide what the agency will give you.</span></div>` +
-      (yr.mission ? `<div class="row sm" style="display:block"><b>Already flew this year</b><span>The agency only assigns one flight a year. Train and come back next year.</span></div>` : "") +
+    const html = `<div class="row sm" style="display:block"><b>Flight assignments</b><span>One mission a year</span></div>` +
+      (yr.mission ? `<div class="row sm" style="display:block"><b>Already flew this year</b></div>` : "") +
       (p.groundedUntil > state.age ? `<div class="row sm" style="display:block"><b>Medical grounding</b><span>The flight surgeon grounded you until age ${p.groundedUntil}.</span></div>` : "") +
       MISSIONS.map((m) => {
         const info = A.missionInfo(m);
@@ -242,7 +242,7 @@
     const p = A.A(), info = A.promotionInfo();
     let html = `<div class="row sm" style="display:block"><b>Current rank: ${esc(RANKS[p.rank].t)}</b><span>Salary ${esc(usd(state.job ? state.job.pay : p.pay))}/yr · Performance ${Math.round(p.performance)}% · Prestige ${Math.round(p.prestige)}%</span></div>`;
     if (info.top) {
-      html += `<div class="row sm" style="display:block"><b>Top of the astronaut corps</b><span>You already hold the highest rank. The only way is up, into orbit.</span></div>`;
+      html += `<div class="row sm" style="display:block"><b>Top of the astronaut corps</b><span>Highest rank reached</span></div>`;
     } else {
       const reqs = [
         { label: `Training ${info.next.train}%`, ok: p.training >= info.next.train, value: `${Math.round(p.training)}%` },
@@ -268,7 +268,7 @@
   function openPublic() {
     if (!A.onDuty()) return openAstronaut();
     const p = A.A(), yr = A.YR(p);
-    const html = `<div class="row sm" style="display:block"><b>Fame ${Math.round(p.fame)}%</b><span>One public appearance a year. Fame and prestige help the promotion board.</span></div>` +
+    const html = `<div class="row sm" style="display:block"><b>Fame ${Math.round(p.fame)}%</b><span>1 public appearance a year · ${yr.public ? "done this year" : "available"}</span></div>` +
       PUBLIC.map((a) => {
         const locked = !!yr.public || (a.once && p.book);
         const fx = `Fame +${a.fx.fame || 0}${a.fx.money ? ` · Money +${usd(a.fx.money)}` : ""}${a.fx.happy ? ` · Happy +${a.fx.happy}` : ""}${a.fx.perf ? ` · Perf +${a.fx.perf}` : ""}`;
@@ -288,11 +288,11 @@
     if (!A.onDuty()) return openAstronaut();
     const p = A.A(), yr = A.YR(p);
     const pending = (p.risky || []).filter((x) => !x.done).length;
-    const html = `<div class="row sm" style="display:block"><b>Risky moves</b><span>Fast gains now, possible consequences next year. Flight risk rises while a risky choice is active.</span></div>` +
+    const html = "" +
       row('data-r="protocol"', "emoji/1f575-fe0f.png", "Ignore a protocol", `Gain time, danger up · Events: leak, lose your rank${yr.protocol ? " · done this year" : ""}`, yr.protocol) +
       row('data-r="friend"', "emoji/1f91d.png", "Pick a friend crewmate over a better one", `More morale, less skill · Events: failure in an emergency${yr.friendCrew ? " · done this year" : ""}`, yr.friendCrew) +
-      row('data-r="long"', "emoji/1f30c.png", "Accept a long mission", `Great prestige, family far away · Events: divorce, historic discovery${yr.longMission ? " · done this year" : ""}`, yr.longMission) +
-      `<div class="row sm" style="display:block"><b>${pending} pending consequence${pending === 1 ? "" : "s"}</b><span>Heat ${Math.round(p.riskHeat || 0)} · these choices expire when you age up.</span></div>`;
+      row('data-r="long"', "emoji/1f319.png", "Accept a long mission", `Great prestige, family far away · Events: divorce, historic discovery${yr.longMission ? " · done this year" : ""}`, yr.longMission) +
+      `<div class="row sm" style="display:block"><b>${pending} pending consequence${pending === 1 ? "" : "s"}</b><span>Heat ${Math.round(p.riskHeat || 0)}</span></div>`;
     show("RISKY MOVES", openCareer, html);
     const spec = {
       protocol: { title: "Ignore a protocol", lead: "Skip a safety check to save time. The schedule opens up and the danger goes up.", rows: [["Consequence", "Gain time, danger up"], ["Possible events", "Leak · You lose your rank"]] },
@@ -361,7 +361,7 @@
     const log = (p.careerLog || []).slice(-25).reverse().map((x) => `<div class="row sm" style="display:block"><b>Age ${x.age}</b><span>${esc(x.text)}</span></div>`).join("");
     const html = `<div class="row sm" style="display:block"><b>Astronaut record</b><span>Fame ${Math.round(p.fame)}% · Prestige ${Math.round(p.prestige)}%</span></div>` +
       rows.map(([k, v]) => `<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0"><span>${esc(k)}</span><span style="text-align:right;max-width:60%">${esc(v)}</span></div>`).join("") +
-      `<div class="sec">Career log</div>` + (log || `<div class="row sm" style="display:block"><b>Nothing yet</b><span>Training, flights and awards show up here.</span></div>`);
+      `<div class="sec">Career log</div>` + (log || `<div class="row sm" style="display:block"><b>No records yet</b></div>`);
     show("ASTRONAUT RECORD", A.onDuty() ? openCareer : openSpaceCenter, html);
   }
 

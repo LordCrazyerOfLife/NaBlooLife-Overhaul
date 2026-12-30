@@ -740,6 +740,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
   function begin(sport, gymId) {
     const n = N();
     if (n.active) return;
+    if (window.FL_CAREERS && typeof window.FL_CAREERS.canStart === "function" && !window.FL_CAREERS.canStart("Combat Sports")) return;
     const s = SPORTS[sport];
     N();
     const g = pgender();
@@ -1053,6 +1054,13 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     console.log("[combat] loaded");
   }
 
+  window.FL_JOBLINE = window.FL_JOBLINE || [];
+  window.FL_JOBLINE.push(function () {
+    try {
+      if (state.combat && state.combat.active && !state.combat.retired) return ["emoji/1f94a.png", "Combat Sports"];
+    } catch {}
+    return null;
+  });
   window.FL_COMBAT = {
     open: () => openCombat(),
     start: startCareer,

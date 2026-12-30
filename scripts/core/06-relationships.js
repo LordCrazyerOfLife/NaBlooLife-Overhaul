@@ -84,6 +84,18 @@
           fillFriendFaces(),
           fillFamilyFaces(),
           ftBindLate();
+        // [fix] Love belongs above Parents/Family, not at the bottom.
+        try {
+          const secs = [...sList.children].filter((x) => x.classList && x.classList.contains("sec"));
+          const love = secs.find((x) => x.textContent.trim() === "Love");
+          const parents = secs.find((x) => x.textContent.trim() === "Parents");
+          if (love && parents) {
+            const nodes = [];
+            let n = love;
+            while (n && (n === love || !(n.classList && n.classList.contains("sec")))) { nodes.push(n); n = n.nextElementSibling; }
+            nodes.forEach((x) => parents.parentNode.insertBefore(x, parents));
+          }
+        } catch (e) {}
         const t = document.getElementById("spendAll");
         t &&
           (t.onclick = () => {
@@ -478,6 +490,8 @@
         return (screen.classList.remove("open"), notice("Not an option", "That is off the table.", null, !0), !1);
       }
       function hookUpWith(e, t, a, o, n) {
+        // [fix] hookups are adults only (18+)
+        if (state.age < 18 || (typeof o === "number" && o < 18)) return notice("Adults only", "Hookup is for adults 18 and older.", null, !0);
         if (_0x5f2a(e, a)) return _0x5f2b();
         e.sexuality ??= chance(0.85) ? "Straight" : pickR(["Gay", "Bisexual"]);
         const s = "Straight" === e.sexuality ? e.g !== PG() : "Gay" !== e.sexuality || e.g === PG(),

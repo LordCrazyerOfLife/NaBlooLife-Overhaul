@@ -473,11 +473,11 @@
           phoneEl.classList.contains("flui") && /ev-bars/.test(n) && setTimeout(() => play("age"), 140),
           (s.onclick = () => {
             if (s.classList.contains("nw-closing")) return;
-            play("feedbackOut"),
-              s.classList.add("nw-closing"),
-              setTimeout(() => {
-                s.remove(), a && a();
-              }, 150);
+            s.classList.add("nw-closing");
+            try { play("feedbackOut"); } catch (er) {}
+            setTimeout(() => {
+              s.remove(), a && a();
+            }, 150);
           }),
           document.querySelector(".phone").append(s),
           setTimeout(() => {
@@ -986,7 +986,10 @@
           : { level: t === true || t === 3 ? "critical" : t === 2 || t === 1 ? "high" : "normal", rank: t === true || t === 3 ? 5 : t === 2 || t === 1 ? 4 : 3, requiresInput: false, silent: false };
         e.__flPrio = m.rank;
         e.__flMeta = m;
+        // [start-at-18] tag the age the popup belongs to, so old queued events can be skipped when the life moves on
+        e.__flAge = typeof state !== "undefined" && state ? state.age : null;
         popupQueue.splice(qIndex(m.rank), 0, e);
+        window.FL_POPUP_QUEUE_LEN = popupQueue.length;
         queueTimer || (queueTimer = setTimeout(runPopupQueue, 400));
       }
       // primera posicion donde la tarjeta nueva puede entrar sin pasar a una de prioridad igual o mayor
@@ -1006,7 +1009,13 @@
         });
       }
       function runPopupQueue() {
-        if (((queueTimer = null), state.dead)) return void (popupQueue.length = 0);
+        if (((queueTimer = null), state.dead)) return void ((popupQueue.length = 0), (window.FL_POPUP_QUEUE_LEN = 0));
+        // [start-at-18] in a Start at 18 life, drop events that belong to an age that already passed
+        if (typeof state !== "undefined" && state && state.start18) {
+          for (let i = popupQueue.length - 1; i >= 0; i--)
+            if (popupQueue[i] && popupQueue[i].__flAge != null && popupQueue[i].__flAge < state.age) popupQueue.splice(i, 1);
+          window.FL_POPUP_QUEUE_LEN = popupQueue.length;
+        }
         if (!popupQueue.length) return;
         if (
           document.querySelector(".phone").classList.contains("picking") ||
@@ -1018,6 +1027,7 @@
         )
           return void (queueTimer = setTimeout(runPopupQueue, 300));
         const e = popupQueue.shift();
+        window.FL_POPUP_QUEUE_LEN = popupQueue.length;
         runPopupQueue.auto = !0;
         window.__FL_QUEUED_META = e.__flMeta || null;
         try {
@@ -1026,7 +1036,7 @@
           console.error("popup failed", err);
         }
         window.__FL_QUEUED_META = null;
-        (runPopupQueue.auto = !1), popupQueue.length && (queueTimer = setTimeout(runPopupQueue, 300));
+        (runPopupQueue.auto = !1), (window.FL_POPUP_QUEUE_LEN = popupQueue.length), popupQueue.length && (queueTimer = setTimeout(runPopupQueue, 300));
       }
       function eduCard({ icon: e, title: t, lead: a, rows: o }) {
         (ev.innerHTML = `<div class="jm-tag">Education</div>\n      <h4><img src="emoji/${e}.png" alt=""><span>${t}</span></h4>\n      <div class="lead">${a}</div>\n      <table><tbody>${o.map(([e, t]) => `<tr><td style="text-align:center;padding-left:0"><b>${e}:</b> ${t}</td></tr>`).join("")}</tbody></table>\n      <button class="jm-apply hr-green ev-btn" id="eduOk">OK</button>`),

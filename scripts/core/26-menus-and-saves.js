@@ -1914,10 +1914,14 @@
           state.friends = [];
           state.cars = [];
           state.social = {};
-          state.bankOpen = !1;
-          state.bankOpenedAt = null;
+          state.bankOpen = !1;
+          state.bankOpenedAt = null;
           state.bankTx = [];
-          state.bankAccts = [];
+          state.bankAcct = null;
+          state.bankEmail = null;
+          state.bank = null;
+          state.bankLock = null;
+          state.bankAccts = [];
           state.offshoreAccts = [];
           state.art = {
             skill: rint(0, 12),

@@ -59,8 +59,8 @@
   // ---------------------------------------------------------------- piloto
   /** env = { state, evWrap, ev, screen, ageBtn, setInterval, clearInterval, onTick(age), onEnd(reason, age), risk } */
   function autopilot(env) {
-    let steps = 0, stuck = 0, lastSig = "", quiet = 0;
-    const MAX = 9000, STUCK = 70;
+    let steps = 0, stuck = 0, lastSig = "", quiet = 0, lastClick = 0;
+    const MAX = 9000, STUCK = 70, settle = env.settleMs || 0;
     const timer = env.setInterval(() => {
       const s = env.state;
       if (env.aborted && env.aborted()) return end("stopped");
@@ -83,8 +83,13 @@
         return env.evWrap.classList.remove("open");
       }
       if (env.screen && env.screen.classList.contains("open")) return env.screen.classList.remove("open");
-      if (s.age >= TARGET) { if (++quiet >= 4) return end("ok"); return; }
+      // start-at-18 fix: let queued popups run and let delayed yearly events fire before pressing Age up again
+      if (typeof window !== "undefined" && Number(window.FL_POPUP_QUEUE_LEN) > 0) { quiet = 0; stuck = 0; return; }
+      const now = Date.now();
+      if (settle && now - lastClick < settle) { quiet = 0; stuck = 0; return; }
+      if (s.age >= TARGET) { if (++quiet >= 8) return end("ok"); return; }
       quiet = 0;
+      lastClick = now;
       env.ageBtn.click();
     }, env.interval || 90);
     function end(reason) { env.clearInterval(timer); env.onEnd && env.onEnd(reason, env.state.age); }
@@ -128,7 +133,9 @@
     try {
       if (state.stats) for (const k of Object.keys(state.stats)) state.stats[k] = 70;
       state.money = 1000;
-      state.cash = 0;
+      // Banking Plus: without a bank account the $1,000 lives in cash (state.cash).
+      if (typeof window.FL_BANK_PLUS === "undefined" || window.FL_BANK_PLUS.hasBank()) state.cash = 0;
+      if (state.start18) { state.start18.living = false; state.start18.done = true; state.start18.doneAge = state.age; }
       if (typeof renderStats === "function") renderStats();
       if (typeof renderAvatar === "function") renderAvatar();
       if (typeof saveLife === "function") saveLife();
@@ -137,7 +144,7 @@
 
   function begin() {
     // sin preguntas: la infancia se vive normal y automaticamente hasta los 18
-    state.start18 = { answers: [], risk: 0, lines: [] };
+    state.start18 = { answers: [], risk: 0, lines: [], living: true, done: false };
     let aborted = false;
     const onTick = (a) => {
       try {
@@ -149,6 +156,7 @@
     autopilot({
       state, evWrap, ev, screen, ageBtn: document.getElementById("ageBtn"), setInterval: window.setInterval.bind(window), clearInterval: window.clearInterval.bind(window),
       interval: 25,
+      settleMs: 800,
       risk: 0, aborted: () => aborted, onTick,
       onEnd: (reason, age) => {
         hideUi();

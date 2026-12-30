@@ -92,9 +92,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       const cashPct = Math.round((cashU() / nw) * 100);
       const altPct = Math.max(0, 100 - stocksPct - cashPct);
       html += sec("Current mix") +
-        row("wpsMix", E("1f4ca"), `Stocks ${clampN(stocksPct, 0, 100)}% · Cash ${clampN(cashPct, 0, 100)}% · Other ${clampN(altPct, 0, 100)}%`, `Target for ${STRATS[inv.strategy].n}: ${STRATS[inv.strategy].mix}`, false, " ") +
-        sec("How it works") +
-        row("wpsNote", E("1f4a1"), "Your profile scales every quarterly market move", "Aggressive multiplies swings by 1.6x. Conservative keeps them at 0.8x. Fund returns use the same profile.", false, " ");
+        row("wpsMix", E("1f4ca"), `Stocks ${clampN(stocksPct, 0, 100)}% · Cash ${clampN(cashPct, 0, 100)}% · Other ${clampN(altPct, 0, 100)}%`, `Target for ${STRATS[inv.strategy].n}: ${STRATS[inv.strategy].mix}`, false, " ");
       sList.innerHTML = html;
       STRAT_KEYS.forEach((k, i) => click("wps" + i, () => {
         inv.strategy = k;
@@ -245,8 +243,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       open_("Insider Network", back);
       const avg = Math.round(inv.insiders.reduce((n, p) => n + (Number(p.trust) || 0), 0) / Math.max(1, inv.insiders.length));
       sList.innerHTML = sec(`Your contacts · average trust ${avg}%`) +
-        inv.insiders.map((p, i) => row("wins" + i, E("1f464"), `${esc(p.name)} · ${esc(p.role)}`, `${p.tk} · ${esc(co(p.tk) ? co(p.tk).n : p.tk)} · trust ${Math.round(p.trust)}% · ${p.metAge === state.age ? "met this year" : "available"}`, false, CHEV_())).join("") +
-        sec("Why trust matters") + row("winsNote", E("1f4a1"), "Trust gives tips and board support", "High trust can leak news before it moves the stock and adds weight when you ask for a board seat or vote.", false, " ");
+        inv.insiders.map((p, i) => row("wins" + i, E("1f464"), `${esc(p.name)} · ${esc(p.role)}`, `${p.tk} · ${esc(co(p.tk) ? co(p.tk).n : p.tk)} · trust ${Math.round(p.trust)}% · ${p.metAge === state.age ? "met this year" : "available"}`, false, CHEV_())).join("");
       inv.insiders.forEach((p, i) => click("wins" + i, () => insiderCard(i, () => insidersScreen(back))));
       sList.scrollTop = 0;
     }
@@ -417,9 +414,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       sList.innerHTML = sec("Cycle") +
         row("weo0", E("1f310"), REGN[w.regime] || w.regime, `Inflation ${w.infl.toFixed(1)}% · Interest rate ${w.rate.toFixed(2)}% · Mood ${Math.round(w.mood)} · Quarter ${w.qy + 1}/4`, false, " ") +
         sec("Sector winners this quarter") + hot.map((x, i) => row("weh" + i, E("1f4c8"), SECN[x.sec] || x.sec, `${pct(x.ret)} average move`, false, " ")).join("") +
-        sec("Sector laggards this quarter") + cold.map((x, i) => row("wel" + i, E("1f4c9"), SECN[x.sec] || x.sec, `${pct(x.ret)} average move`, false, " ")).join("") +
-        sec("How cycles hit sectors") +
-        row("weoNote", E("1f4a1"), "Rates up: real estate, tech and utilities suffer", "Inflation hurts consumer and retail margins. Rate cuts lift real estate and tech. Politics and trade events move specific industries.", false, " ");
+        sec("Sector laggards this quarter") + cold.map((x, i) => row("wel" + i, E("1f4c9"), SECN[x.sec] || x.sec, `${pct(x.ret)} average move`, false, " ")).join("");
       if (w.mac && w.mac.length) {
         sList.innerHTML += sec("Recent economic events") + w.mac.slice(0, 6).map((m, i) => row("wem" + i, E("1f4f0"), esc(m.t), esc(m.l), false, " ")).join("");
       }

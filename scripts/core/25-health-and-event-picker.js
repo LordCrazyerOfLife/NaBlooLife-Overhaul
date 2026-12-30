@@ -2121,19 +2121,7 @@
         HL_RARITY = ["common", "rare", "very rare", "super rare"],
         HL_BADGE = [null, "ui-tableHeirloomRare", "ui-tableHeirloomVeryRare", "ui-tableHeirloomSuperRare"],
         hlImg = (e) => `heirloom/${e.replace(/[^A-Za-z0-9-]/g, "").toLowerCase()}.png`,
-        hlMoney = (e) => {
-          const v = e * (typeof fxRate === "function" ? fxRate() : 1);
-          return (
-            cur() +
-            (v >= 1e9
-              ? +(v / 1e9).toFixed(1) + "b"
-              : v >= 1e6
-                ? +(v / 1e6).toFixed(1) + "M"
-                : v >= 1e3
-                  ? +(v / 1e3).toFixed(1) + "k"
-                  : v)
-          );
-        };
+        hlMoney = (e) => (typeof usd === "function" ? usd(e) : `${cur()}${Math.round(Number(e) || 0)}`);
       function pickHeirloom() {
         const e = 100 * Math.random(),
           t = e < 72 ? 0 : e < 94 ? 1 : e < 99 ? 2 : 3,

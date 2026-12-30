@@ -71,7 +71,7 @@
   document.addEventListener("click", (e) => {
     const t = e.target;
     if (!t || !t.closest) return;
-    if (t.closest("#ageBtn")) { S.win = true; S.chainAt = 0; return; }
+    if (t.closest("#ageBtn")) { S.win = true; S.chainAt = 0; S.ageAt = Date.now(); return; }
     if (t.closest("#evWrap")) { S.chainAt = Date.now(); return; }
     S.win = false;
   }, true);
@@ -122,7 +122,10 @@
     if (!on()) return true;
     if (ev.dataset && ev.dataset.keep === "1") return true;
     const s = st();
-    const auto = S.cur !== undefined ? S.cur : isAuto();
+    // [fix] cards queued by the age-up keep counting as auto even if the player opens
+    // Assets, Occupation or another menu before they show, so the same events cannot repeat.
+    const recent = S.ageAt && Date.now() - S.ageAt < 20000 && !(S.chainAt && Date.now() - S.chainAt < 6000);
+    const auto = S.cur !== undefined ? S.cur : isAuto() || recent;
     if (!s || s.dead || !auto) return true;
     const info = cardInfo(ev);
     const qm = window.__FL_QUEUED_META;
@@ -147,6 +150,11 @@
     }
     const b = budget();
     if (!b) return true;
+    // Block exact duplicate auto cards within the same year.
+    if (info.btns.length > 1 && S.shown.some(([age, title]) => age === s.age && title === info.title) && !/^death$/i.test(info.title)) {
+      S.dropped.push([s.age, info.title]);
+      return false;
+    }
     const important = meta.level === "critical" || meta.level === "high" || meta.requiresInput || meta.timeSensitive;
     const essential = important || ESSENTIAL.test(info.title + " " + info.tag);
     // [Year Engine] an incompatible non-essential event does not show in the same year

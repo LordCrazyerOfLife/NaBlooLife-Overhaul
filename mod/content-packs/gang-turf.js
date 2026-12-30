@@ -397,7 +397,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       }
       if (!o) rows.push([T("Tip"), T("Found your own set to claim blocks.")]);
       ch.push([T("Back"), done]);
-      jCard({ tag: "Gang Turf", iconSrc: E(mine ? "1f3f4" : "1f5fa-fe0f"), title: nm || T("Empty block"), lead: mine ? T("This block is yours.") : prof && prof.last ? T("Lately:") + " " + prof.last : T("A block run by") + " " + (nm || "nobody") + ".", rows, choices: ch });
+      jCard({ tag: "Gang Turf", iconSrc: E(mine ? "1f3c1" : "1f5fa-fe0f"), title: nm || T("Empty block"), lead: mine ? T("This block is yours.") : prof && prof.last ? T("Lately:") + " " + prof.last : T("A block run by") + " " + (nm || "nobody") + ".", rows, choices: ch });
     }
 
     function takeBlock(c, z, nm, done) {

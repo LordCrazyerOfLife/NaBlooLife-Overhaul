@@ -1,0 +1,32 @@
+{
+  "sport": "tennis",
+  "name": "Tennis",
+  "sources": [
+    {"name": "ATP Tour official rankings (7 Dec 2026)", "url": "https://www.atptour.com/en/rankings/singles?dateWeek=2026-12-07"},
+    {"name": "WTA official players hub/rankings (Dec 2026)", "url": "https://www.wtatennis.com/players-hub"},
+    {"name": "WTA year-end rankings wrap (19 Nov 2026)", "url": "https://www.wtatennis.com/news/4610892"}
+  ],
+  "assets": {
+    "dir": "assets/sports/tennis/",
+    "logoBase": "assets/sports/tennis/tournaments/",
+    "placeholder": "emoji/1f3c6.png",
+    "photoPolicy": "No openly licensed player photos were downloaded. The game avatar is used for athletes. Tournament names and logo paths are kept in this config so they can be replaced with fictional ones."
+  },
+  "athletes": [
+    {"name": "Carlos Alcaraz", "country": "ESP", "position": "Singles", "rating": 93, "age": 23, "seedRank": 3},
+    {"name": "Jannik Sinner", "country": "ITA", "position": "Singles", "rating": 94, "age": 25, "seedRank": 2},
+    {"name": "Novak Djokovic", "country": "SRB", "position": "Singles", "rating": 89, "age": 39, "seedRank": 12},
+    {"name": "Aryna Sabalenka", "country": "BLR", "position": "Singles", "rating": 92, "age": 28, "seedRank": 3},
+    {"name": "Iga Swiatek", "country": "POL", "position": "Singles", "rating": 91, "age": 25, "seedRank": 9},
+    {"name": "Coco Gauff", "country": "USA", "position": "Singles", "rating": 90, "age": 22, "seedRank": 4}
+  ],
+  "tournaments": [
+    {"id": "ao", "name": "Australian Open", "surface": "hard", "tier": "Grand Slam", "rounds": 4, "basePrize": 18000, "logo": "ao.png"},
+    {"id": "rg", "name": "Roland Garros", "surface": "clay", "tier": "Grand Slam", "rounds": 4, "basePrize": 19000, "logo": "roland-garros.png"},
+    {"id": "wimbledon", "name": "Wimbledon", "surface": "grass", "tier": "Grand Slam", "rounds": 4, "basePrize": 20000, "logo": "wimbledon.png"},
+    {"id": "usopen", "name": "US Open", "surface": "hard", "tier": "Grand Slam", "rounds": 4, "basePrize": 19000, "logo": "us-open.png"},
+    {"id": "masters", "name": "ATP/WTA 1000", "surface": "hard", "tier": "Masters", "rounds": 3, "basePrize": 9000, "logo": "masters.png"},
+    {"id": "davis", "name": "Davis Cup", "surface": "hard", "tier": "Team", "rounds": 2, "basePrize": 6000, "logo": "davis-cup.png"},
+    {"id": "bjkc", "name": "Billie Jean King Cup", "surface": "hard", "tier": "Team", "rounds": 2, "basePrize": 6000, "logo": "bjkc.png"}
+  ]
+}

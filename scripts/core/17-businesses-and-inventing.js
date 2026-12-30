@@ -1179,7 +1179,7 @@
           !e.shop)
         )
           return (
-            (sList.innerHTML = `<div class="row" data-i="shop"><img src="freelife/apple/1f9ea.png" alt=""><div class="t"><b>Set Up a Workshop</b><span>${usd(o)} for a bench, tools, wire and chemicals. Every inventor needs one</span></div>${DOTS}</div><div class="row dis"><img src="freelife/apple/1f4dc.png" alt=""><div class="t"><b>How it works</b><span>Tinker on ideas whose time is coming, patent them before your rivals do, and earn royalties for years</span></div></div>`),
+            (sList.innerHTML = `<div class="row" data-i="shop"><img src="freelife/apple/1f9ea.png" alt=""><div class="t"><b>Set Up a Workshop</b><span>${usd(o)} for a bench, tools, wire and chemicals. Every inventor needs one</span></div>${DOTS}</div>`),
             (sList.querySelector("[data-i]").onclick = () => {
               if ((play("choice"), state.money < o))
                 return notice("Not enough money", `A workshop costs ${usd(o)}.`, null, !0);
