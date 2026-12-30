@@ -427,6 +427,27 @@
         "ar-frontgrip-stubby-olive",
         "ar-frontgrip-stubby-metal"
       ]
+    },
+    {
+      "file": "Glock switches.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "green",
+      "out": "guns/attachments/glock-switches",
+      "names": [
+        "glock-switch-crown-blue",
+        "glock-switch-skull-black",
+        "glock-switch-flame-orange",
+        "glock-switch-fox-red",
+        "glock-switch-heart-pink",
+        "glock-switch-dollar-green",
+        "glock-switch-butterfly-purple",
+        "glock-switch-star-orange",
+        "glock-switch-rose-red",
+        "glock-switch-spider-black",
+        "glock-switch-smiley-white",
+        "glock-switch-lightning-blue"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 /* [mod] Weapon Attachments for NaBlooLife.
  * Workbench in Activities: opens a weapon, shows only compatible attachments
- * for each anchor (mag, frontgrip, backgrip, stock, optic) and draws the assembled gun using
+ * for each anchor (mag, frontgrip, backgrip, switch, stock, optic) and draws the assembled gun using
  * unsorted/weapon-attachments.js + weapons-data.js (same anchors as weapons.json).
  * Does not modify arms.js. API: window.FL_WEAPON_ATTACH_GAME.open()
  */
@@ -18,13 +18,13 @@
     };
     if (!document.querySelector('script[data-wa="renderer"]')) {
       const a = document.createElement("script");
-      a.src = "weapon-attachments.js?v=3";
+      a.src = "weapon-attachments.js?v=4";
       a.dataset.wa = "renderer";
       document.head.append(a);
     }
     if (!document.querySelector('script[data-wa="data"]')) {
       const b = document.createElement("script");
-      b.src = "../weapons-data.js?v=3";
+      b.src = "../weapons-data.js?v=4";
       b.dataset.wa = "data";
       document.head.append(b);
     }
@@ -44,7 +44,7 @@
     if (document.getElementById("waGame")) return;
     const data = window.WEAPONS_DATA;
     const R = window.FL_WEAPON_ATTACH;
-    const KINDS = ["mag", "frontgrip", "backgrip", "stock", "optic"];
+    const KINDS = ["mag", "frontgrip", "backgrip", "switch", "stock", "optic"];
     const ov = document.createElement("div");
     ov.id = "waGame";
     ov.style.cssText = "position:fixed;inset:0;z-index:99999;background:#14151aee;color:#e8e9ee;display:flex;flex-direction:column;font:14px system-ui,Segoe UI,Arial,sans-serif";

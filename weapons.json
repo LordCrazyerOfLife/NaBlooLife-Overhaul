@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updated": "2026-12-29T20:14:33",
+ "updated": "2026-12-29T20:22:35",
  "notes": "weapons[wid].placements[attId] = {x, y, size:[w,h], scale} in weapon PNG pixels (top-left of the attachment). Each magazine/sight has its own separate placement. Magazines (all families and drums) are drawn BEHIND the weapon (layer back); sights stay in front. anchors is only the base used to build defaults. attachments[attId].anchor is normalized [0..1] in its PNG.",
  "families": {
   "ak": {
@@ -38,6 +38,9 @@
    "accepts": {
     "mag": [
      "glock9"
+    ],
+    "switch": [
+     "glock-switch"
     ],
     "stock": [],
     "optic": [
@@ -32722,11 +32725,18 @@
     "optic": [
      43,
      8
+    ],
+    "switch": [
+     34,
+     28
     ]
    },
    "accepts": {
     "mag": [
      "glock9"
+    ],
+    "switch": [
+     "glock-switch"
     ],
     "stock": [],
     "optic": [
@@ -33059,6 +33069,114 @@
       104
      ],
      "scale": 0.42
+    },
+    "glock-switch-crown-blue": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-skull-black": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-flame-orange": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-fox-red": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-heart-pink": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-dollar-green": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-butterfly-purple": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-star-orange": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-rose-red": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-spider-black": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-smiley-white": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-lightning-blue": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
     }
    }
   },
@@ -33082,11 +33200,18 @@
     "optic": [
      43,
      8
+    ],
+    "switch": [
+     34,
+     28
     ]
    },
    "accepts": {
     "mag": [
      "glock9"
+    ],
+    "switch": [
+     "glock-switch"
     ],
     "stock": [],
     "optic": [
@@ -33419,6 +33544,114 @@
       104
      ],
      "scale": 0.42
+    },
+    "glock-switch-crown-blue": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-skull-black": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-flame-orange": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-fox-red": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-heart-pink": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-dollar-green": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-butterfly-purple": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-star-orange": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-rose-red": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-spider-black": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-smiley-white": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-lightning-blue": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
     }
    }
   },
@@ -33442,11 +33675,18 @@
     "optic": [
      39,
      8
+    ],
+    "switch": [
+     31,
+     28
     ]
    },
    "accepts": {
     "mag": [
      "glock9"
+    ],
+    "switch": [
+     "glock-switch"
     ],
     "stock": [],
     "optic": [
@@ -33779,6 +34019,114 @@
       104
      ],
      "scale": 0.42
+    },
+    "glock-switch-crown-blue": {
+     "x": 16.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-skull-black": {
+     "x": 16.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-flame-orange": {
+     "x": 16.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-fox-red": {
+     "x": 16.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-heart-pink": {
+     "x": 16.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-dollar-green": {
+     "x": 16.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-butterfly-purple": {
+     "x": 16.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-star-orange": {
+     "x": 16.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-rose-red": {
+     "x": 16.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-spider-black": {
+     "x": 16.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-smiley-white": {
+     "x": 16.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-lightning-blue": {
+     "x": 16.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
     }
    }
   },
@@ -33802,11 +34150,18 @@
     "optic": [
      40,
      7
+    ],
+    "switch": [
+     32,
+     27
     ]
    },
    "accepts": {
     "mag": [
      "glock9"
+    ],
+    "switch": [
+     "glock-switch"
     ],
     "stock": [],
     "optic": [
@@ -34139,6 +34494,114 @@
       104
      ],
      "scale": 0.42
+    },
+    "glock-switch-crown-blue": {
+     "x": 17.5,
+     "y": 14.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-skull-black": {
+     "x": 17.5,
+     "y": 14.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-flame-orange": {
+     "x": 17.5,
+     "y": 14.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-fox-red": {
+     "x": 17.5,
+     "y": 14.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-heart-pink": {
+     "x": 17.5,
+     "y": 14.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-dollar-green": {
+     "x": 17.5,
+     "y": 14.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-butterfly-purple": {
+     "x": 17.5,
+     "y": 14.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-star-orange": {
+     "x": 17.5,
+     "y": 14.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-rose-red": {
+     "x": 17.5,
+     "y": 14.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-spider-black": {
+     "x": 17.5,
+     "y": 14.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-smiley-white": {
+     "x": 17.5,
+     "y": 14.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-lightning-blue": {
+     "x": 17.5,
+     "y": 14.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
     }
    }
   },
@@ -34162,11 +34625,18 @@
     "optic": [
      35,
      9
+    ],
+    "switch": [
+     28,
+     29
     ]
    },
    "accepts": {
     "mag": [
      "glock9"
+    ],
+    "switch": [
+     "glock-switch"
     ],
     "stock": [],
     "optic": [
@@ -34499,6 +34969,114 @@
       104
      ],
      "scale": 0.42
+    },
+    "glock-switch-crown-blue": {
+     "x": 13.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-skull-black": {
+     "x": 13.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-flame-orange": {
+     "x": 13.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-fox-red": {
+     "x": 13.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-heart-pink": {
+     "x": 13.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-dollar-green": {
+     "x": 13.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-butterfly-purple": {
+     "x": 13.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-star-orange": {
+     "x": 13.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-rose-red": {
+     "x": 13.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-spider-black": {
+     "x": 13.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-smiley-white": {
+     "x": 13.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-lightning-blue": {
+     "x": 13.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
     }
    }
   },
@@ -34522,11 +35100,18 @@
     "optic": [
      40,
      6
+    ],
+    "switch": [
+     32,
+     26
     ]
    },
    "accepts": {
     "mag": [
      "glock9"
+    ],
+    "switch": [
+     "glock-switch"
     ],
     "stock": [],
     "optic": [
@@ -34859,6 +35444,114 @@
       104
      ],
      "scale": 0.42
+    },
+    "glock-switch-crown-blue": {
+     "x": 17.5,
+     "y": 13.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-skull-black": {
+     "x": 17.5,
+     "y": 13.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-flame-orange": {
+     "x": 17.5,
+     "y": 13.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-fox-red": {
+     "x": 17.5,
+     "y": 13.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-heart-pink": {
+     "x": 17.5,
+     "y": 13.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-dollar-green": {
+     "x": 17.5,
+     "y": 13.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-butterfly-purple": {
+     "x": 17.5,
+     "y": 13.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-star-orange": {
+     "x": 17.5,
+     "y": 13.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-rose-red": {
+     "x": 17.5,
+     "y": 13.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-spider-black": {
+     "x": 17.5,
+     "y": 13.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-smiley-white": {
+     "x": 17.5,
+     "y": 13.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-lightning-blue": {
+     "x": 17.5,
+     "y": 13.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
     }
    }
   },
@@ -34882,11 +35575,18 @@
     "optic": [
      47,
      9
+    ],
+    "switch": [
+     37,
+     29
     ]
    },
    "accepts": {
     "mag": [
      "glock9"
+    ],
+    "switch": [
+     "glock-switch"
     ],
     "stock": [],
     "optic": [
@@ -35219,6 +35919,114 @@
       104
      ],
      "scale": 0.42
+    },
+    "glock-switch-crown-blue": {
+     "x": 22.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-skull-black": {
+     "x": 22.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-flame-orange": {
+     "x": 22.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-fox-red": {
+     "x": 22.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-heart-pink": {
+     "x": 22.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-dollar-green": {
+     "x": 22.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-butterfly-purple": {
+     "x": 22.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-star-orange": {
+     "x": 22.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-rose-red": {
+     "x": 22.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-spider-black": {
+     "x": 22.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-smiley-white": {
+     "x": 22.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-lightning-blue": {
+     "x": 22.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
     }
    }
   },
@@ -35242,11 +36050,18 @@
     "optic": [
      42,
      9
+    ],
+    "switch": [
+     33,
+     29
     ]
    },
    "accepts": {
     "mag": [
      "glock9"
+    ],
+    "switch": [
+     "glock-switch"
     ],
     "stock": [],
     "optic": [
@@ -35579,6 +36394,114 @@
       104
      ],
      "scale": 0.42
+    },
+    "glock-switch-crown-blue": {
+     "x": 18.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-skull-black": {
+     "x": 18.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-flame-orange": {
+     "x": 18.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-fox-red": {
+     "x": 18.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-heart-pink": {
+     "x": 18.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-dollar-green": {
+     "x": 18.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-butterfly-purple": {
+     "x": 18.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-star-orange": {
+     "x": 18.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-rose-red": {
+     "x": 18.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-spider-black": {
+     "x": 18.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-smiley-white": {
+     "x": 18.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-lightning-blue": {
+     "x": 18.5,
+     "y": 16.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
     }
    }
   },
@@ -35602,11 +36525,18 @@
     "optic": [
      43,
      8
+    ],
+    "switch": [
+     34,
+     28
     ]
    },
    "accepts": {
     "mag": [
      "glock9"
+    ],
+    "switch": [
+     "glock-switch"
     ],
     "stock": [],
     "optic": [
@@ -35939,6 +36869,114 @@
       104
      ],
      "scale": 0.42
+    },
+    "glock-switch-crown-blue": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-skull-black": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-flame-orange": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-fox-red": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-heart-pink": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-dollar-green": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-butterfly-purple": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-star-orange": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-rose-red": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-spider-black": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-smiley-white": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-lightning-blue": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
     }
    }
   },
@@ -35962,11 +37000,18 @@
     "optic": [
      43,
      8
+    ],
+    "switch": [
+     34,
+     28
     ]
    },
    "accepts": {
     "mag": [
      "glock9"
+    ],
+    "switch": [
+     "glock-switch"
     ],
     "stock": [],
     "optic": [
@@ -36299,6 +37344,114 @@
       104
      ],
      "scale": 0.42
+    },
+    "glock-switch-crown-blue": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-skull-black": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-flame-orange": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-fox-red": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-heart-pink": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-dollar-green": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-butterfly-purple": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-star-orange": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-rose-red": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-spider-black": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-smiley-white": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-lightning-blue": {
+     "x": 19.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
     }
    }
   },
@@ -36322,11 +37475,18 @@
     "optic": [
      36,
      8
+    ],
+    "switch": [
+     29,
+     28
     ]
    },
    "accepts": {
     "mag": [
      "glock9"
+    ],
+    "switch": [
+     "glock-switch"
     ],
     "stock": [],
     "optic": [
@@ -36659,6 +37819,114 @@
       104
      ],
      "scale": 0.42
+    },
+    "glock-switch-crown-blue": {
+     "x": 14.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-skull-black": {
+     "x": 14.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-flame-orange": {
+     "x": 14.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-fox-red": {
+     "x": 14.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-heart-pink": {
+     "x": 14.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-dollar-green": {
+     "x": 14.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-butterfly-purple": {
+     "x": 14.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-star-orange": {
+     "x": 14.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-rose-red": {
+     "x": 14.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-spider-black": {
+     "x": 14.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-smiley-white": {
+     "x": 14.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-lightning-blue": {
+     "x": 14.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
     }
    }
   },
@@ -36682,11 +37950,18 @@
     "optic": [
      40,
      8
+    ],
+    "switch": [
+     32,
+     28
     ]
    },
    "accepts": {
     "mag": [
      "glock9"
+    ],
+    "switch": [
+     "glock-switch"
     ],
     "stock": [],
     "optic": [
@@ -37019,6 +38294,114 @@
       104
      ],
      "scale": 0.42
+    },
+    "glock-switch-crown-blue": {
+     "x": 17.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-skull-black": {
+     "x": 17.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-flame-orange": {
+     "x": 17.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-fox-red": {
+     "x": 17.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-heart-pink": {
+     "x": 17.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-dollar-green": {
+     "x": 17.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-butterfly-purple": {
+     "x": 17.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-star-orange": {
+     "x": 17.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-rose-red": {
+     "x": 17.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-spider-black": {
+     "x": 17.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-smiley-white": {
+     "x": 17.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
+    },
+    "glock-switch-lightning-blue": {
+     "x": 17.5,
+     "y": 15.0,
+     "size": [
+      29,
+      26
+     ],
+     "scale": 0.16
     }
    }
   },
@@ -42245,6 +43628,234 @@
     0.0
    ],
    "scale": 0.24,
+   "layer": "front"
+  },
+  "glock-switch-crown-blue": {
+   "name": "Glock Switch Crown Blue",
+   "kind": "switch",
+   "types": [
+    "glock-switch"
+   ],
+   "family": "Glock switches",
+   "png": "guns/attachments/glock-switches/glock-switch-crown-blue.png",
+   "size": [
+    182,
+    164
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "scale": 0.16,
+   "layer": "front"
+  },
+  "glock-switch-skull-black": {
+   "name": "Glock Switch Skull Black",
+   "kind": "switch",
+   "types": [
+    "glock-switch"
+   ],
+   "family": "Glock switches",
+   "png": "guns/attachments/glock-switches/glock-switch-skull-black.png",
+   "size": [
+    181,
+    163
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "scale": 0.16,
+   "layer": "front"
+  },
+  "glock-switch-flame-orange": {
+   "name": "Glock Switch Flame Orange",
+   "kind": "switch",
+   "types": [
+    "glock-switch"
+   ],
+   "family": "Glock switches",
+   "png": "guns/attachments/glock-switches/glock-switch-flame-orange.png",
+   "size": [
+    182,
+    164
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "scale": 0.16,
+   "layer": "front"
+  },
+  "glock-switch-fox-red": {
+   "name": "Glock Switch Fox Red",
+   "kind": "switch",
+   "types": [
+    "glock-switch"
+   ],
+   "family": "Glock switches",
+   "png": "guns/attachments/glock-switches/glock-switch-fox-red.png",
+   "size": [
+    182,
+    164
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "scale": 0.16,
+   "layer": "front"
+  },
+  "glock-switch-heart-pink": {
+   "name": "Glock Switch Heart Pink",
+   "kind": "switch",
+   "types": [
+    "glock-switch"
+   ],
+   "family": "Glock switches",
+   "png": "guns/attachments/glock-switches/glock-switch-heart-pink.png",
+   "size": [
+    182,
+    164
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "scale": 0.16,
+   "layer": "front"
+  },
+  "glock-switch-dollar-green": {
+   "name": "Glock Switch Dollar Green",
+   "kind": "switch",
+   "types": [
+    "glock-switch"
+   ],
+   "family": "Glock switches",
+   "png": "guns/attachments/glock-switches/glock-switch-dollar-green.png",
+   "size": [
+    180,
+    162
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "scale": 0.16,
+   "layer": "front"
+  },
+  "glock-switch-butterfly-purple": {
+   "name": "Glock Switch Butterfly Purple",
+   "kind": "switch",
+   "types": [
+    "glock-switch"
+   ],
+   "family": "Glock switches",
+   "png": "guns/attachments/glock-switches/glock-switch-butterfly-purple.png",
+   "size": [
+    182,
+    164
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "scale": 0.16,
+   "layer": "front"
+  },
+  "glock-switch-star-orange": {
+   "name": "Glock Switch Star Orange",
+   "kind": "switch",
+   "types": [
+    "glock-switch"
+   ],
+   "family": "Glock switches",
+   "png": "guns/attachments/glock-switches/glock-switch-star-orange.png",
+   "size": [
+    182,
+    164
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "scale": 0.16,
+   "layer": "front"
+  },
+  "glock-switch-rose-red": {
+   "name": "Glock Switch Rose Red",
+   "kind": "switch",
+   "types": [
+    "glock-switch"
+   ],
+   "family": "Glock switches",
+   "png": "guns/attachments/glock-switches/glock-switch-rose-red.png",
+   "size": [
+    182,
+    164
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "scale": 0.16,
+   "layer": "front"
+  },
+  "glock-switch-spider-black": {
+   "name": "Glock Switch Spider Black",
+   "kind": "switch",
+   "types": [
+    "glock-switch"
+   ],
+   "family": "Glock switches",
+   "png": "guns/attachments/glock-switches/glock-switch-spider-black.png",
+   "size": [
+    181,
+    163
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "scale": 0.16,
+   "layer": "front"
+  },
+  "glock-switch-smiley-white": {
+   "name": "Glock Switch Smiley White",
+   "kind": "switch",
+   "types": [
+    "glock-switch"
+   ],
+   "family": "Glock switches",
+   "png": "guns/attachments/glock-switches/glock-switch-smiley-white.png",
+   "size": [
+    181,
+    163
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "scale": 0.16,
+   "layer": "front"
+  },
+  "glock-switch-lightning-blue": {
+   "name": "Glock Switch Lightning Blue",
+   "kind": "switch",
+   "types": [
+    "glock-switch"
+   ],
+   "family": "Glock switches",
+   "png": "guns/attachments/glock-switches/glock-switch-lightning-blue.png",
+   "size": [
+    182,
+    164
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "scale": 0.16,
    "layer": "front"
   }
  }

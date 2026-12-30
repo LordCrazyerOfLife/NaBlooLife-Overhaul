@@ -16,6 +16,7 @@ Game Dev research now changes real stats, games take years with a progress bar, 
 + CHANGE: Classic AR rifles with a fixed carry handle (CAR-15, Colt RO635, Diemaco C7, M16A2, M16A1 and XM16E1) no longer accept optics. Their placements and default layouts have no sight.
 + NEW: 12 new AK drum magazines from AK drums.webp: ribbed black, gunmetal, tan and windowed styles in compact, standard and large sizes. They are back-layer drum magazines with the shared AK placement and only work on AK rifles that accept drums; Saigas still exclude all drums.
 + NEW: 24 AR grip attachments from Backgrip AR.webp and front grip ar.webp: 12 pistol grips (classic, grooved, beavertail and stippled styles) and 12 foregrips (vertical, angled and stubby). They are optional front-layer attachments for AR-family rifles only; the workbench and anchor editor now list Front Grip and Back Grip slots, with no grip selected by default.
++ NEW: 12 Glock switches from Glock switches.webp: crown, skull, flame, fox, heart, dollar, butterfly, star, rose, spider, smiley and lightning plates. They are optional front-layer attachments for Glock-family pistols only; the workbench and anchor editor now list a Switch slot, with no switch selected by default.
 
 NaBlooLife · December 28, 2026 (Boxing fixes, new careers, crime, family, social, spy and banking)
 

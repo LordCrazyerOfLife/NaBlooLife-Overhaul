@@ -36,7 +36,7 @@ def load_real_names():
 FAMILIES = {
     "ak": {"label": "AK", "accepts": {"mag": ["ak762"], "stock": [], "optic": []}},
     "ar": {"label": "AR", "accepts": {"mag": ["ar556"], "backgrip": ["ar-backgrip"], "frontgrip": ["ar-frontgrip"], "stock": ["ar-tube"], "optic": ["picatinny"]}},
-    "glock": {"label": "Glocks", "accepts": {"mag": ["glock9"], "stock": [], "optic": ["glock-sight"]}},
+    "glock": {"label": "Glocks", "accepts": {"mag": ["glock9"], "switch": ["glock-switch"], "stock": [], "optic": ["glock-sight"]}},
     "pistols": {"label": "Pistolas", "accepts": {"mag": ["glock9"], "stock": [], "optic": []}},
 }
 
@@ -66,6 +66,7 @@ SCALE = {
     "glock-mags": 0.42,
     "glock-custom-mags": 0.42,
     "glock-sights": 0.28,
+    "glock-switches": 0.16,
     "optics": 0.35,
 }
 
@@ -178,6 +179,15 @@ def anchor_backgrip_ar(al):
     return [cx, mx + 2]
 
 
+def anchor_switch_glock(al, optic):
+    """Centro del selector en la parte trasera de la corredera Glock."""
+    H, W = al.shape
+    ox, oy = optic
+    cx = int(round(ox - 0.035 * W))
+    cy = int(round(oy + 20))
+    return [max(0, cx), max(0, cy)]
+
+
 def grip_bottom_anchor(al):
     """Ancla en el centro de la base de la empuñadura (para alinear el grip nuevo)."""
     H, W = al.shape
@@ -252,6 +262,8 @@ def attachment_kind_and_types(src_out, name):
     if src_out.endswith("glock-mags") or src_out.endswith("glock-custom-mags"):
         # Todos los cargadores van DETRAS del arma (el grip tapa la parte de arriba).
         return "mag", ["glock9"], "back"
+    if src_out.endswith("glock-switches"):
+        return "switch", ["glock-switch"], "front"
     if src_out.endswith("glock-sights"):
         return "optic", ["glock-sight"], "front"
     if src_out.endswith("optics"):
@@ -522,6 +534,16 @@ def build_placements(wid, w, attachments, prev, reset=False):
             ih = max(1, round(a["size"][1] * sc))
             out[aid] = {"x": float(tx), "y": float(ty), "size": [iw, ih], "scale": round(sc, 4)}
             continue
+        # Selector Glock: posicion fija desde el ancla de la corredera.
+        if kind == "switch":
+            sc = float(a["scale"])
+            iw = max(1, round(a["size"][0] * sc))
+            ih = max(1, round(a["size"][1] * sc))
+            wa = anchors.get("switch") or [0, 0]
+            x = wa[0] - a["anchor"][0] * iw
+            y = wa[1] - a["anchor"][1] * ih
+            out[aid] = {"x": round(x, 1), "y": round(y, 1), "size": [iw, ih], "scale": round(sc, 4)}
+            continue
         # Empunaduras AR (front grip / back grip): posicion fija desde el ancla del arma.
         if kind in ("backgrip", "frontgrip"):
             sc = float(a["scale"])
@@ -637,14 +659,17 @@ def main(reset=False):
                     ax, ay = grip_bottom_anchor(al)
                 elif kind == "frontgrip":
                     ax, ay = 0.5, 0.0
+                elif kind == "switch":
+                    ax, ay = 0.5, 0.5
                 elif kind == "mag" and "glock-mags" not in out and "glock-custom-mags" not in out:
                     ax, ay = mask_top_center(al)
                 else:
                     ax, ay = mask_bottom_center(al)
                 sheet = os.path.basename(out)
                 prev = old_a.get(name, {})
-                anchor = [round(ax, 4), round(ay, 4)] if kind in ("backgrip", "frontgrip") else prev.get("anchor", [round(ax, 4), round(ay, 4)])
-                scale = SCALE.get(sheet, 0.35) if kind in ("backgrip", "frontgrip") else prev.get("scale", SCALE.get(sheet, 0.35))
+                fixed = kind in ("backgrip", "frontgrip", "switch")
+                anchor = [round(ax, 4), round(ay, 4)] if fixed else prev.get("anchor", [round(ax, 4), round(ay, 4)])
+                scale = SCALE.get(sheet, 0.35) if fixed else prev.get("scale", SCALE.get(sheet, 0.35))
                 attachments[name] = {
                     "name": pretty(name),
                     "kind": kind,
@@ -684,6 +709,8 @@ def main(reset=False):
             if fam == "ar":
                 anchors["backgrip"] = anchor_backgrip_ar(al)
                 anchors["frontgrip"] = anchor_frontgrip_ar(al)
+            if fam == "glock":
+                anchors["switch"] = anchor_switch_glock(al, optic)
             if name in overrides:
                 for k, v in overrides[name].get("anchors", {}).items():
                     anchors[k] = v

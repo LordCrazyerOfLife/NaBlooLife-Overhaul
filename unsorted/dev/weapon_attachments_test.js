@@ -1,4 +1,4 @@
-// Focused check for weapon attachments: no optics on classic ARs, new AK drums and AR grips.
+// Focused check for weapon attachments: no optics on classic ARs, new AK drums, AR grips and Glock switches.
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
@@ -13,7 +13,7 @@ const data = ctx.window.WEAPONS_DATA;
 vm.runInNewContext(fs.readFileSync(path.join(uns, "weapon-attachments.js"), "utf8"), ctx);
 const R = ctx.window.FL_WEAPON_ATTACH;
 
-ok(Object.keys(data.weapons).length === 120 && Object.keys(data.attachments).length === 117, "120 weapons and 117 attachments after adding 12 drums and 24 AR grips");
+ok(Object.keys(data.weapons).length === 120 && Object.keys(data.attachments).length === 129, "120 weapons and 129 attachments after adding 12 drums, 24 AR grips and 12 Glock switches");
 ok(Object.keys(json.attachments).length === Object.keys(data.attachments).length && JSON.stringify(Object.keys(json.attachments)) === JSON.stringify(Object.keys(data.attachments)), "weapons-data.js matches weapons.json attachments");
 
 const noOptic = ["car-15", "colt-ro635", "diemaco-c7", "m16a2", "m16a1", "xm16e1"];
@@ -65,6 +65,27 @@ const gripDef = R.defaults("m4a1", data);
 const gripLayout = R.layout(data, "m4a1", { ...gripDef, backgrip: "ar-backgrip-classic-black", frontgrip: "ar-frontgrip-vertical-black" });
 ok(!gripDef.backgrip && !gripDef.frontgrip, "Grips are optional and not selected by default");
 ok(gripLayout && gripLayout.items.filter((it) => it.kind === "backgrip" || it.kind === "frontgrip").length === 2 && gripLayout.items.filter((it) => it.kind === "backgrip" || it.kind === "frontgrip").every((it) => it.layer === "front" && it.w > 0 && it.h > 0), "M4A1 layout draws selected backgrip and frontgrip in front layer");
+
+const switches = Object.keys(json.attachments).filter((a) => json.attachments[a].kind === "switch");
+ok(switches.length === 12, "Twelve Glock switches added from Glock switches.webp");
+ok(switches.every((a) => { const at = json.attachments[a]; return at.kind === "switch" && at.layer === "front" && at.types.includes("glock-switch") && at.png.indexOf("glock-switches/") >= 0 && fs.existsSync(path.join(uns, at.png)); }), "Glock switches are front-layer Glock parts with existing PNGs");
+const glockWeapons = Object.keys(json.weapons).filter((wid) => json.weapons[wid].family === "glock");
+ok(glockWeapons.length === 12, "12 Glock-family weapons");
+ok(glockWeapons.every((wid) => {
+  const w = json.weapons[wid];
+  return w.anchors.switch && switches.every((a) => R.compatible(data, wid, "switch").includes(a) && w.placements[a]);
+}), "Every Glock accepts and places all 12 switches");
+const nonGlockSwitches = Object.keys(json.weapons).filter((wid) => {
+  const w = json.weapons[wid];
+  if (w.family === "glock") return false;
+  return R.compatible(data, wid, "switch").length || w.anchors.switch || switches.some((a) => w.placements[a]);
+});
+ok(nonGlockSwitches.length === 0, "No non-Glock weapon accepts, anchors or places Glock switches");
+const switchDef = R.defaults("glock-17", data);
+const switchLayout = R.layout(data, "glock-17", { ...switchDef, switch: "glock-switch-skull-black" });
+const switchItems = switchLayout ? switchLayout.items.filter((it) => it.kind === "switch") : [];
+ok(!switchDef.switch, "Glock switches are optional and not selected by default");
+ok(switchItems.length === 1 && switchItems[0].layer === "front" && switchItems[0].w > 0 && switchItems[0].h > 0, "Glock-17 layout draws the selected switch in front layer");
 
 console.log(fails ? "WEAPON_ATTACHMENTS FAILS=" + fails : "WEAPON_ATTACHMENTS TODO OK");
 process.exit(fails ? 1 : 0);
