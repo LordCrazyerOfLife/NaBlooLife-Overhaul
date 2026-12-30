@@ -167,7 +167,8 @@
     // usar el primer attachment compatible de ese tipo.
     for (const kind of Object.keys(out)) {
       const comp = compatible(d, weaponId, kind);
-      if (comp.length && !comp.includes(out[kind])) out[kind] = comp[0];
+      if (!comp.length) delete out[kind];
+      else if (!comp.includes(out[kind])) out[kind] = comp[0];
     }
     return out;
   }

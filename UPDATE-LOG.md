@@ -13,6 +13,8 @@ Game Dev research now changes real stats, games take years with a progress bar, 
 + NEW: Stores & Gas now sells individual items from the new sprite art: 20 snacks, 40 drinks, 12 cigarette packs and 12 alcoholic drinks (plus vape and whiskey). Buy Snacks & Drinks opens a picker grouped into Snacks and Drinks; the adult card opens a picker for Cigarettes, Vapes and Alcohol with the existing age gate.
 + CHANGE: Every item has its own stat gains and penalties. The shelf and the purchase notice list the exact changes to Health, Happiness, Smarts and Looks; cigarettes and vapes raise nicotine, alcohol raises alcohol addiction. Buying updates money, stats, visits and clerk relationship and returns to the shelf.
 + NEW: Money amounts now use short suffixes: $1K, $1.5M, $2B, $3.4T and higher (Qa, Qi, Sx, ...) instead of long digit strings. Amounts under $1K keep cents and separators, and negative values and local currencies keep the sign and symbol.
++ CHANGE: Classic AR rifles with a fixed carry handle (CAR-15, Colt RO635, Diemaco C7, M16A2, M16A1 and XM16E1) no longer accept optics. Their placements and default layouts have no sight.
++ NEW: 12 new AK drum magazines from AK drums.webp: ribbed black, gunmetal, tan and windowed styles in compact, standard and large sizes. They are back-layer drum magazines with the shared AK placement and only work on AK rifles that accept drums; Saigas still exclude all drums.
 
 NaBlooLife · December 28, 2026 (Boxing fixes, new careers, crime, family, social, spy and banking)
 

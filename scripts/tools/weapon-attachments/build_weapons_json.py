@@ -53,6 +53,8 @@ FORZAR_NO_SEGURA = {
 MAG_EN_SPRITE = ["colt-ro635", "rock-river-lar-9", "ak-105"]
 # Armas con cargadores exclusivos (tipo de attachment propio).
 MAG_ACCEPTS_OVERRIDE = {"armalite-ar-10": ["ar10"]}
+# AR clasicas sin riel para miras (carry handle fijo).
+NO_OPTIC = {"car-15", "colt-ro635", "diemaco-c7", "m16a2", "m16a1", "xm16e1"}
 
 # Escalas base por grupo de attachment (se afinan a ojo en las vistas armadas).
 SCALE = {
@@ -376,6 +378,8 @@ def _old_default(a, anchors, kind, sc):
 # Plantilla canonica de cargadores AK: copia de los ajustes de zastava-m70
 # (anchor mag [99, 54]) para que todas las armas AK compartan el mismo encaje.
 AK_MAG_TEMPLATE_ANCHOR = [99, 54]
+AK_DRUM_SCALE = 0.50
+AK_DRUM_OFFSET_Y = -25
 AK_MAG_TEMPLATE = {
     "ak-mag-20-steel": (85.5, 34.0),
     "ak-mag-30-steel": (81.5, 31.0),
@@ -495,6 +499,16 @@ def build_placements(wid, w, attachments, prev, reset=False):
             ih = max(1, round(a["size"][1] * sc))
             out[aid] = {"x": round(x, 1), "y": round(y, 1), "size": [iw, ih], "scale": round(sc, 4)}
             continue
+        # AK drums nuevos (AK drums.webp): misma boca que los drums existentes.
+        if w.get("family") == "ak" and str(aid).startswith("ak-drum-"):
+            sc = AK_DRUM_SCALE
+            iw = max(1, round(a["size"][0] * sc))
+            ih = max(1, round(a["size"][1] * sc))
+            wa = anchors.get("mag") or [0, 0]
+            x = wa[0] - float(a["anchor"][0]) * iw
+            y = wa[1] + AK_DRUM_OFFSET_Y
+            out[aid] = {"x": round(x, 1), "y": round(y, 1), "size": [iw, ih], "scale": round(sc, 4)}
+            continue
         # Cargadores: decidir si el bloque previo fue ajuste manual o default viejo.
         hand = False
         if has_pe and not reset:
@@ -591,6 +605,8 @@ def main(reset=False):
                 optic = anchor_optic_pistol(al)
             stock = anchor_stock(al)
             accepts = {k: list(v) for k, v in FAMILIES[fam]["accepts"].items()}
+            if name in NO_OPTIC:
+                accepts["optic"] = []
             motivo_parts = []
             if name in MAG_EN_SPRITE:
                 motivo_parts.append("cargador ya dibujado en el sprite base")

@@ -18,13 +18,13 @@
     };
     if (!document.querySelector('script[data-wa="renderer"]')) {
       const a = document.createElement("script");
-      a.src = "weapon-attachments.js";
+      a.src = "weapon-attachments.js?v=2";
       a.dataset.wa = "renderer";
       document.head.append(a);
     }
     if (!document.querySelector('script[data-wa="data"]')) {
       const b = document.createElement("script");
-      b.src = "../weapons-data.js";
+      b.src = "../weapons-data.js?v=2";
       b.dataset.wa = "data";
       document.head.append(b);
     }

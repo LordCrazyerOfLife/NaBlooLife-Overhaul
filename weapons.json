@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updated": "2026-12-29T14:43:57",
+ "updated": "2026-12-29T19:58:22",
  "notes": "weapons[wid].placements[attId] = {x, y, size:[w,h], scale} in weapon PNG pixels (top-left of the attachment). Each magazine/sight has its own separate placement. Magazines (all families and drums) are drawn BEHIND the weapon (layer back); sights stay in front. anchors is only the base used to build defaults. attachments[attId].anchor is normalized [0..1] in its PNG.",
  "families": {
   "ak": {
@@ -190,6 +190,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 78.3,
+     "y": 35,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 78.5,
+     "y": 35,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 78.3,
+     "y": 35,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 78.3,
+     "y": 35,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 73.7,
+     "y": 35,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 73.7,
+     "y": 35,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 73.7,
+     "y": 35,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 73.5,
+     "y": 35,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 69.5,
+     "y": 35,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 69.5,
+     "y": 35,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 69.8,
+     "y": 35,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 70.0,
+     "y": 35,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -332,6 +440,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 74.3,
+     "y": 35,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 74.5,
+     "y": 35,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 74.3,
+     "y": 35,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 74.3,
+     "y": 35,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 69.7,
+     "y": 35,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 69.7,
+     "y": 35,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 69.7,
+     "y": 35,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 69.5,
+     "y": 35,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 65.5,
+     "y": 35,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 65.5,
+     "y": 35,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 65.8,
+     "y": 35,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 66.0,
+     "y": 35,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -474,6 +690,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 73.3,
+     "y": 36,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 73.5,
+     "y": 36,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 73.3,
+     "y": 36,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 73.3,
+     "y": 36,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 68.7,
+     "y": 36,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 68.7,
+     "y": 36,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 68.7,
+     "y": 36,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 68.5,
+     "y": 36,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 64.5,
+     "y": 36,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 64.5,
+     "y": 36,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 64.8,
+     "y": 36,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 65.0,
+     "y": 36,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -647,6 +971,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 76.3,
+     "y": 38,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 76.5,
+     "y": 38,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 76.3,
+     "y": 38,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 76.3,
+     "y": 38,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 71.7,
+     "y": 38,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 71.7,
+     "y": 38,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 71.7,
+     "y": 38,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 71.5,
+     "y": 38,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 67.5,
+     "y": 38,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 67.5,
+     "y": 38,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 67.8,
+     "y": 38,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 68.0,
+     "y": 38,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -789,6 +1221,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 78.3,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 78.5,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 78.3,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 78.3,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 73.7,
+     "y": 34,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 73.7,
+     "y": 34,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 73.7,
+     "y": 34,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 73.5,
+     "y": 34,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 69.5,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 69.5,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 69.8,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 70.0,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -931,6 +1471,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 78.3,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 78.5,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 78.3,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 78.3,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 73.7,
+     "y": 34,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 73.7,
+     "y": 34,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 73.7,
+     "y": 34,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 73.5,
+     "y": 34,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 69.5,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 69.5,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 69.8,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 70.0,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -1073,6 +1721,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 81.3,
+     "y": 38,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 81.5,
+     "y": 38,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 81.3,
+     "y": 38,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 81.3,
+     "y": 38,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 76.7,
+     "y": 38,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 76.7,
+     "y": 38,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 76.7,
+     "y": 38,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 76.5,
+     "y": 38,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 72.5,
+     "y": 38,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 72.5,
+     "y": 38,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 72.8,
+     "y": 38,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 73.0,
+     "y": 38,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -1215,6 +1971,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 81.3,
+     "y": 37,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 81.5,
+     "y": 37,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 81.3,
+     "y": 37,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 81.3,
+     "y": 37,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 76.7,
+     "y": 37,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 76.7,
+     "y": 37,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 76.7,
+     "y": 37,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 76.5,
+     "y": 37,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 72.5,
+     "y": 37,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 72.5,
+     "y": 37,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 72.8,
+     "y": 37,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 73.0,
+     "y": 37,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -1251,8 +2115,20 @@
    "motivo": "",
    "exclude": [
     "ak-drum-bakelite",
+    "ak-drum-gunmetal-compact",
+    "ak-drum-gunmetal-large",
+    "ak-drum-gunmetal-standard",
     "ak-drum-polymer",
-    "ak-drum-steel"
+    "ak-drum-ribbed-black-compact",
+    "ak-drum-ribbed-black-large",
+    "ak-drum-ribbed-black-standard",
+    "ak-drum-steel",
+    "ak-drum-tan-compact",
+    "ak-drum-tan-large",
+    "ak-drum-tan-standard",
+    "ak-drum-windowed-compact",
+    "ak-drum-windowed-large",
+    "ak-drum-windowed-standard"
    ],
    "placements": {
     "ak-mag-20-steel": {
@@ -1477,6 +2353,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 91.3,
+     "y": 62,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 91.5,
+     "y": 62,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 91.3,
+     "y": 62,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 91.3,
+     "y": 62,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 86.7,
+     "y": 62,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 86.7,
+     "y": 62,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 86.7,
+     "y": 62,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 86.5,
+     "y": 62,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 82.5,
+     "y": 62,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 82.5,
+     "y": 62,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 82.8,
+     "y": 62,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 83.0,
+     "y": 62,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -1619,6 +2603,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 91.3,
+     "y": 56,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 91.5,
+     "y": 56,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 91.3,
+     "y": 56,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 91.3,
+     "y": 56,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 86.7,
+     "y": 56,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 86.7,
+     "y": 56,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 86.7,
+     "y": 56,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 86.5,
+     "y": 56,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 82.5,
+     "y": 56,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 82.5,
+     "y": 56,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 82.8,
+     "y": 56,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 83.0,
+     "y": 56,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -1761,6 +2853,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 68.3,
+     "y": 27,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 68.5,
+     "y": 27,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 68.3,
+     "y": 27,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 68.3,
+     "y": 27,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 63.7,
+     "y": 27,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 63.7,
+     "y": 27,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 63.7,
+     "y": 27,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 63.5,
+     "y": 27,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 59.5,
+     "y": 27,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 59.5,
+     "y": 27,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 59.8,
+     "y": 27,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 60.0,
+     "y": 27,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -1903,6 +3103,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 67.3,
+     "y": 27,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 67.5,
+     "y": 27,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 67.3,
+     "y": 27,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 67.3,
+     "y": 27,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 62.7,
+     "y": 27,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 62.7,
+     "y": 27,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 62.7,
+     "y": 27,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 62.5,
+     "y": 27,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 58.5,
+     "y": 27,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 58.5,
+     "y": 27,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 58.8,
+     "y": 27,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 59.0,
+     "y": 27,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -2045,6 +3353,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 65.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 65.5,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 65.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 65.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 60.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 60.7,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 60.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 60.5,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 56.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 56.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 56.8,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 57.0,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -2187,6 +3603,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 64.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 64.5,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 64.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 64.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 59.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 59.7,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 59.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 59.5,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 55.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 55.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 55.8,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 56.0,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -2329,6 +3853,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 64.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 64.5,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 64.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 64.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 59.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 59.7,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 59.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 59.5,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 55.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 55.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 55.8,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 56.0,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -2471,6 +4103,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 65.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 65.5,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 65.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 65.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 60.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 60.7,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 60.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 60.5,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 56.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 56.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 56.8,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 57.0,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -2613,6 +4353,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 64.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 64.5,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 64.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 64.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 59.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 59.7,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 59.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 59.5,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 55.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 55.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 55.8,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 56.0,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -2755,6 +4603,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 69.3,
+     "y": 35,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 69.5,
+     "y": 35,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 69.3,
+     "y": 35,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 69.3,
+     "y": 35,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 64.7,
+     "y": 35,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 64.7,
+     "y": 35,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 64.7,
+     "y": 35,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 64.5,
+     "y": 35,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 60.5,
+     "y": 35,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 60.5,
+     "y": 35,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 60.8,
+     "y": 35,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 61.0,
+     "y": 35,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -2897,6 +4853,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 59.3,
+     "y": 22,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 59.5,
+     "y": 22,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 59.3,
+     "y": 22,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 59.3,
+     "y": 22,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 54.7,
+     "y": 22,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 54.7,
+     "y": 22,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 54.7,
+     "y": 22,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 54.5,
+     "y": 22,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 50.5,
+     "y": 22,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 50.5,
+     "y": 22,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 50.8,
+     "y": 22,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 51.0,
+     "y": 22,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -3039,6 +5103,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 59.3,
+     "y": 22,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 59.5,
+     "y": 22,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 59.3,
+     "y": 22,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 59.3,
+     "y": 22,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 54.7,
+     "y": 22,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 54.7,
+     "y": 22,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 54.7,
+     "y": 22,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 54.5,
+     "y": 22,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 50.5,
+     "y": 22,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 50.5,
+     "y": 22,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 50.8,
+     "y": 22,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 51.0,
+     "y": 22,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -3181,6 +5353,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 70.3,
+     "y": 29,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 70.5,
+     "y": 29,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 70.3,
+     "y": 29,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 70.3,
+     "y": 29,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 65.7,
+     "y": 29,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 65.7,
+     "y": 29,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 65.7,
+     "y": 29,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 65.5,
+     "y": 29,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 61.5,
+     "y": 29,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 61.5,
+     "y": 29,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 61.8,
+     "y": 29,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 62.0,
+     "y": 29,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -3323,6 +5603,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 65.3,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 65.5,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 65.3,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 65.3,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 60.7,
+     "y": 28,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 60.7,
+     "y": 28,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 60.7,
+     "y": 28,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 60.5,
+     "y": 28,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 56.5,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 56.5,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 56.8,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 57.0,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -3465,6 +5853,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 66.3,
+     "y": 31,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 66.5,
+     "y": 31,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 66.3,
+     "y": 31,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 66.3,
+     "y": 31,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 61.7,
+     "y": 31,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 61.7,
+     "y": 31,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 61.7,
+     "y": 31,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 61.5,
+     "y": 31,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 57.5,
+     "y": 31,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 57.5,
+     "y": 31,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 57.8,
+     "y": 31,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 58.0,
+     "y": 31,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -3607,6 +6103,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 68.3,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 68.5,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 68.3,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 68.3,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 63.7,
+     "y": 34,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 63.7,
+     "y": 34,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 63.7,
+     "y": 34,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 63.5,
+     "y": 34,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 59.5,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 59.5,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 59.8,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 60.0,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -3749,6 +6353,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 69.3,
+     "y": 54,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 69.5,
+     "y": 54,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 69.3,
+     "y": 54,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 69.3,
+     "y": 54,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 64.7,
+     "y": 54,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 64.7,
+     "y": 54,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 64.7,
+     "y": 54,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 64.5,
+     "y": 54,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 60.5,
+     "y": 54,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 60.5,
+     "y": 54,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 60.8,
+     "y": 54,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 61.0,
+     "y": 54,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -3891,6 +6603,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 69.3,
+     "y": 49,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 69.5,
+     "y": 49,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 69.3,
+     "y": 49,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 69.3,
+     "y": 49,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 64.7,
+     "y": 49,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 64.7,
+     "y": 49,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 64.7,
+     "y": 49,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 64.5,
+     "y": 49,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 60.5,
+     "y": 49,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 60.5,
+     "y": 49,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 60.8,
+     "y": 49,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 61.0,
+     "y": 49,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -4033,6 +6853,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 63.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 63.5,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 63.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 63.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 58.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 58.7,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 58.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 58.5,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 54.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 54.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 54.8,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 55.0,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -4175,6 +7103,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 67.3,
+     "y": 31,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 67.5,
+     "y": 31,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 67.3,
+     "y": 31,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 67.3,
+     "y": 31,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 62.7,
+     "y": 31,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 62.7,
+     "y": 31,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 62.7,
+     "y": 31,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 62.5,
+     "y": 31,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 58.5,
+     "y": 31,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 58.5,
+     "y": 31,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 58.8,
+     "y": 31,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 59.0,
+     "y": 31,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -4317,6 +7353,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 76.3,
+     "y": 42,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 76.5,
+     "y": 42,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 76.3,
+     "y": 42,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 76.3,
+     "y": 42,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 71.7,
+     "y": 42,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 71.7,
+     "y": 42,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 71.7,
+     "y": 42,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 71.5,
+     "y": 42,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 67.5,
+     "y": 42,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 67.5,
+     "y": 42,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 67.8,
+     "y": 42,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 68.0,
+     "y": 42,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -4459,6 +7603,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 65.3,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 65.5,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 65.3,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 65.3,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 60.7,
+     "y": 28,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 60.7,
+     "y": 28,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 60.7,
+     "y": 28,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 60.5,
+     "y": 28,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 56.5,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 56.5,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 56.8,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 57.0,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -4601,6 +7853,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 61.3,
+     "y": 25,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 61.5,
+     "y": 25,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 61.3,
+     "y": 25,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 61.3,
+     "y": 25,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 56.7,
+     "y": 25,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 56.7,
+     "y": 25,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 56.7,
+     "y": 25,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 56.5,
+     "y": 25,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 52.5,
+     "y": 25,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 52.5,
+     "y": 25,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 52.8,
+     "y": 25,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 53.0,
+     "y": 25,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -4743,6 +8103,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 65.3,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 65.5,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 65.3,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 65.3,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 60.7,
+     "y": 28,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 60.7,
+     "y": 28,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 60.7,
+     "y": 28,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 60.5,
+     "y": 28,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 56.5,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 56.5,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 56.8,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 57.0,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -4885,6 +8353,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 67.3,
+     "y": 29,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 67.5,
+     "y": 29,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 67.3,
+     "y": 29,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 67.3,
+     "y": 29,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 62.7,
+     "y": 29,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 62.7,
+     "y": 29,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 62.7,
+     "y": 29,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 62.5,
+     "y": 29,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 58.5,
+     "y": 29,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 58.5,
+     "y": 29,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 58.8,
+     "y": 29,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 59.0,
+     "y": 29,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -5027,6 +8603,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 65.3,
+     "y": 30,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 65.5,
+     "y": 30,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 65.3,
+     "y": 30,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 65.3,
+     "y": 30,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 60.7,
+     "y": 30,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 60.7,
+     "y": 30,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 60.7,
+     "y": 30,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 60.5,
+     "y": 30,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 56.5,
+     "y": 30,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 56.5,
+     "y": 30,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 56.8,
+     "y": 30,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 57.0,
+     "y": 30,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -5169,6 +8853,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 63.3,
+     "y": 27,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 63.5,
+     "y": 27,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 63.3,
+     "y": 27,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 63.3,
+     "y": 27,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 58.7,
+     "y": 27,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 58.7,
+     "y": 27,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 58.7,
+     "y": 27,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 58.5,
+     "y": 27,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 54.5,
+     "y": 27,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 54.5,
+     "y": 27,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 54.8,
+     "y": 27,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 55.0,
+     "y": 27,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -5311,6 +9103,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 65.3,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 65.5,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 65.3,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 65.3,
+     "y": 28,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 60.7,
+     "y": 28,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 60.7,
+     "y": 28,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 60.7,
+     "y": 28,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 60.5,
+     "y": 28,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 56.5,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 56.5,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 56.8,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 57.0,
+     "y": 28,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -5453,6 +9353,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 65.3,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 65.5,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 65.3,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 65.3,
+     "y": 34,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 60.7,
+     "y": 34,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 60.7,
+     "y": 34,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 60.7,
+     "y": 34,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 60.5,
+     "y": 34,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 56.5,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 56.5,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 56.8,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 57.0,
+     "y": 34,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -5489,8 +9497,20 @@
    "motivo": "anclaje de mag: cargador de AK en escopeta, encaje dudoso",
    "exclude": [
     "ak-drum-bakelite",
+    "ak-drum-gunmetal-compact",
+    "ak-drum-gunmetal-large",
+    "ak-drum-gunmetal-standard",
     "ak-drum-polymer",
-    "ak-drum-steel"
+    "ak-drum-ribbed-black-compact",
+    "ak-drum-ribbed-black-large",
+    "ak-drum-ribbed-black-standard",
+    "ak-drum-steel",
+    "ak-drum-tan-compact",
+    "ak-drum-tan-large",
+    "ak-drum-tan-standard",
+    "ak-drum-windowed-compact",
+    "ak-drum-windowed-large",
+    "ak-drum-windowed-standard"
    ],
    "placements": {
     "ak-mag-20-steel": {
@@ -5715,6 +9735,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 58.3,
+     "y": 36,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 58.5,
+     "y": 36,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 58.3,
+     "y": 36,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 58.3,
+     "y": 36,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 53.7,
+     "y": 36,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 53.7,
+     "y": 36,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 53.7,
+     "y": 36,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 53.5,
+     "y": 36,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 49.5,
+     "y": 36,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 49.5,
+     "y": 36,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 49.8,
+     "y": 36,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 50.0,
+     "y": 36,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -5857,6 +9985,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 63.3,
+     "y": 72,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 63.5,
+     "y": 72,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 63.3,
+     "y": 72,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 63.3,
+     "y": 72,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 58.7,
+     "y": 72,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 58.7,
+     "y": 72,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 58.7,
+     "y": 72,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 58.5,
+     "y": 72,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 54.5,
+     "y": 72,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 54.5,
+     "y": 72,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 54.8,
+     "y": 72,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 55.0,
+     "y": 72,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -5999,6 +10235,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 62.3,
+     "y": 24,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 62.5,
+     "y": 24,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 62.3,
+     "y": 24,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 62.3,
+     "y": 24,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 57.7,
+     "y": 24,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 57.7,
+     "y": 24,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 57.7,
+     "y": 24,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 57.5,
+     "y": 24,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 53.5,
+     "y": 24,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 53.5,
+     "y": 24,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 53.8,
+     "y": 24,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 54.0,
+     "y": 24,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -6141,6 +10485,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 67.3,
+     "y": 31,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 67.5,
+     "y": 31,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 67.3,
+     "y": 31,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 67.3,
+     "y": 31,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 62.7,
+     "y": 31,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 62.7,
+     "y": 31,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 62.7,
+     "y": 31,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 62.5,
+     "y": 31,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 58.5,
+     "y": 31,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 58.5,
+     "y": 31,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 58.8,
+     "y": 31,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 59.0,
+     "y": 31,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -6177,8 +10629,20 @@
    "motivo": "",
    "exclude": [
     "ak-drum-bakelite",
+    "ak-drum-gunmetal-compact",
+    "ak-drum-gunmetal-large",
+    "ak-drum-gunmetal-standard",
     "ak-drum-polymer",
-    "ak-drum-steel"
+    "ak-drum-ribbed-black-compact",
+    "ak-drum-ribbed-black-large",
+    "ak-drum-ribbed-black-standard",
+    "ak-drum-steel",
+    "ak-drum-tan-compact",
+    "ak-drum-tan-large",
+    "ak-drum-tan-standard",
+    "ak-drum-windowed-compact",
+    "ak-drum-windowed-large",
+    "ak-drum-windowed-standard"
    ],
    "placements": {
     "ak-mag-20-steel": {
@@ -6403,6 +10867,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 63.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 63.5,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 63.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 63.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 58.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 58.7,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 58.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 58.5,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 54.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 54.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 54.8,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 55.0,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -6545,6 +11117,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 66.3,
+     "y": 29,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 66.5,
+     "y": 29,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 66.3,
+     "y": 29,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 66.3,
+     "y": 29,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 61.7,
+     "y": 29,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 61.7,
+     "y": 29,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 61.7,
+     "y": 29,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 61.5,
+     "y": 29,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 57.5,
+     "y": 29,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 57.5,
+     "y": 29,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 57.8,
+     "y": 29,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 58.0,
+     "y": 29,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -6687,6 +11367,114 @@
       80
      ],
      "scale": 0.34
+    },
+    "ak-drum-ribbed-black-compact": {
+     "x": 64.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-compact": {
+     "x": 64.5,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-compact": {
+     "x": 64.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-compact": {
+     "x": 64.3,
+     "y": 26,
+     "size": [
+      65,
+      118
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-standard": {
+     "x": 59.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-standard": {
+     "x": 59.7,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-standard": {
+     "x": 59.7,
+     "y": 26,
+     "size": [
+      74,
+      127
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-standard": {
+     "x": 59.5,
+     "y": 26,
+     "size": [
+      74,
+      126
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-ribbed-black-large": {
+     "x": 55.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-gunmetal-large": {
+     "x": 55.5,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-tan-large": {
+     "x": 55.8,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
+    },
+    "ak-drum-windowed-large": {
+     "x": 56.0,
+     "y": 26,
+     "size": [
+      82,
+      136
+     ],
+     "scale": 0.5
     }
    }
   },
@@ -6719,9 +11507,7 @@
     "stock": [
      "ar-tube"
     ],
-    "optic": [
-     "picatinny"
-    ]
+    "optic": []
    },
    "segura": true,
    "motivo": "",
@@ -6833,87 +11619,6 @@
       112
      ],
      "scale": 0.45
-    },
-    "red-dot-mini": {
-     "x": 84.0,
-     "y": -12.0,
-     "size": [
-      49,
-      41
-     ],
-     "scale": 0.32
-    },
-    "acog-4x": {
-     "x": 75.0,
-     "y": -16.0,
-     "size": [
-      54,
-      44
-     ],
-     "scale": 0.26
-    },
-    "acog-4x-rail": {
-     "x": 71.0,
-     "y": -14.0,
-     "size": [
-      72,
-      46
-     ],
-     "scale": 0.25
-    },
-    "holo-512": {
-     "x": 85.0,
-     "y": -12.0,
-     "size": [
-      53,
-      39
-     ],
-     "scale": 0.22
-    },
-    "holo-xps": {
-     "x": 75.0,
-     "y": -9.0,
-     "size": [
-      50,
-      39
-     ],
-     "scale": 0.22
-    },
-    "acog-4x-dmr": {
-     "x": 63.0,
-     "y": -11.0,
-     "size": [
-      72,
-      40
-     ],
-     "scale": 0.25
-    },
-    "lpvo-1-6x": {
-     "x": 54.0,
-     "y": -9.0,
-     "size": [
-      105,
-      38
-     ],
-     "scale": 0.35
-    },
-    "scope-3-9x40": {
-     "x": 60.0,
-     "y": -3.0,
-     "size": [
-      112,
-      34
-     ],
-     "scale": 0.35
-    },
-    "scope-6-24x50": {
-     "x": 63.0,
-     "y": -8.0,
-     "size": [
-      114,
-      35
-     ],
-     "scale": 0.35
     }
    }
   },
@@ -6946,9 +11651,7 @@
     "stock": [
      "ar-tube"
     ],
-    "optic": [
-     "picatinny"
-    ]
+    "optic": []
    },
    "segura": true,
    "motivo": "",
@@ -7060,87 +11763,6 @@
       112
      ],
      "scale": 0.45
-    },
-    "red-dot-mini": {
-     "x": 84.0,
-     "y": -12.0,
-     "size": [
-      49,
-      41
-     ],
-     "scale": 0.32
-    },
-    "acog-4x": {
-     "x": 75.0,
-     "y": -16.0,
-     "size": [
-      54,
-      44
-     ],
-     "scale": 0.26
-    },
-    "acog-4x-rail": {
-     "x": 71.0,
-     "y": -14.0,
-     "size": [
-      72,
-      46
-     ],
-     "scale": 0.25
-    },
-    "holo-512": {
-     "x": 85.0,
-     "y": -12.0,
-     "size": [
-      53,
-      39
-     ],
-     "scale": 0.22
-    },
-    "holo-xps": {
-     "x": 75.0,
-     "y": -9.0,
-     "size": [
-      50,
-      39
-     ],
-     "scale": 0.22
-    },
-    "acog-4x-dmr": {
-     "x": 63.0,
-     "y": -11.0,
-     "size": [
-      72,
-      40
-     ],
-     "scale": 0.25
-    },
-    "lpvo-1-6x": {
-     "x": 54.0,
-     "y": -9.0,
-     "size": [
-      105,
-      38
-     ],
-     "scale": 0.35
-    },
-    "scope-3-9x40": {
-     "x": 60.0,
-     "y": -3.0,
-     "size": [
-      112,
-      34
-     ],
-     "scale": 0.35
-    },
-    "scope-6-24x50": {
-     "x": 63.0,
-     "y": -8.0,
-     "size": [
-      114,
-      35
-     ],
-     "scale": 0.35
     }
    }
   },
@@ -7400,9 +12022,7 @@
     "stock": [
      "ar-tube"
     ],
-    "optic": [
-     "picatinny"
-    ]
+    "optic": []
    },
    "segura": true,
    "motivo": "",
@@ -7514,87 +12134,6 @@
       112
      ],
      "scale": 0.45
-    },
-    "red-dot-mini": {
-     "x": 84.0,
-     "y": -12.0,
-     "size": [
-      49,
-      41
-     ],
-     "scale": 0.32
-    },
-    "acog-4x": {
-     "x": 75.0,
-     "y": -16.0,
-     "size": [
-      54,
-      44
-     ],
-     "scale": 0.26
-    },
-    "acog-4x-rail": {
-     "x": 71.0,
-     "y": -14.0,
-     "size": [
-      72,
-      46
-     ],
-     "scale": 0.25
-    },
-    "holo-512": {
-     "x": 85.0,
-     "y": -12.0,
-     "size": [
-      53,
-      39
-     ],
-     "scale": 0.22
-    },
-    "holo-xps": {
-     "x": 75.0,
-     "y": -9.0,
-     "size": [
-      50,
-      39
-     ],
-     "scale": 0.22
-    },
-    "acog-4x-dmr": {
-     "x": 63.0,
-     "y": -11.0,
-     "size": [
-      72,
-      40
-     ],
-     "scale": 0.25
-    },
-    "lpvo-1-6x": {
-     "x": 54.0,
-     "y": -9.0,
-     "size": [
-      105,
-      38
-     ],
-     "scale": 0.35
-    },
-    "scope-3-9x40": {
-     "x": 60.0,
-     "y": -3.0,
-     "size": [
-      112,
-      34
-     ],
-     "scale": 0.35
-    },
-    "scope-6-24x50": {
-     "x": 63.0,
-     "y": -8.0,
-     "size": [
-      114,
-      35
-     ],
-     "scale": 0.35
     }
    }
   },
@@ -14437,9 +18976,7 @@
     "stock": [
      "ar-tube"
     ],
-    "optic": [
-     "picatinny"
-    ]
+    "optic": []
    },
    "segura": true,
    "motivo": "",
@@ -14551,87 +19088,6 @@
       112
      ],
      "scale": 0.45
-    },
-    "red-dot-mini": {
-     "x": 84.0,
-     "y": -12.0,
-     "size": [
-      49,
-      41
-     ],
-     "scale": 0.32
-    },
-    "acog-4x": {
-     "x": 75.0,
-     "y": -16.0,
-     "size": [
-      54,
-      44
-     ],
-     "scale": 0.26
-    },
-    "acog-4x-rail": {
-     "x": 71.0,
-     "y": -14.0,
-     "size": [
-      72,
-      46
-     ],
-     "scale": 0.25
-    },
-    "holo-512": {
-     "x": 85.0,
-     "y": -12.0,
-     "size": [
-      53,
-      39
-     ],
-     "scale": 0.22
-    },
-    "holo-xps": {
-     "x": 75.0,
-     "y": -9.0,
-     "size": [
-      50,
-      39
-     ],
-     "scale": 0.22
-    },
-    "acog-4x-dmr": {
-     "x": 63.0,
-     "y": -11.0,
-     "size": [
-      72,
-      40
-     ],
-     "scale": 0.25
-    },
-    "lpvo-1-6x": {
-     "x": 54.0,
-     "y": -9.0,
-     "size": [
-      105,
-      38
-     ],
-     "scale": 0.35
-    },
-    "scope-3-9x40": {
-     "x": 60.0,
-     "y": -3.0,
-     "size": [
-      112,
-      34
-     ],
-     "scale": 0.35
-    },
-    "scope-6-24x50": {
-     "x": 63.0,
-     "y": -8.0,
-     "size": [
-      114,
-      35
-     ],
-     "scale": 0.35
     }
    }
   },
@@ -14664,9 +19120,7 @@
     "stock": [
      "ar-tube"
     ],
-    "optic": [
-     "picatinny"
-    ]
+    "optic": []
    },
    "segura": true,
    "motivo": "",
@@ -14778,87 +19232,6 @@
       112
      ],
      "scale": 0.45
-    },
-    "red-dot-mini": {
-     "x": 84.0,
-     "y": -12.0,
-     "size": [
-      49,
-      41
-     ],
-     "scale": 0.32
-    },
-    "acog-4x": {
-     "x": 75.0,
-     "y": -16.0,
-     "size": [
-      54,
-      44
-     ],
-     "scale": 0.26
-    },
-    "acog-4x-rail": {
-     "x": 71.0,
-     "y": -14.0,
-     "size": [
-      72,
-      46
-     ],
-     "scale": 0.25
-    },
-    "holo-512": {
-     "x": 85.0,
-     "y": -12.0,
-     "size": [
-      53,
-      39
-     ],
-     "scale": 0.22
-    },
-    "holo-xps": {
-     "x": 75.0,
-     "y": -9.0,
-     "size": [
-      50,
-      39
-     ],
-     "scale": 0.22
-    },
-    "acog-4x-dmr": {
-     "x": 63.0,
-     "y": -11.0,
-     "size": [
-      72,
-      40
-     ],
-     "scale": 0.25
-    },
-    "lpvo-1-6x": {
-     "x": 54.0,
-     "y": -9.0,
-     "size": [
-      105,
-      38
-     ],
-     "scale": 0.35
-    },
-    "scope-3-9x40": {
-     "x": 60.0,
-     "y": -3.0,
-     "size": [
-      112,
-      34
-     ],
-     "scale": 0.35
-    },
-    "scope-6-24x50": {
-     "x": 63.0,
-     "y": -8.0,
-     "size": [
-      114,
-      35
-     ],
-     "scale": 0.35
     }
    }
   },
@@ -15797,95 +20170,11 @@
     "stock": [
      "ar-tube"
     ],
-    "optic": [
-     "picatinny"
-    ]
+    "optic": []
    },
    "segura": false,
    "motivo": "cargador ya dibujado en el sprite base",
-   "placements": {
-    "red-dot-mini": {
-     "x": 84.0,
-     "y": -12.0,
-     "size": [
-      49,
-      41
-     ],
-     "scale": 0.32
-    },
-    "acog-4x": {
-     "x": 75.0,
-     "y": -16.0,
-     "size": [
-      54,
-      44
-     ],
-     "scale": 0.26
-    },
-    "acog-4x-rail": {
-     "x": 71.0,
-     "y": -14.0,
-     "size": [
-      72,
-      46
-     ],
-     "scale": 0.25
-    },
-    "holo-512": {
-     "x": 85.0,
-     "y": -12.0,
-     "size": [
-      53,
-      39
-     ],
-     "scale": 0.22
-    },
-    "holo-xps": {
-     "x": 75.0,
-     "y": -9.0,
-     "size": [
-      50,
-      39
-     ],
-     "scale": 0.22
-    },
-    "acog-4x-dmr": {
-     "x": 63.0,
-     "y": -11.0,
-     "size": [
-      72,
-      40
-     ],
-     "scale": 0.25
-    },
-    "lpvo-1-6x": {
-     "x": 54.0,
-     "y": -9.0,
-     "size": [
-      105,
-      38
-     ],
-     "scale": 0.35
-    },
-    "scope-3-9x40": {
-     "x": 60.0,
-     "y": -3.0,
-     "size": [
-      112,
-      34
-     ],
-     "scale": 0.35
-    },
-    "scope-6-24x50": {
-     "x": 63.0,
-     "y": -8.0,
-     "size": [
-      114,
-      35
-     ],
-     "scale": 0.35
-    }
-   }
+   "placements": {}
   },
   "rock-river-lar-9": {
    "name": "Rock River LAR-9",
@@ -26225,6 +30514,234 @@
     0.0
    ],
    "scale": 0.36,
+   "layer": "back"
+  },
+  "ak-drum-ribbed-black-compact": {
+   "name": "AK Drum Ribbed Black Compact",
+   "kind": "mag",
+   "types": [
+    "ak762"
+   ],
+   "family": "AK drums",
+   "png": "guns/attachments/ak-mags/ak-drum-ribbed-black-compact.png",
+   "size": [
+    130,
+    237
+   ],
+   "anchor": [
+    0.5038,
+    0.0
+   ],
+   "scale": 0.34,
+   "layer": "back"
+  },
+  "ak-drum-gunmetal-compact": {
+   "name": "AK Drum Gunmetal Compact",
+   "kind": "mag",
+   "types": [
+    "ak762"
+   ],
+   "family": "AK drums",
+   "png": "guns/attachments/ak-mags/ak-drum-gunmetal-compact.png",
+   "size": [
+    130,
+    237
+   ],
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "scale": 0.34,
+   "layer": "back"
+  },
+  "ak-drum-tan-compact": {
+   "name": "AK Drum Tan Compact",
+   "kind": "mag",
+   "types": [
+    "ak762"
+   ],
+   "family": "AK drums",
+   "png": "guns/attachments/ak-mags/ak-drum-tan-compact.png",
+   "size": [
+    130,
+    237
+   ],
+   "anchor": [
+    0.5038,
+    0.0
+   ],
+   "scale": 0.34,
+   "layer": "back"
+  },
+  "ak-drum-windowed-compact": {
+   "name": "AK Drum Windowed Compact",
+   "kind": "mag",
+   "types": [
+    "ak762"
+   ],
+   "family": "AK drums",
+   "png": "guns/attachments/ak-mags/ak-drum-windowed-compact.png",
+   "size": [
+    130,
+    237
+   ],
+   "anchor": [
+    0.5038,
+    0.0
+   ],
+   "scale": 0.34,
+   "layer": "back"
+  },
+  "ak-drum-ribbed-black-standard": {
+   "name": "AK Drum Ribbed Black Standard",
+   "kind": "mag",
+   "types": [
+    "ak762"
+   ],
+   "family": "AK drums",
+   "png": "guns/attachments/ak-mags/ak-drum-ribbed-black-standard.png",
+   "size": [
+    147,
+    254
+   ],
+   "anchor": [
+    0.5034,
+    0.0
+   ],
+   "scale": 0.34,
+   "layer": "back"
+  },
+  "ak-drum-gunmetal-standard": {
+   "name": "AK Drum Gunmetal Standard",
+   "kind": "mag",
+   "types": [
+    "ak762"
+   ],
+   "family": "AK drums",
+   "png": "guns/attachments/ak-mags/ak-drum-gunmetal-standard.png",
+   "size": [
+    147,
+    253
+   ],
+   "anchor": [
+    0.5034,
+    0.0
+   ],
+   "scale": 0.34,
+   "layer": "back"
+  },
+  "ak-drum-tan-standard": {
+   "name": "AK Drum Tan Standard",
+   "kind": "mag",
+   "types": [
+    "ak762"
+   ],
+   "family": "AK drums",
+   "png": "guns/attachments/ak-mags/ak-drum-tan-standard.png",
+   "size": [
+    148,
+    254
+   ],
+   "anchor": [
+    0.5034,
+    0.0
+   ],
+   "scale": 0.34,
+   "layer": "back"
+  },
+  "ak-drum-windowed-standard": {
+   "name": "AK Drum Windowed Standard",
+   "kind": "mag",
+   "types": [
+    "ak762"
+   ],
+   "family": "AK drums",
+   "png": "guns/attachments/ak-mags/ak-drum-windowed-standard.png",
+   "size": [
+    147,
+    253
+   ],
+   "anchor": [
+    0.5068,
+    0.0
+   ],
+   "scale": 0.34,
+   "layer": "back"
+  },
+  "ak-drum-ribbed-black-large": {
+   "name": "AK Drum Ribbed Black Large",
+   "kind": "mag",
+   "types": [
+    "ak762"
+   ],
+   "family": "AK drums",
+   "png": "guns/attachments/ak-mags/ak-drum-ribbed-black-large.png",
+   "size": [
+    164,
+    271
+   ],
+   "anchor": [
+    0.5061,
+    0.0
+   ],
+   "scale": 0.34,
+   "layer": "back"
+  },
+  "ak-drum-gunmetal-large": {
+   "name": "AK Drum Gunmetal Large",
+   "kind": "mag",
+   "types": [
+    "ak762"
+   ],
+   "family": "AK drums",
+   "png": "guns/attachments/ak-mags/ak-drum-gunmetal-large.png",
+   "size": [
+    164,
+    271
+   ],
+   "anchor": [
+    0.5061,
+    0.0
+   ],
+   "scale": 0.34,
+   "layer": "back"
+  },
+  "ak-drum-tan-large": {
+   "name": "AK Drum Tan Large",
+   "kind": "mag",
+   "types": [
+    "ak762"
+   ],
+   "family": "AK drums",
+   "png": "guns/attachments/ak-mags/ak-drum-tan-large.png",
+   "size": [
+    164,
+    271
+   ],
+   "anchor": [
+    0.503,
+    0.0
+   ],
+   "scale": 0.34,
+   "layer": "back"
+  },
+  "ak-drum-windowed-large": {
+   "name": "AK Drum Windowed Large",
+   "kind": "mag",
+   "types": [
+    "ak762"
+   ],
+   "family": "AK drums",
+   "png": "guns/attachments/ak-mags/ak-drum-windowed-large.png",
+   "size": [
+    164,
+    271
+   ],
+   "anchor": [
+    0.5,
+    0.0
+   ],
+   "scale": 0.34,
    "layer": "back"
   }
  }

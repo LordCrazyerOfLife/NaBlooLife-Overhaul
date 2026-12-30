@@ -364,6 +364,27 @@
         "ar10-mag-30-fde",
         "ar10-mag-30-smoke"
       ]
+    },
+    {
+      "file": "AK drums.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "green",
+      "out": "guns/attachments/ak-mags",
+      "names": [
+        "ak-drum-ribbed-black-compact",
+        "ak-drum-gunmetal-compact",
+        "ak-drum-tan-compact",
+        "ak-drum-windowed-compact",
+        "ak-drum-ribbed-black-standard",
+        "ak-drum-gunmetal-standard",
+        "ak-drum-tan-standard",
+        "ak-drum-windowed-standard",
+        "ak-drum-ribbed-black-large",
+        "ak-drum-gunmetal-large",
+        "ak-drum-tan-large",
+        "ak-drum-windowed-large"
+      ]
     }
   ]
 }
