@@ -448,6 +448,27 @@
         "glock-switch-smiley-white",
         "glock-switch-lightning-blue"
       ]
+    },
+    {
+      "file": "ar15 mags.webp",
+      "cols": 4,
+      "rows": 3,
+      "bg": "magenta",
+      "out": "guns/attachments/ar-mags",
+      "names": [
+        "ar-mag-30-crusader",
+        "ar-mag-30-floral",
+        "ar-mag-30-military",
+        "ar-mag-30-leather",
+        "ar-mag-30-crusader-ranger",
+        "ar-mag-30-floral-ranger",
+        "ar-mag-30-military-ranger",
+        "ar-mag-30-leather-ranger",
+        "ar-mag-30-crusader-compact",
+        "ar-mag-30-floral-compact",
+        "ar-mag-30-military-compact",
+        "ar-mag-30-leather-compact"
+      ]
     }
   ]
 }

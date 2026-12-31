@@ -455,7 +455,7 @@
       }
       if (!document.querySelector('script[data-wa="data"]')) {
         const b = document.createElement("script");
-        b.src = "../weapons-data.js?v=11";
+        b.src = "../weapons-data.js?v=13";
         b.dataset.wa = "data";
         document.head.append(b);
       }

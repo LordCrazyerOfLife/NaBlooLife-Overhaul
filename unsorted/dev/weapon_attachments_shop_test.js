@@ -72,7 +72,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // Every attachment has PNG, price and power bonus.
   const ids = G.allAttachments();
-  ok(ids.length === 129, "129 attachments in catalog");
+  ok(ids.length === 141, "141 attachments in catalog");
   let missingPng = 0, badStats = 0;
   for (const id of ids) {
     const a = json.attachments[id];
@@ -99,7 +99,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     spent += before - w.state.money;
     if (G.buy(id).already !== true) buyFail++;
   }
-  ok(buyFail === 0 && G.ownedList().length === 129, "all 129 attachments can be bought and stay owned");
+  ok(buyFail === 0 && G.ownedList().length === 141, "all 141 attachments can be bought and stay owned");
   ok(spent > 0 && Math.abs((money0 - w.state.money) - spent) < 0.01, "shop deducts the exact total price");
   const moneyAfter = w.state.money;
   G.buy(ids[0]);
@@ -216,7 +216,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok(!w.document.getElementById("aB_m_glock:m01") && !w.document.getElementById("aB_p_reddot"), "Ghost's old magazines and old attachments are removed");
   ok(![...w.document.querySelectorAll("#sList .sec")].some((s) => /^(Magazines|Attachments)$/.test(s.textContent.trim())) && !/Red Dot Sight/.test(w.sList.textContent), "Ghost shop shows only the new attachment catalog");
   const ghostRows = [...w.document.querySelectorAll("#waGhostShop [data-wa-shop]")];
-  ok(ghostRows.length === 129, "Ghost sells all 129 attachments");
+  ok(ghostRows.length === 141, "Ghost sells all 141 attachments");
   ok(ghostRows.every((r) => { const im = r.querySelector("img"); return im && /guns\/attachments\//.test(im.getAttribute("src")); }), "Ghost shop rows show attachment PNGs");
   ok(ghostRows.every((r) => /\$[\d,]+ · \+[\d.]+% power · Fits:/.test(r.textContent)), "Ghost shop rows show price, power bonus and gun fit");
   const m0 = w.state.money;

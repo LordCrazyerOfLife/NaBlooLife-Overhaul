@@ -496,6 +496,40 @@ AR_PLACEMENT_TEMPLATE = {
     "scope-6-24x50": (63, -8, 0.35),
 }
 
+# Cargadores custom de AR-15 (ar15 mags.webp): todos usan la misma posicion y
+# tamano que el cargador AR de 30 balas en cada arma AR.
+AR30_CUSTOM_MAGS = {
+    "ar-mag-30-crusader", "ar-mag-30-floral", "ar-mag-30-military", "ar-mag-30-leather",
+    "ar-mag-30-crusader-ranger", "ar-mag-30-floral-ranger", "ar-mag-30-military-ranger", "ar-mag-30-leather-ranger",
+    "ar-mag-30-crusader-compact", "ar-mag-30-floral-compact", "ar-mag-30-military-compact", "ar-mag-30-leather-compact",
+}
+# Referencia tomada de bcm-recce-16 (weapons-moved.json): la posicion/tamano de
+# cada mag custom se calcula como desplazamiento y proporcion respecto al AR Mag 30 normal.
+AR30_BASE = {"x": 125.0, "y": 54.0, "size": [45, 104], "scale": 0.47}
+AR30_CUSTOM_REF = {
+    "ar-mag-30-crusader": (133.8, 48.4, 45, 104, 0.47),
+    "ar-mag-30-military": (131.4, 54.0, 52, 100, 0.3636410664960001),
+    "ar-mag-30-crusader-ranger": (127.4, 50.0, 80, 117, 0.4268829911040001),
+    "ar-mag-30-crusader-compact": (129.8, 54.8, 43, 86, 0.3345497811763201),
+    "ar-mag-30-floral-compact": (126.6, 50.0, 45, 104, 0.47),
+    "ar-mag-30-leather-compact": (132.2, 46.0, 44, 80, 0.3324086625767917),
+}
+
+def ar30_custom_placement(aid, base):
+    ref = AR30_CUSTOM_REF.get(aid)
+    if not ref:
+        return {"x": base["x"], "y": base["y"], "size": list(base["size"]), "scale": base["scale"]}
+    x, y, w, h, sc = ref
+    dx, dy = x - AR30_BASE["x"], y - AR30_BASE["y"]
+    rx, ry = w / AR30_BASE["size"][0], h / AR30_BASE["size"][1]
+    sr = sc / AR30_BASE["scale"]
+    return {
+        "x": round(base["x"] + dx, 1),
+        "y": round(base["y"] + dy, 1),
+        "size": [max(1, round(base["size"][0] * rx)), max(1, round(base["size"][1] * ry))],
+        "scale": round(base["scale"] * sr, 4),
+    }
+
 
 def attachment_subclass(aid, a):
     if a["kind"] != "mag":
@@ -562,6 +596,76 @@ def apply_placement_references(wid, w, attachments, refs):
     return out
 
 
+def _att_touches(weapon_alpha, a, pl):
+    """True si la silueta del accesorio en ese placement toca pixeles del arma."""
+    H, W = weapon_alpha.shape
+    sc = float(pl.get("scale", a["scale"]))
+    m, iw, ih, _ = att_mask(a, sc)
+    x0, y0 = int(round(pl["x"])), int(round(pl["y"]))
+    xa, ya = max(0, x0), max(0, y0)
+    xb, yb = min(W, x0 + iw), min(H, y0 + ih)
+    if xa >= xb or ya >= yb:
+        return False
+    sub = m[ya - y0:yb - y0, xa - x0:xb - x0]
+    return bool((sub & weapon_alpha[ya:yb, xa:xb]).any())
+
+
+def normalize_placements(wid, w, attachments, pls):
+    """Corrige placements heredados que no encajan bien en su arma:
+    - Glocks y pistolas: todas las piezas (cargadores, miras y selectores) usan
+      la colocacion automatica, para que todos los accesorios sean consistentes
+      entre las 12 Glocks y las 12 pistolas.
+    - AK: los tambores usan la colocacion automatica (misma escala y boca) y
+      cualquier cargador normal con escala fuera de rango se vuelve al default.
+    - AR: las empunaduras que no tocan el arma y los cargadores de 20 balas con
+      hueco se reajustan al default o al desplazamiento de su cargador de 30.
+    """
+    fam = w.get("family")
+    pure = build_placements(wid, w, attachments, {})
+    if fam in ("glock", "pistols"):
+        return pure
+    if fam == "ak":
+        for aid in list(pls.keys()):
+            a = attachments.get(aid)
+            q = pure.get(aid)
+            if not a or not q or a["kind"] != "mag":
+                continue
+            if "drum" in aid.lower():
+                pls[aid] = q
+            else:
+                r = pls[aid]["size"][0] / max(1, q["size"][0])
+                if r > 1.25 or r < 0.8:
+                    pls[aid] = q
+        return pls
+    if fam == "ar":
+        alpha = weapon_geo(w["png"])["al"]
+        for aid in list(pls.keys()):
+            a = attachments.get(aid)
+            q = pure.get(aid)
+            if not a or not q:
+                continue
+            if a["kind"] in ("backgrip", "frontgrip"):
+                if not _att_touches(alpha, a, pls[aid]):
+                    pls[aid] = q
+                continue
+            if a["kind"] == "mag" and aid.startswith("ar-mag-20-"):
+                p = pls[aid]
+                gp = _pad_geo(weapon_geo(w["png"]))
+                leak, gap, overlap = mag_quality(gp, a, p.get("scale", a["scale"]), p["x"], p["y"])
+                if gap > 0:
+                    b30 = pls.get("ar-mag-30-metal")
+                    if b30:
+                        dx = b30["x"] - AR30_BASE["x"]
+                        dy = b30["y"] - AR30_BASE["y"]
+                        cand = {"x": round(q["x"] + dx, 1), "y": round(q["y"] + dy, 1),
+                                "size": list(q["size"]), "scale": q["scale"]}
+                        l2, g2, o2 = mag_quality(gp, a, cand["scale"], cand["x"], cand["y"])
+                        if g2 < gap:
+                            pls[aid] = cand
+        return pls
+    return pls
+
+
 def build_placements(wid, w, attachments, prev, reset=False):
     """Un bloque por attachment compatible: posicion [x, y] relativa al PNG del arma,
     size [w, h] en pixeles del arma y scale propio. Cada cargador/mira tiene el suyo.
@@ -592,6 +696,10 @@ def build_placements(wid, w, attachments, prev, reset=False):
         pe = prev_p.get(aid) if isinstance(prev_p, dict) else None
         ov = prev_ov.get(aid) if isinstance(prev_ov, dict) else None
         has_pe = isinstance(pe, dict) and "x" in pe and "y" in pe
+        # Cargadores custom AR de 30: copia exacta del AR Mag 30 de esta arma.
+        if w.get("family") == "ar" and aid in AR30_CUSTOM_MAGS:
+            out[aid] = ar30_custom_placement(aid, out.get("ar-mag-30-metal") or AR30_BASE)
+            continue
         # Plantilla AR: misma posicion/escala para todas las armas AR.
         if w.get("family") == "ar" and aid in AR_PLACEMENT_TEMPLATE:
             tx, ty, ts = AR_PLACEMENT_TEMPLATE[aid]
@@ -833,6 +941,15 @@ def main(reset=False):
         pls = build_placements(wid, w, attachments, prevs.get(wid, {}), reset)
         if placement_refs:
             pls.update(apply_placement_references(wid, w, attachments, placement_refs))
+        # Los cargadores custom AR-15 siguen al AR Mag 30 normal de cada arma,
+        # con los ajustes de referencia de bcm-recce-16 salvo movimiento propio.
+        moved_w = ((placement_refs or {}).get("moved") or {}).get(wid) or {}
+        ref30 = pls.get("ar-mag-30-metal")
+        if ref30:
+            for cid in AR30_CUSTOM_MAGS:
+                if cid in pls and cid not in moved_w:
+                    pls[cid] = ar30_custom_placement(cid, ref30)
+        pls = normalize_placements(wid, w, attachments, pls)
         w["placements"] = pls
 
     # Revision de huecos: solo informa, no modifica nada.

@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updated": "2026-12-30T20:53:43",
+ "updated": "2026-12-30T17:37:49",
  "notes": "weapons[wid].placements[attId] = {x, y, size:[w,h], scale} in weapon PNG pixels (top-left of the attachment). Each magazine/sight has its own separate placement. Magazines (all families and drums) are drawn BEHIND the weapon (layer back); sights stay in front. anchors is only the base used to build defaults. attachments[attId].anchor is normalized [0..1] in its PNG.",
  "families": {
   "ak": {
@@ -228,13 +228,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 72.7,
-     "y": 22.2,
+     "x": 78.3,
+     "y": 35,
      "size": [
-      88,
-      160
+      65,
+      118
      ],
-     "scale": 0.6758909153280002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 73.7,
@@ -264,13 +264,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 64.7,
-     "y": 22.2,
+     "x": 73.5,
+     "y": 35,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 69.5,
@@ -300,13 +300,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 60.4,
-     "y": 21.4,
+     "x": 70.0,
+     "y": 35,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -478,13 +478,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 69.5,
-     "y": 19.8,
+     "x": 74.3,
+     "y": 35,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 69.7,
@@ -514,13 +514,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 64.7,
-     "y": 15,
+     "x": 69.5,
+     "y": 35,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 65.5,
@@ -550,13 +550,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 56.4,
-     "y": 22.2,
+     "x": 66.0,
+     "y": 35,
      "size": [
-      120,
-      199
+      82,
+      136
      ],
-     "scale": 0.7346640384000002
+     "scale": 0.5
     }
    }
   },
@@ -764,13 +764,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 66.1,
-     "y": 22.4,
+     "x": 68.5,
+     "y": 36,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 64.5,
@@ -800,13 +800,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 57,
-     "y": 22.4,
+     "x": 65.0,
+     "y": 36,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -1009,13 +1009,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 69.9,
-     "y": 25.2,
+     "x": 76.3,
+     "y": 38,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 71.7,
@@ -1045,13 +1045,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 64.3,
-     "y": 26,
+     "x": 71.5,
+     "y": 38,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 67.5,
@@ -1081,13 +1081,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 58.4,
-     "y": 26,
+     "x": 68.0,
+     "y": 38,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -1259,13 +1259,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 70.3,
-     "y": 20.4,
+     "x": 78.3,
+     "y": 34,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 73.7,
@@ -1295,13 +1295,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 68.7,
-     "y": 20.4,
+     "x": 73.5,
+     "y": 34,
      "size": [
-      93,
-      159
+      74,
+      126
      ],
-     "scale": 0.6298560000000001
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 69.5,
@@ -1331,13 +1331,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 60.4,
-     "y": 21.2,
+     "x": 70.0,
+     "y": 34,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -1437,8 +1437,8 @@
      "scale": 0.54
     },
     "ak-drum-polymer": {
-     "x": 87.4,
-     "y": 88.4,
+     "x": 79.4,
+     "y": 50.0,
      "size": [
       64,
       80
@@ -1482,13 +1482,13 @@
      "scale": 0.34
     },
     "ak-drum-ribbed-black-compact": {
-     "x": 71.9,
-     "y": 21.2,
+     "x": 78.3,
+     "y": 34,
      "size": [
-      86,
-      156
+      65,
+      118
      ],
-     "scale": 0.66
+     "scale": 0.5
     },
     "ak-drum-gunmetal-compact": {
      "x": 78.5,
@@ -1527,13 +1527,13 @@
      "scale": 0.5
     },
     "ak-drum-gunmetal-standard": {
-     "x": 64.9,
-     "y": 18,
+     "x": 73.7,
+     "y": 34,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-tan-standard": {
      "x": 73.7,
@@ -1581,13 +1581,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 61.2,
-     "y": 20.4,
+     "x": 70.0,
+     "y": 34,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -1732,13 +1732,13 @@
      "scale": 0.34
     },
     "ak-drum-ribbed-black-compact": {
-     "x": 75.7,
-     "y": 17.2,
+     "x": 81.3,
+     "y": 38,
      "size": [
-      86,
-      156
+      65,
+      118
      ],
-     "scale": 0.66
+     "scale": 0.5
     },
     "ak-drum-gunmetal-compact": {
      "x": 81.5,
@@ -1759,22 +1759,22 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 74.9,
-     "y": 18.8,
+     "x": 81.3,
+     "y": 38,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
-     "x": 68.7,
-     "y": 18.8,
+     "x": 76.7,
+     "y": 38,
      "size": [
-      100,
-      173
+      74,
+      127
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-gunmetal-standard": {
      "x": 76.7,
@@ -1804,13 +1804,13 @@
      "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
-     "x": 66.1,
-     "y": 24.4,
+     "x": 72.5,
+     "y": 38,
      "size": [
-      108,
-      179
+      82,
+      136
      ],
-     "scale": 0.66
+     "scale": 0.5
     },
     "ak-drum-gunmetal-large": {
      "x": 72.5,
@@ -1831,13 +1831,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 61.8,
-     "y": 20.4,
+     "x": 73.0,
+     "y": 38,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -2009,13 +2009,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 74.1,
-     "y": 24.2,
+     "x": 81.3,
+     "y": 37,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 76.7,
@@ -2045,13 +2045,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 69.3,
-     "y": 29.8,
+     "x": 76.5,
+     "y": 37,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 72.5,
@@ -2081,13 +2081,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 62.6,
-     "y": 29,
+     "x": 73.0,
+     "y": 37,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -2391,13 +2391,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 79.3,
-     "y": 50,
+     "x": 91.3,
+     "y": 62,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 86.7,
@@ -2427,13 +2427,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 80.1,
-     "y": 50.8,
+     "x": 86.5,
+     "y": 62,
      "size": [
-      93,
-      159
+      74,
+      126
      ],
-     "scale": 0.6298560000000001
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 82.5,
@@ -2463,13 +2463,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 73.4,
-     "y": 58,
+     "x": 83.0,
+     "y": 62,
      "size": [
-      103,
-      171
+      82,
+      136
      ],
-     "scale": 0.6298560000000001
+     "scale": 0.5
     }
    }
   },
@@ -2641,13 +2641,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 82.5,
-     "y": 37.6,
+     "x": 91.3,
+     "y": 56,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 86.7,
@@ -2677,13 +2677,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 82.5,
-     "y": 37.6,
+     "x": 86.5,
+     "y": 56,
      "size": [
-      92,
-      158
+      74,
+      126
      ],
-     "scale": 0.6258249216000001
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 82.5,
@@ -2713,13 +2713,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 74.2,
-     "y": 40.8,
+     "x": 83.0,
+     "y": 56,
      "size": [
-      101,
-      167
+      82,
+      136
      ],
-     "scale": 0.617839996392309
+     "scale": 0.5
     }
    }
   },
@@ -3141,13 +3141,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 60.1,
-     "y": 12.6,
+     "x": 67.3,
+     "y": 27,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 62.7,
@@ -3177,13 +3177,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 52.9,
-     "y": 10.2,
+     "x": 62.5,
+     "y": 27,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 58.5,
@@ -3213,13 +3213,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 45.4,
-     "y": 11,
+     "x": 59.0,
+     "y": 27,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -3391,13 +3391,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 58.1,
-     "y": 10,
+     "x": 65.3,
+     "y": 26,
      "size": [
-      88,
-      160
+      65,
+      118
      ],
-     "scale": 0.6758909153280002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 60.7,
@@ -3427,13 +3427,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 50.1,
-     "y": 10,
+     "x": 60.5,
+     "y": 26,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 56.5,
@@ -3463,13 +3463,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 44.2,
-     "y": 10.8,
+     "x": 57.0,
+     "y": 26,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -3641,13 +3641,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 56.3,
-     "y": 9.2,
+     "x": 64.3,
+     "y": 26,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 59.7,
@@ -3677,13 +3677,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 49.9,
-     "y": 10,
+     "x": 59.5,
+     "y": 26,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 55.5,
@@ -3713,13 +3713,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 46.4,
-     "y": 9.2,
+     "x": 56.0,
+     "y": 26,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -3891,13 +3891,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 57.1,
-     "y": 10,
+     "x": 64.3,
+     "y": 26,
      "size": [
-      88,
-      160
+      65,
+      118
      ],
-     "scale": 0.6758909153280002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 59.7,
@@ -3927,13 +3927,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 48.3,
-     "y": 8.4,
+     "x": 59.5,
+     "y": 26,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 55.5,
@@ -3963,13 +3963,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 41.6,
-     "y": 12.4,
+     "x": 56.0,
+     "y": 26,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -4141,13 +4141,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 54.1,
-     "y": 24.4,
+     "x": 65.3,
+     "y": 26,
      "size": [
-      88,
-      160
+      65,
+      118
      ],
-     "scale": 0.6758909153280002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 60.7,
@@ -4177,13 +4177,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 54.1,
-     "y": 8.4,
+     "x": 60.5,
+     "y": 26,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 56.5,
@@ -4213,13 +4213,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 46.6,
-     "y": 10,
+     "x": 57.0,
+     "y": 26,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -4400,13 +4400,13 @@
      "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
-     "x": 50.9,
-     "y": 12.4,
+     "x": 59.7,
+     "y": 26,
      "size": [
-      100,
-      173
+      74,
+      127
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-gunmetal-standard": {
      "x": 59.7,
@@ -4427,13 +4427,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 46.7,
-     "y": 6,
+     "x": 59.5,
+     "y": 26,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 55.5,
@@ -4463,13 +4463,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 48.8,
-     "y": 10.8,
+     "x": 56.0,
+     "y": 26,
      "size": [
-      110,
-      182
+      82,
+      136
      ],
-     "scale": 0.6715652134699011
+     "scale": 0.5
     }
    }
   },
@@ -4641,13 +4641,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 62.9,
-     "y": 15.8,
+     "x": 69.3,
+     "y": 35,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 64.7,
@@ -4677,13 +4677,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 54.9,
-     "y": 21.4,
+     "x": 64.5,
+     "y": 35,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 60.5,
@@ -4713,13 +4713,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 52.2,
-     "y": 17.4,
+     "x": 61.0,
+     "y": 35,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -4891,13 +4891,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 48.9,
-     "y": 12.4,
+     "x": 59.3,
+     "y": 22,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 54.7,
@@ -4927,13 +4927,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 42.5,
-     "y": 6.8,
+     "x": 54.5,
+     "y": 22,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 50.5,
@@ -4963,13 +4963,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 35.8,
-     "y": 11.6,
+     "x": 51.0,
+     "y": 22,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -5141,13 +5141,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 49.7,
-     "y": 7.6,
+     "x": 59.3,
+     "y": 22,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 54.7,
@@ -5177,13 +5177,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 44.1,
-     "y": 11.6,
+     "x": 54.5,
+     "y": 22,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 50.5,
@@ -5213,13 +5213,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 36.6,
-     "y": 15.6,
+     "x": 51.0,
+     "y": 22,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -5364,13 +5364,13 @@
      "scale": 0.34
     },
     "ak-drum-ribbed-black-compact": {
-     "x": 63.7,
-     "y": 11.8,
+     "x": 70.3,
+     "y": 29,
      "size": [
-      86,
-      157
+      65,
+      118
      ],
-     "scale": 0.6629966860486302
+     "scale": 0.5
     },
     "ak-drum-gunmetal-compact": {
      "x": 70.5,
@@ -5437,12 +5437,12 @@
     },
     "ak-drum-ribbed-black-large": {
      "x": 61.5,
-     "y": 10.6,
+     "y": 29,
      "size": [
-      81,
-      134
+      82,
+      136
      ],
-     "scale": 0.49362048000000003
+     "scale": 0.5
     },
     "ak-drum-gunmetal-large": {
      "x": 61.5,
@@ -5454,8 +5454,8 @@
      "scale": 0.5
     },
     "ak-drum-tan-large": {
-     "x": 63.4,
-     "y": 16.2,
+     "x": 61.8,
+     "y": 29,
      "size": [
       82,
       136
@@ -5641,13 +5641,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 56.5,
-     "y": 9.6,
+     "x": 65.3,
+     "y": 28,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 60.7,
@@ -5677,13 +5677,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 53.3,
-     "y": 14.4,
+     "x": 60.5,
+     "y": 28,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 56.5,
@@ -5713,13 +5713,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 47.4,
-     "y": 10.4,
+     "x": 57.0,
+     "y": 28,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -5891,22 +5891,22 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 58.3,
-     "y": 12.6,
+     "x": 66.3,
+     "y": 31,
      "size": [
-      87,
-      159
+      65,
+      118
      ],
-     "scale": 0.6715652134699011
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
-     "x": 54.5,
-     "y": 10.2,
+     "x": 61.7,
+     "y": 31,
      "size": [
-      99,
-      172
+      74,
+      127
      ],
-     "scale": 0.6758909153280002
+     "scale": 0.5
     },
     "ak-drum-gunmetal-standard": {
      "x": 61.7,
@@ -5936,13 +5936,13 @@
      "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
-     "x": 51.1,
-     "y": 16.6,
+     "x": 57.5,
+     "y": 31,
      "size": [
-      103,
-      171
+      82,
+      136
      ],
-     "scale": 0.6298560000000001
+     "scale": 0.5
     },
     "ak-drum-gunmetal-large": {
      "x": 57.5,
@@ -6141,13 +6141,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 61.9,
-     "y": 17.2,
+     "x": 68.3,
+     "y": 34,
      "size": [
-      81,
-      148
+      65,
+      118
      ],
-     "scale": 0.6258249216000001
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 63.7,
@@ -6177,13 +6177,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 53.9,
-     "y": 18,
+     "x": 63.5,
+     "y": 34,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 59.5,
@@ -6213,13 +6213,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 48.8,
-     "y": 14.8,
+     "x": 60.0,
+     "y": 34,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -6292,13 +6292,13 @@
      "scale": 0.34
     },
     "ak-mag-20-polymer": {
-     "x": 82.2,
-     "y": 39.5,
+     "x": 84.6,
+     "y": 61.9,
      "size": [
-      54,
-      87
+      43,
+      69
      ],
-     "scale": 0.5794675200000002
+     "scale": 0.46
     },
     "ak-mag-30-polymer": {
      "x": 83.5,
@@ -6364,13 +6364,13 @@
      "scale": 0.34
     },
     "ak-drum-ribbed-black-compact": {
-     "x": 60.5,
-     "y": 26.8,
+     "x": 69.3,
+     "y": 54,
      "size": [
-      96,
-      174
+      65,
+      118
      ],
-     "scale": 0.7346640384000002
+     "scale": 0.5
     },
     "ak-drum-gunmetal-compact": {
      "x": 69.5,
@@ -6400,13 +6400,13 @@
      "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
-     "x": 55.9,
-     "y": 22,
+     "x": 64.7,
+     "y": 54,
      "size": [
-      108,
-      187
+      74,
+      127
      ],
-     "scale": 0.7346640384000002
+     "scale": 0.5
     },
     "ak-drum-gunmetal-standard": {
      "x": 64.7,
@@ -6427,13 +6427,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 54.1,
-     "y": 35.6,
+     "x": 64.5,
+     "y": 54,
      "size": [
-      99,
-      171
+      74,
+      126
      ],
-     "scale": 0.6758909153280002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 60.5,
@@ -6454,13 +6454,13 @@
      "scale": 0.5
     },
     "ak-drum-tan-large": {
-     "x": 50.4,
-     "y": 36.4,
+     "x": 60.8,
+     "y": 54,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-windowed-large": {
      "x": 61,
@@ -6641,13 +6641,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 57.3,
-     "y": 33,
+     "x": 69.3,
+     "y": 49,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 64.7,
@@ -6677,13 +6677,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 53.3,
-     "y": 26.6,
+     "x": 64.5,
+     "y": 49,
      "size": [
-      99,
-      170
+      74,
+      126
      ],
-     "scale": 0.6715652134699011
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 60.5,
@@ -6713,13 +6713,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 53.8,
-     "y": 27.4,
+     "x": 61.0,
+     "y": 49,
      "size": [
-      103,
-      171
+      82,
+      136
      ],
-     "scale": 0.6298560000000001
+     "scale": 0.5
     }
    }
   },
@@ -7123,13 +7123,13 @@
      "scale": 0.5
     },
     "ak-drum-gunmetal-compact": {
-     "x": 61.1,
-     "y": 12.6,
+     "x": 67.5,
+     "y": 31,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-tan-compact": {
      "x": 67.3,
@@ -7177,13 +7177,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 53.7,
-     "y": 15.8,
+     "x": 62.5,
+     "y": 31,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 58.5,
@@ -7213,13 +7213,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 47.8,
-     "y": 22.2,
+     "x": 59.0,
+     "y": 31,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -7614,13 +7614,13 @@
      "scale": 0.34
     },
     "ak-drum-ribbed-black-compact": {
-     "x": 56.5,
-     "y": 12.8,
+     "x": 65.3,
+     "y": 28,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-gunmetal-compact": {
      "x": 65.5,
@@ -7677,13 +7677,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 52.5,
-     "y": 13.6,
+     "x": 60.5,
+     "y": 28,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 56.5,
@@ -7713,13 +7713,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 47.4,
-     "y": 14.4,
+     "x": 57.0,
+     "y": 28,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -7891,13 +7891,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 54.1,
-     "y": 13,
+     "x": 61.3,
+     "y": 25,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 56.7,
@@ -7927,13 +7927,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 48.5,
-     "y": 11.4,
+     "x": 56.5,
+     "y": 25,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 52.5,
@@ -7963,13 +7963,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 40.2,
-     "y": 11.4,
+     "x": 53.0,
+     "y": 25,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -8141,13 +8141,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 58.9,
-     "y": 14.4,
+     "x": 65.3,
+     "y": 28,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 60.7,
@@ -8177,13 +8177,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 54.1,
-     "y": 12,
+     "x": 60.5,
+     "y": 28,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 56.5,
@@ -8213,13 +8213,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 45.8,
-     "y": 12,
+     "x": 57.0,
+     "y": 28,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -8391,22 +8391,22 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 58.5,
-     "y": 9,
+     "x": 67.3,
+     "y": 29,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
-     "x": 54.7,
-     "y": 13.8,
+     "x": 62.7,
+     "y": 29,
      "size": [
-      100,
-      173
+      74,
+      127
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-gunmetal-standard": {
      "x": 62.7,
@@ -8427,13 +8427,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 52.1,
-     "y": 14.6,
+     "x": 62.5,
+     "y": 29,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 58.5,
@@ -8463,13 +8463,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 47.8,
-     "y": 19.4,
+     "x": 59.0,
+     "y": 29,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -8614,13 +8614,13 @@
      "scale": 0.34
     },
     "ak-drum-ribbed-black-compact": {
-     "x": 58.1,
-     "y": 13.2,
+     "x": 65.3,
+     "y": 30,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-gunmetal-compact": {
      "x": 65.5,
@@ -8677,13 +8677,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 54.1,
-     "y": 18,
+     "x": 60.5,
+     "y": 30,
      "size": [
-      93,
-      159
+      74,
+      126
      ],
-     "scale": 0.6298560000000001
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 56.5,
@@ -8713,13 +8713,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 51.4,
-     "y": 12.4,
+     "x": 57.0,
+     "y": 30,
      "size": [
-      103,
-      171
+      82,
+      136
      ],
-     "scale": 0.6298560000000001
+     "scale": 0.5
     }
    }
   },
@@ -8891,13 +8891,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 56.1,
-     "y": 11.8,
+     "x": 63.3,
+     "y": 27,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 58.7,
@@ -8927,13 +8927,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 48.1,
-     "y": 13.4,
+     "x": 58.5,
+     "y": 27,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 54.5,
@@ -8963,13 +8963,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 45.4,
-     "y": 10.2,
+     "x": 55.0,
+     "y": 27,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -9141,13 +9141,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 58.9,
-     "y": 10.4,
+     "x": 65.3,
+     "y": 28,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 60.7,
@@ -9177,13 +9177,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 50.9,
-     "y": 12,
+     "x": 60.5,
+     "y": 28,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 56.5,
@@ -9213,13 +9213,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 47.4,
-     "y": 8.8,
+     "x": 57.0,
+     "y": 28,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -9391,13 +9391,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 59.7,
-     "y": 18.8,
+     "x": 65.3,
+     "y": 34,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 60.7,
@@ -9427,13 +9427,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 53.3,
-     "y": 21.2,
+     "x": 60.5,
+     "y": 34,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 56.5,
@@ -9463,13 +9463,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 49.8,
-     "y": 16.4,
+     "x": 57.0,
+     "y": 34,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -9773,13 +9773,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 57.5,
-     "y": 19.2,
+     "x": 58.3,
+     "y": 36,
      "size": [
-      87,
-      159
+      65,
+      118
      ],
-     "scale": 0.6715652134699011
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 53.7,
@@ -9809,13 +9809,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 51.1,
-     "y": 22.4,
+     "x": 53.5,
+     "y": 36,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 49.5,
@@ -9845,13 +9845,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 50.8,
-     "y": 20.8,
+     "x": 50.0,
+     "y": 36,
      "size": [
-      110,
-      182
+      82,
+      136
      ],
-     "scale": 0.67
+     "scale": 0.5
     }
    }
   },
@@ -9996,13 +9996,13 @@
      "scale": 0.34
     },
     "ak-drum-ribbed-black-compact": {
-     "x": 69.7,
-     "y": 42.4,
+     "x": 63.3,
+     "y": 72,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-gunmetal-compact": {
      "x": 63.5,
@@ -10023,13 +10023,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 65.7,
-     "y": 41.6,
+     "x": 63.3,
+     "y": 72,
      "size": [
-      88,
-      160
+      65,
+      118
      ],
-     "scale": 0.6758909153280002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 58.7,
@@ -10059,13 +10059,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 61.7,
-     "y": 42.4,
+     "x": 58.5,
+     "y": 72,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 54.5,
@@ -10095,13 +10095,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 57.4,
-     "y": 48,
+     "x": 55.0,
+     "y": 72,
      "size": [
-      103,
-      171
+      82,
+      136
      ],
-     "scale": 0.6298560000000001
+     "scale": 0.5
     }
    }
   },
@@ -10273,13 +10273,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 51.9,
-     "y": 8,
+     "x": 62.3,
+     "y": 24,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 57.7,
@@ -10309,13 +10309,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 47.1,
-     "y": 5.6,
+     "x": 57.5,
+     "y": 24,
      "size": [
-      101,
-      175
+      74,
+      126
      ],
-     "scale": 0.69
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 53.5,
@@ -10345,13 +10345,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 42,
-     "y": 7.2,
+     "x": 54.0,
+     "y": 24,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -10514,13 +10514,13 @@
      "scale": 0.5
     },
     "ak-drum-tan-compact": {
-     "x": 60.9,
-     "y": 20.6,
+     "x": 67.3,
+     "y": 31,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-windowed-compact": {
      "x": 67.3,
@@ -10559,13 +10559,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 52.1,
-     "y": 17.4,
+     "x": 62.5,
+     "y": 31,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 58.5,
@@ -10595,13 +10595,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 48.6,
-     "y": 22.2,
+     "x": 59.0,
+     "y": 31,
      "size": [
-      103,
-      171
+      82,
+      136
      ],
-     "scale": 0.6298560000000001
+     "scale": 0.5
     }
    }
   },
@@ -10905,13 +10905,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 56.1,
-     "y": 9.2,
+     "x": 63.3,
+     "y": 26,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 58.7,
@@ -10941,13 +10941,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 48.9,
-     "y": 7.6,
+     "x": 58.5,
+     "y": 26,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 54.5,
@@ -10977,13 +10977,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 44.6,
-     "y": 10,
+     "x": 55.0,
+     "y": 26,
      "size": [
-      111,
-      183
+      82,
+      136
      ],
-     "scale": 0.6758909153280002
+     "scale": 0.5
     }
    }
   },
@@ -11155,13 +11155,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 59.1,
-     "y": 16.2,
+     "x": 66.3,
+     "y": 29,
      "size": [
-      88,
-      161
+      65,
+      118
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 61.7,
@@ -11191,13 +11191,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 51.1,
-     "y": 15.4,
+     "x": 61.5,
+     "y": 29,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 57.5,
@@ -11227,13 +11227,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 49.2,
-     "y": 13.8,
+     "x": 58.0,
+     "y": 29,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -11405,13 +11405,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-compact": {
-     "x": 56.3,
-     "y": 13.2,
+     "x": 64.3,
+     "y": 26,
      "size": [
-      88,
-      160
+      65,
+      118
      ],
-     "scale": 0.6758909153280002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-standard": {
      "x": 59.7,
@@ -11441,13 +11441,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-standard": {
-     "x": 49.9,
-     "y": 10.8,
+     "x": 59.5,
+     "y": 26,
      "size": [
-      100,
-      172
+      74,
+      126
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     },
     "ak-drum-ribbed-black-large": {
      "x": 55.5,
@@ -11477,13 +11477,13 @@
      "scale": 0.5
     },
     "ak-drum-windowed-large": {
-     "x": 42.4,
-     "y": 10,
+     "x": 56.0,
+     "y": 26,
      "size": [
-      112,
-      184
+      82,
+      136
      ],
-     "scale": 0.6802444800000002
+     "scale": 0.5
     }
    }
   },
@@ -11858,6 +11858,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 120.5,
+     "y": 46.3,
+     "size": [
+      38,
+      88
+     ],
+     "scale": 0.3978
+    },
+    "ar-mag-30-floral": {
+     "x": 111.7,
+     "y": 51.9,
+     "size": [
+      38,
+      88
+     ],
+     "scale": 0.39780800000000005
+    },
+    "ar-mag-30-military": {
+     "x": 118.1,
+     "y": 51.9,
+     "size": [
+      44,
+      85
+     ],
+     "scale": 0.3078
+    },
+    "ar-mag-30-leather": {
+     "x": 111.7,
+     "y": 51.9,
+     "size": [
+      38,
+      88
+     ],
+     "scale": 0.39780800000000005
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 114.1,
+     "y": 47.9,
+     "size": [
+      68,
+      99
+     ],
+     "scale": 0.3613
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 111.7,
+     "y": 51.9,
+     "size": [
+      38,
+      88
+     ],
+     "scale": 0.39780800000000005
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 111.7,
+     "y": 51.9,
+     "size": [
+      38,
+      88
+     ],
+     "scale": 0.39780800000000005
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 111.7,
+     "y": 51.9,
+     "size": [
+      38,
+      88
+     ],
+     "scale": 0.39780800000000005
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 116.5,
+     "y": 52.7,
+     "size": [
+      36,
+      73
+     ],
+     "scale": 0.2832
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 113.3,
+     "y": 47.9,
+     "size": [
+      38,
+      88
+     ],
+     "scale": 0.3978
+    },
+    "ar-mag-30-military-compact": {
+     "x": 111.7,
+     "y": 51.9,
+     "size": [
+      38,
+      88
+     ],
+     "scale": 0.39780800000000005
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 118.9,
+     "y": 43.9,
+     "size": [
+      37,
+      68
+     ],
+     "scale": 0.2814
     }
    }
   },
@@ -12232,6 +12340,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 117.7,
+     "y": 45.6,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-floral": {
+     "x": 108.9,
+     "y": 51.2,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military": {
+     "x": 115.3,
+     "y": 51.2,
+     "size": [
+      49,
+      92
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-leather": {
+     "x": 108.9,
+     "y": 51.2,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 111.3,
+     "y": 47.2,
+     "size": [
+      75,
+      108
+     ],
+     "scale": 0.3927
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 108.9,
+     "y": 51.2,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 108.9,
+     "y": 51.2,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 108.9,
+     "y": 51.2,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 113.7,
+     "y": 52.0,
+     "size": [
+      40,
+      79
+     ],
+     "scale": 0.3078
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 110.5,
+     "y": 47.2,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military-compact": {
+     "x": 108.9,
+     "y": 51.2,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 116.1,
+     "y": 43.2,
+     "size": [
+      41,
+      74
+     ],
+     "scale": 0.3058
     }
    }
   },
@@ -12689,6 +12905,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 119.4,
+     "y": 46.3,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.4296
+    },
+    "ar-mag-30-floral": {
+     "x": 110.6,
+     "y": 51.9,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.42963264000000007
+    },
+    "ar-mag-30-military": {
+     "x": 117.0,
+     "y": 51.9,
+     "size": [
+      47,
+      91
+     ],
+     "scale": 0.3324
+    },
+    "ar-mag-30-leather": {
+     "x": 110.6,
+     "y": 51.9,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.42963264000000007
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 113.0,
+     "y": 47.9,
+     "size": [
+      73,
+      107
+     ],
+     "scale": 0.3902
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 110.6,
+     "y": 51.9,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.42963264000000007
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 110.6,
+     "y": 51.9,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.42963264000000007
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 110.6,
+     "y": 51.9,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.42963264000000007
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 115.4,
+     "y": 52.7,
+     "size": [
+      39,
+      79
+     ],
+     "scale": 0.3058
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 112.2,
+     "y": 47.9,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.4296
+    },
+    "ar-mag-30-military-compact": {
+     "x": 110.6,
+     "y": 51.9,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.42963264000000007
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 117.8,
+     "y": 43.9,
+     "size": [
+      40,
+      73
+     ],
+     "scale": 0.3039
     }
    }
   },
@@ -13063,6 +13387,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 147.1,
+     "y": 51.2,
+     "size": [
+      41,
+      94
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral": {
+     "x": 138.3,
+     "y": 56.8,
+     "size": [
+      41,
+      94
+     ],
+     "scale": 0.42688299110400013
+    },
+    "ar-mag-30-military": {
+     "x": 144.7,
+     "y": 56.8,
+     "size": [
+      47,
+      90
+     ],
+     "scale": 0.3303
+    },
+    "ar-mag-30-leather": {
+     "x": 138.3,
+     "y": 56.8,
+     "size": [
+      41,
+      94
+     ],
+     "scale": 0.42688299110400013
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 140.7,
+     "y": 52.8,
+     "size": [
+      73,
+      106
+     ],
+     "scale": 0.3877
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 138.3,
+     "y": 56.8,
+     "size": [
+      41,
+      94
+     ],
+     "scale": 0.42688299110400013
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 138.3,
+     "y": 56.8,
+     "size": [
+      41,
+      94
+     ],
+     "scale": 0.42688299110400013
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 138.3,
+     "y": 56.8,
+     "size": [
+      41,
+      94
+     ],
+     "scale": 0.42688299110400013
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 143.1,
+     "y": 57.6,
+     "size": [
+      39,
+      78
+     ],
+     "scale": 0.3039
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 139.9,
+     "y": 52.8,
+     "size": [
+      41,
+      94
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-military-compact": {
+     "x": 138.3,
+     "y": 56.8,
+     "size": [
+      41,
+      94
+     ],
+     "scale": 0.42688299110400013
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 145.5,
+     "y": 48.8,
+     "size": [
+      40,
+      72
+     ],
+     "scale": 0.3019
     }
    }
   },
@@ -13520,6 +13952,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -13977,6 +14517,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -14434,6 +15082,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 154.8,
+     "y": 47.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 146,
+     "y": 52.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 152.4,
+     "y": 52.6,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 146,
+     "y": 52.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 148.4,
+     "y": 48.6,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 146,
+     "y": 52.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 146,
+     "y": 52.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 146,
+     "y": 52.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 150.8,
+     "y": 53.4,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 147.6,
+     "y": 48.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 146,
+     "y": 52.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 153.2,
+     "y": 44.6,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -14891,6 +15647,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 152.0,
+     "y": 54.2,
+     "size": [
+      44,
+      100
+     ],
+     "scale": 0.4533
+    },
+    "ar-mag-30-floral": {
+     "x": 143.2,
+     "y": 59.8,
+     "size": [
+      44,
+      100
+     ],
+     "scale": 0.45325912270093893
+    },
+    "ar-mag-30-military": {
+     "x": 149.6,
+     "y": 59.8,
+     "size": [
+      51,
+      96
+     ],
+     "scale": 0.3507
+    },
+    "ar-mag-30-leather": {
+     "x": 143.2,
+     "y": 59.8,
+     "size": [
+      44,
+      100
+     ],
+     "scale": 0.45325912270093893
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 145.6,
+     "y": 55.8,
+     "size": [
+      78,
+      112
+     ],
+     "scale": 0.4117
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 143.2,
+     "y": 59.8,
+     "size": [
+      44,
+      100
+     ],
+     "scale": 0.45325912270093893
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 143.2,
+     "y": 59.8,
+     "size": [
+      44,
+      100
+     ],
+     "scale": 0.45325912270093893
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 143.2,
+     "y": 59.8,
+     "size": [
+      44,
+      100
+     ],
+     "scale": 0.45325912270093893
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 148.0,
+     "y": 60.6,
+     "size": [
+      42,
+      83
+     ],
+     "scale": 0.3226
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 144.8,
+     "y": 55.8,
+     "size": [
+      44,
+      100
+     ],
+     "scale": 0.4533
+    },
+    "ar-mag-30-military-compact": {
+     "x": 143.2,
+     "y": 59.8,
+     "size": [
+      44,
+      100
+     ],
+     "scale": 0.45325912270093893
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 150.4,
+     "y": 51.8,
+     "size": [
+      43,
+      77
+     ],
+     "scale": 0.3206
     }
    }
   },
@@ -15348,6 +16212,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.1,
+     "y": 37.9,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 124.3,
+     "y": 43.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 130.7,
+     "y": 43.5,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 124.3,
+     "y": 43.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 126.7,
+     "y": 39.5,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 124.3,
+     "y": 43.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 124.3,
+     "y": 43.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 124.3,
+     "y": 43.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.1,
+     "y": 44.3,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 125.9,
+     "y": 39.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 124.3,
+     "y": 43.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 131.5,
+     "y": 35.5,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -15402,8 +16374,8 @@
    "motivo": "",
    "placements": {
     "ar-mag-20-metal": {
-     "x": 128,
-     "y": 63,
+     "x": 122.4,
+     "y": 54.6,
      "size": [
       38,
       73
@@ -15438,8 +16410,8 @@
      "scale": 0.45
     },
     "ar-mag-20-polymer": {
-     "x": 128,
-     "y": 63,
+     "x": 122.4,
+     "y": 54.6,
      "size": [
       41,
       74
@@ -15474,8 +16446,8 @@
      "scale": 0.45
     },
     "ar-mag-20-fde": {
-     "x": 128,
-     "y": 63,
+     "x": 122.4,
+     "y": 54.6,
      "size": [
       41,
       74
@@ -15805,6 +16777,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 128.2,
+     "y": 40.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 119.4,
+     "y": 45.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 125.8,
+     "y": 45.6,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 119.4,
+     "y": 45.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 121.8,
+     "y": 41.6,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 119.4,
+     "y": 45.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 119.4,
+     "y": 45.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 119.4,
+     "y": 45.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 124.2,
+     "y": 46.4,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 121.0,
+     "y": 41.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 119.4,
+     "y": 45.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 126.6,
+     "y": 37.6,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -16262,6 +17342,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 128.9,
+     "y": 49.8,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 120.1,
+     "y": 55.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 126.5,
+     "y": 55.4,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 120.1,
+     "y": 55.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 122.5,
+     "y": 51.4,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 120.1,
+     "y": 55.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 120.1,
+     "y": 55.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 120.1,
+     "y": 55.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 124.9,
+     "y": 56.2,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 121.7,
+     "y": 51.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 120.1,
+     "y": 55.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 127.3,
+     "y": 47.4,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -16719,6 +17907,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 131.7,
+     "y": 38.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 122.9,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 129.3,
+     "y": 44.2,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 122.9,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 125.3,
+     "y": 40.2,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 122.9,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 122.9,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 122.9,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 127.7,
+     "y": 45.0,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 124.5,
+     "y": 40.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 122.9,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 130.1,
+     "y": 36.2,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -17070,8 +18366,8 @@
      "scale": 0.23
     },
     "ar-frontgrip-vertical-black": {
-     "x": 210.3,
-     "y": 53.5,
+     "x": 201.5,
+     "y": 51,
      "size": [
       27,
       49
@@ -17176,6 +18472,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      49,
+      92
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      75,
+      108
+     ],
+     "scale": 0.3927
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      40,
+      79
+     ],
+     "scale": 0.3078
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      41,
+      74
+     ],
+     "scale": 0.3058
     }
    }
   },
@@ -17633,6 +19037,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      49,
+      92
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      75,
+      108
+     ],
+     "scale": 0.3927
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      40,
+      79
+     ],
+     "scale": 0.3078
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      41,
+      74
+     ],
+     "scale": 0.3058
     }
    }
   },
@@ -18090,6 +19602,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.4296
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.42963264000000007
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      47,
+      91
+     ],
+     "scale": 0.3324
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.42963264000000007
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      73,
+      107
+     ],
+     "scale": 0.3902
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.42963264000000007
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.42963264000000007
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.42963264000000007
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      39,
+      79
+     ],
+     "scale": 0.3058
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.4296
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      41,
+      95
+     ],
+     "scale": 0.42963264000000007
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      40,
+      73
+     ],
+     "scale": 0.3039
     }
    }
   },
@@ -18547,6 +20167,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 145.0,
+     "y": 44.9,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 136.2,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 142.6,
+     "y": 50.5,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 136.2,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 138.6,
+     "y": 46.5,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 136.2,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 136.2,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 136.2,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 141.0,
+     "y": 51.3,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 137.8,
+     "y": 46.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 136.2,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 143.4,
+     "y": 42.5,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -19004,6 +20732,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 134.5,
+     "y": 34.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 125.7,
+     "y": 40,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 132.1,
+     "y": 40.0,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 125.7,
+     "y": 40,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 128.1,
+     "y": 36.0,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125.7,
+     "y": 40,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125.7,
+     "y": 40,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125.7,
+     "y": 40,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 130.5,
+     "y": 40.8,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 127.3,
+     "y": 36.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125.7,
+     "y": 40,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.9,
+     "y": 32.0,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -19461,6 +21297,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -19918,6 +21862,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 149.9,
+     "y": 51.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 141.1,
+     "y": 56.8,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 147.5,
+     "y": 56.8,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 141.1,
+     "y": 56.8,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 143.5,
+     "y": 52.8,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 141.1,
+     "y": 56.8,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 141.1,
+     "y": 56.8,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 141.1,
+     "y": 56.8,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 145.9,
+     "y": 57.6,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 142.7,
+     "y": 52.8,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 141.1,
+     "y": 56.8,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 148.3,
+     "y": 48.8,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -20375,6 +22427,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 142.9,
+     "y": 49.8,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 134.1,
+     "y": 55.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 140.5,
+     "y": 55.4,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 134.1,
+     "y": 55.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 136.5,
+     "y": 51.4,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 134.1,
+     "y": 55.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 134.1,
+     "y": 55.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 134.1,
+     "y": 55.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 138.9,
+     "y": 56.2,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 135.7,
+     "y": 51.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 134.1,
+     "y": 55.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 141.3,
+     "y": 47.4,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -20832,6 +22992,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 140.8,
+     "y": 39.3,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 132,
+     "y": 44.9,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 138.4,
+     "y": 44.9,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 132,
+     "y": 44.9,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 134.4,
+     "y": 40.9,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 132,
+     "y": 44.9,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 132,
+     "y": 44.9,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 132,
+     "y": 44.9,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 136.8,
+     "y": 45.7,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 133.6,
+     "y": 40.9,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 132,
+     "y": 44.9,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 139.2,
+     "y": 36.9,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -21289,6 +23557,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 130.3,
+     "y": 38.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 121.5,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 127.9,
+     "y": 44.2,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 121.5,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 123.9,
+     "y": 40.2,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 121.5,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 121.5,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 121.5,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 126.3,
+     "y": 45.0,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 123.1,
+     "y": 40.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 121.5,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 128.7,
+     "y": 36.2,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -21746,6 +24122,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      49,
+      92
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      75,
+      108
+     ],
+     "scale": 0.3927
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      40,
+      79
+     ],
+     "scale": 0.3078
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      41,
+      74
+     ],
+     "scale": 0.3058
     }
    }
   },
@@ -21800,8 +24284,8 @@
    "motivo": "",
    "placements": {
     "ar-mag-20-metal": {
-     "x": 128,
-     "y": 63,
+     "x": 125.3,
+     "y": 47.6,
      "size": [
       38,
       73
@@ -21836,8 +24320,8 @@
      "scale": 0.45
     },
     "ar-mag-20-polymer": {
-     "x": 128,
-     "y": 63,
+     "x": 125.3,
+     "y": 47.6,
      "size": [
       41,
       74
@@ -21872,13 +24356,13 @@
      "scale": 0.45
     },
     "ar-mag-20-fde": {
-     "x": 128.7,
-     "y": 44.8,
+     "x": 125.3,
+     "y": 47.6,
      "size": [
-      38,
-      68
+      41,
+      74
      ],
-     "scale": 0.41400000000000003
+     "scale": 0.45
     },
     "ar-mag-30-fde": {
      "x": 125,
@@ -22203,6 +24687,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 131.1,
+     "y": 33.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 122.3,
+     "y": 38.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 128.7,
+     "y": 38.6,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 122.3,
+     "y": 38.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 124.7,
+     "y": 34.6,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 122.3,
+     "y": 38.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 122.3,
+     "y": 38.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 122.3,
+     "y": 38.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 127.1,
+     "y": 39.4,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 123.9,
+     "y": 34.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 122.3,
+     "y": 38.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 129.5,
+     "y": 30.6,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -22660,6 +25252,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 142.9,
+     "y": 49.1,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 134.1,
+     "y": 54.7,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 140.5,
+     "y": 54.7,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 134.1,
+     "y": 54.7,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 136.5,
+     "y": 50.7,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 134.1,
+     "y": 54.7,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 134.1,
+     "y": 54.7,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 134.1,
+     "y": 54.7,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 138.9,
+     "y": 55.5,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 135.7,
+     "y": 50.7,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 134.1,
+     "y": 54.7,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 141.3,
+     "y": 46.7,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -23117,6 +25817,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 130.3,
+     "y": 51.9,
+     "size": [
+      47,
+      108
+     ],
+     "scale": 0.4905
+    },
+    "ar-mag-30-floral": {
+     "x": 121.5,
+     "y": 57.5,
+     "size": [
+      47,
+      108
+     ],
+     "scale": 0.4904669611316132
+    },
+    "ar-mag-30-military": {
+     "x": 127.9,
+     "y": 57.5,
+     "size": [
+      54,
+      104
+     ],
+     "scale": 0.3795
+    },
+    "ar-mag-30-leather": {
+     "x": 121.5,
+     "y": 57.5,
+     "size": [
+      47,
+      108
+     ],
+     "scale": 0.4904669611316132
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 123.9,
+     "y": 53.5,
+     "size": [
+      84,
+      122
+     ],
+     "scale": 0.4455
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 121.5,
+     "y": 57.5,
+     "size": [
+      47,
+      108
+     ],
+     "scale": 0.4904669611316132
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 121.5,
+     "y": 57.5,
+     "size": [
+      47,
+      108
+     ],
+     "scale": 0.4904669611316132
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 121.5,
+     "y": 57.5,
+     "size": [
+      47,
+      108
+     ],
+     "scale": 0.4904669611316132
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 126.3,
+     "y": 58.3,
+     "size": [
+      45,
+      89
+     ],
+     "scale": 0.3491
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 123.1,
+     "y": 53.5,
+     "size": [
+      47,
+      108
+     ],
+     "scale": 0.4905
+    },
+    "ar-mag-30-military-compact": {
+     "x": 121.5,
+     "y": 57.5,
+     "size": [
+      47,
+      108
+     ],
+     "scale": 0.4904669611316132
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 128.7,
+     "y": 49.5,
+     "size": [
+      46,
+      83
+     ],
+     "scale": 0.3469
     }
    }
   },
@@ -23574,6 +26382,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -24031,6 +26947,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -24488,6 +27512,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      45,
+      103
+     ],
+     "scale": 0.467
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      103
+     ],
+     "scale": 0.466992
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      52,
+      99
+     ],
+     "scale": 0.3613
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      103
+     ],
+     "scale": 0.466992
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      80,
+      116
+     ],
+     "scale": 0.4242
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      103
+     ],
+     "scale": 0.466992
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      103
+     ],
+     "scale": 0.466992
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      103
+     ],
+     "scale": 0.466992
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      43,
+      85
+     ],
+     "scale": 0.3324
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      45,
+      103
+     ],
+     "scale": 0.467
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      103
+     ],
+     "scale": 0.466992
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      44,
+      79
+     ],
+     "scale": 0.3303
     }
    }
   },
@@ -24945,6 +28077,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.1,
+     "y": 47.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 124.3,
+     "y": 52.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 130.7,
+     "y": 52.6,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 124.3,
+     "y": 52.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 126.7,
+     "y": 48.6,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 124.3,
+     "y": 52.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 124.3,
+     "y": 52.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 124.3,
+     "y": 52.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.1,
+     "y": 53.4,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 125.9,
+     "y": 48.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 124.3,
+     "y": 52.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 131.5,
+     "y": 44.6,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -25402,6 +28642,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -25859,6 +29207,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 145.7,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 136.9,
+     "y": 56.1,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 143.3,
+     "y": 56.1,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 136.9,
+     "y": 56.1,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 139.3,
+     "y": 52.1,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 136.9,
+     "y": 56.1,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 136.9,
+     "y": 56.1,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 136.9,
+     "y": 56.1,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 141.7,
+     "y": 56.9,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 138.5,
+     "y": 52.1,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 136.9,
+     "y": 56.1,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 144.1,
+     "y": 48.1,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -26316,6 +29772,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 141.5,
+     "y": 55.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 132.7,
+     "y": 61,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 139.1,
+     "y": 61.0,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 132.7,
+     "y": 61,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 135.1,
+     "y": 57.0,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 132.7,
+     "y": 61,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 132.7,
+     "y": 61,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 132.7,
+     "y": 61,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 137.5,
+     "y": 61.8,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 134.3,
+     "y": 57.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 132.7,
+     "y": 61,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 139.9,
+     "y": 53.0,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -26773,6 +30337,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -27147,6 +30819,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 125.4,
+     "y": 45.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 116.6,
+     "y": 51.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 123.0,
+     "y": 51.2,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 116.6,
+     "y": 51.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 119.0,
+     "y": 47.2,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 116.6,
+     "y": 51.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 116.6,
+     "y": 51.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 116.6,
+     "y": 51.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 121.4,
+     "y": 52.0,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 118.2,
+     "y": 47.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 116.6,
+     "y": 51.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 123.8,
+     "y": 43.2,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -27521,6 +31301,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      49,
+      92
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      75,
+      108
+     ],
+     "scale": 0.3927
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      40,
+      79
+     ],
+     "scale": 0.3078
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      41,
+      74
+     ],
+     "scale": 0.3058
     }
    }
   },
@@ -27978,6 +31866,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 141.5,
+     "y": 38.6,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 132.7,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 139.1,
+     "y": 44.2,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 132.7,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 135.1,
+     "y": 40.2,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 132.7,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 132.7,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 132.7,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 137.5,
+     "y": 45.0,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 134.3,
+     "y": 40.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 132.7,
+     "y": 44.2,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 139.9,
+     "y": 36.2,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -28435,6 +32431,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 136.6,
+     "y": 49.8,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-floral": {
+     "x": 127.8,
+     "y": 55.4,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military": {
+     "x": 134.2,
+     "y": 55.4,
+     "size": [
+      49,
+      92
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-leather": {
+     "x": 127.8,
+     "y": 55.4,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 130.2,
+     "y": 51.4,
+     "size": [
+      75,
+      108
+     ],
+     "scale": 0.3927
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 127.8,
+     "y": 55.4,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 127.8,
+     "y": 55.4,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 127.8,
+     "y": 55.4,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 132.6,
+     "y": 56.2,
+     "size": [
+      40,
+      79
+     ],
+     "scale": 0.3078
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 129.4,
+     "y": 51.4,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-military-compact": {
+     "x": 127.8,
+     "y": 55.4,
+     "size": [
+      42,
+      96
+     ],
+     "scale": 0.4324
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 135.0,
+     "y": 47.4,
+     "size": [
+      41,
+      74
+     ],
+     "scale": 0.3058
     }
    }
   },
@@ -28892,6 +32996,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 145.0,
+     "y": 44.9,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 136.2,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 142.6,
+     "y": 50.5,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 136.2,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 138.6,
+     "y": 46.5,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 136.2,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 136.2,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 136.2,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 141.0,
+     "y": 51.3,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 137.8,
+     "y": 46.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 136.2,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 143.4,
+     "y": 42.5,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -29349,6 +33561,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 41.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 47,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 47.0,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 47,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 43.0,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 47,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 47,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 47,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 47.8,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 43.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 47,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 39.0,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -30768,8 +35088,8 @@
      "scale": 0.23
     },
     "ar-frontgrip-vertical-black": {
-     "x": 216.9,
-     "y": 33.7,
+     "x": 170.5,
+     "y": 32,
      "size": [
       27,
       49
@@ -30874,6 +35194,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 144.3,
+     "y": 44.9,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 135.5,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 141.9,
+     "y": 50.5,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 135.5,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 137.9,
+     "y": 46.5,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 135.5,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 135.5,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 135.5,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 140.3,
+     "y": 51.3,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 137.1,
+     "y": 46.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 135.5,
+     "y": 50.5,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 142.7,
+     "y": 42.5,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -31331,6 +35759,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -31788,6 +36324,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636410664960001
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4268829911040001
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345497811763201
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324086625767917
     }
    }
   },
@@ -32245,6 +36889,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -32702,6 +37454,114 @@
       43
      ],
      "scale": 0.24
+    },
+    "ar-mag-30-crusader": {
+     "x": 133.8,
+     "y": 48.4,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-floral": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military": {
+     "x": 131.4,
+     "y": 54.0,
+     "size": [
+      52,
+      100
+     ],
+     "scale": 0.3636
+    },
+    "ar-mag-30-leather": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-ranger": {
+     "x": 127.4,
+     "y": 50.0,
+     "size": [
+      80,
+      117
+     ],
+     "scale": 0.4269
+    },
+    "ar-mag-30-floral-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-ranger": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-crusader-compact": {
+     "x": 129.8,
+     "y": 54.8,
+     "size": [
+      43,
+      86
+     ],
+     "scale": 0.3345
+    },
+    "ar-mag-30-floral-compact": {
+     "x": 126.6,
+     "y": 50.0,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-military-compact": {
+     "x": 125,
+     "y": 54,
+     "size": [
+      45,
+      104
+     ],
+     "scale": 0.47
+    },
+    "ar-mag-30-leather-compact": {
+     "x": 132.2,
+     "y": 46.0,
+     "size": [
+      44,
+      80
+     ],
+     "scale": 0.3324
     }
    }
   },
@@ -32747,13 +37607,13 @@
    "motivo": "",
    "placements": {
     "glock-sight-low-profile": {
-     "x": 12.7,
-     "y": -33.2,
+     "x": 15.8,
+     "y": -26.9,
      "size": [
-      57,
-      46
+      45,
+      36
      ],
-     "scale": 0.35271936000000015
+     "scale": 0.28
     },
     "glock-sight-polymer-tall": {
      "x": 17.5,
@@ -32855,229 +37715,229 @@
      "scale": 0.28
     },
     "glock-mag-short-black": {
-     "x": 5.3,
-     "y": 53.8,
+     "x": 10.4,
+     "y": 35.8,
      "size": [
-      84,
-      149
+      80,
+      141
      ],
-     "scale": 0.906748498854571
+     "scale": 0.8571
     },
     "glock-mag-std-black": {
-     "x": 8.3,
-     "y": 17.2,
+     "x": 11.1,
+     "y": 12.8,
      "size": [
-      82,
-      159
+      84,
+      164
      ],
-     "scale": 0.8182941023347503
+     "scale": 0.8438
     },
     "glock-mag-ext-black": {
-     "x": -19.2,
-     "y": 82.8,
+     "x": -5.5,
+     "y": 15.9,
      "size": [
       102,
-      247
+      245
      ],
-     "scale": 0.906748498854571
+     "scale": 0.9
     },
     "glock-mag-drum-black": {
-     "x": -22.7,
-     "y": 72.9,
+     "x": -28.6,
+     "y": 52.1,
      "size": [
-      124,
-      230
+      139,
+      258
      ],
-     "scale": 0.8395819433838619
+     "scale": 0.9412
     },
     "glock-mag-short-smoke": {
-     "x": -6.1,
-     "y": 71.1,
+     "x": 10.5,
+     "y": 34.8,
      "size": [
-      98,
-      176
+      80,
+      142
      ],
-     "scale": 1.0576314490639718
+     "scale": 0.8571
     },
     "glock-mag-std-smoke": {
-     "x": -14.8,
-     "y": 85.4,
+     "x": 11.2,
+     "y": 10.8,
      "size": [
-      98,
-      193
+      84,
+      166
      ],
-     "scale": 0.9792883787629367
+     "scale": 0.8438
     },
     "glock-mag-ext-smoke": {
-     "x": -25.3,
-     "y": 104.8,
+     "x": -5.0,
+     "y": 18.9,
      "size": [
-      102,
-      248
+      100,
+      242
      ],
-     "scale": 0.906748498854571
+     "scale": 0.8852
     },
     "glock-mag-drum-smoke": {
-     "x": -29.1,
-     "y": 90.9,
+     "x": -28.8,
+     "y": 52.1,
      "size": [
-      134,
-      249
+      139,
+      259
      ],
-     "scale": 0.906748498854571
+     "scale": 0.9412
     },
     "glock-mag-short-fde": {
-     "x": 1.9,
-     "y": 46.4,
+     "x": 10.7,
+     "y": 34.8,
      "size": [
-      90,
-      160
+      80,
+      142
      ],
-     "scale": 0.9667935991667655
+     "scale": 0.8571
     },
     "glock-mag-std-fde": {
-     "x": 19.3,
-     "y": 88.3,
+     "x": 9.6,
+     "y": 11.4,
      "size": [
-      41,
-      87
+      87,
+      186
      ],
-     "scale": 0.42
+     "scale": 0.9
     },
     "glock-mag-ext-fde": {
-     "x": -16.1,
-     "y": 96.4,
+     "x": -5.3,
+     "y": 14.9,
      "size": [
-      95,
-      229
+      102,
+      246
      ],
-     "scale": 0.8395819433838619
+     "scale": 0.9
     },
     "glock-mag-drum-fde": {
-     "x": -33.2,
-     "y": 93.8,
+     "x": -28.7,
+     "y": 52.1,
      "size": [
-      134,
-      248
+      139,
+      258
      ],
-     "scale": 0.906748498854571
+     "scale": 0.9412
     },
     "glock-mag-gold-damascus": {
-     "x": 22.7,
-     "y": 88.3,
+     "x": -13.7,
+     "y": 95.7,
      "size": [
-      59,
-      103
+      93,
+      163
      ],
-     "scale": 0.42
+     "scale": 0.6667
     },
     "glock-mag-chrome": {
-     "x": -38.7,
-     "y": 95,
+     "x": -13.7,
+     "y": 95.7,
      "size": [
-      125,
-      219
+      93,
+      163
      ],
-     "scale": 0.8951792584877457
+     "scale": 0.6667
     },
     "glock-mag-black-damascus": {
-     "x": -33.4,
-     "y": 103.7,
+     "x": -13.7,
+     "y": 95.7,
      "size": [
-      117,
-      204
+      93,
+      163
      ],
-     "scale": 0.8342086189462053
+     "scale": 0.6667
     },
     "glock-mag-red-dragon": {
-     "x": 22.7,
-     "y": 88.3,
+     "x": -13.7,
+     "y": 95.7,
      "size": [
-      59,
-      103
+      93,
+      163
      ],
-     "scale": 0.42
+     "scale": 0.6667
     },
     "glock-mag-blue-flames": {
-     "x": -47.1,
-     "y": 87.2,
+     "x": -13.5,
+     "y": 97.7,
      "size": [
-      136,
-      238
+      92,
+      161
      ],
-     "scale": 0.9730209331388541
+     "scale": 0.6585
     },
     "glock-mag-galaxy": {
-     "x": 22.7,
-     "y": 88.3,
+     "x": -13.7,
+     "y": 95.7,
      "size": [
-      59,
-      103
+      93,
+      163
      ],
-     "scale": 0.42
+     "scale": 0.6667
     },
     "glock-mag-snakeskin": {
-     "x": -32.3,
-     "y": 90.5,
+     "x": -13.7,
+     "y": 95.7,
      "size": [
-      118,
-      206
+      93,
+      163
      ],
-     "scale": 0.8395819433838619
+     "scale": 0.6667
     },
     "glock-mag-skulls": {
-     "x": -39.6,
-     "y": 94.9,
+     "x": -13.7,
+     "y": 95.7,
      "size": [
-      127,
-      222
+      93,
+      163
      ],
-     "scale": 0.906748498854571
+     "scale": 0.6667
     },
     "glock-mag-dominican": {
-     "x": -40,
-     "y": 124.2,
+     "x": -13.7,
+     "y": 95.7,
      "size": [
-      116,
-      203
+      93,
+      163
      ],
-     "scale": 0.8288696837849496
+     "scale": 0.6667
     },
     "glock-mag-dollar-bills": {
-     "x": -42.9,
-     "y": 124.1,
+     "x": -13.7,
+     "y": 95.7,
      "size": [
-      118,
-      206
+      93,
+      163
      ],
-     "scale": 0.8395819433838619
+     "scale": 0.6667
     },
     "glock-mag-cyberpunk": {
-     "x": -29.2,
-     "y": 81,
+     "x": -13.7,
+     "y": 95.7,
      "size": [
-      118,
-      206
+      93,
+      163
      ],
-     "scale": 0.8395819433838619
+     "scale": 0.6667
     },
     "glock-mag-white-diamond": {
-     "x": -28.1,
-     "y": 87.6,
+     "x": -13.5,
+     "y": 93.7,
      "size": [
-      117,
-      206
+      93,
+      165
      ],
-     "scale": 0.8342086189462053
+     "scale": 0.6667
     },
     "glock-switch-crown-blue": {
-     "x": 2.8,
-     "y": 11.8,
+     "x": 19.5,
+     "y": 15.0,
      "size": [
-      31,
-      28
+      29,
+      26
      ],
-     "scale": 0.17169408000000003
+     "scale": 0.16
     },
     "glock-switch-skull-black": {
      "x": 19.5,
@@ -33089,13 +37949,13 @@
      "scale": 0.16
     },
     "glock-switch-flame-orange": {
-     "x": -4.5,
-     "y": 9.4,
+     "x": 19.5,
+     "y": 15.0,
      "size": [
-      34,
-      31
+      29,
+      26
      ],
-     "scale": 0.186624
+     "scale": 0.16
     },
     "glock-switch-fox-red": {
      "x": 19.5,
@@ -33339,13 +38199,13 @@
      "scale": 0.42
     },
     "glock-mag-std-black": {
-     "x": -4,
-     "y": 54.7,
+     "x": 26.1,
+     "y": 88.3,
      "size": [
-      98,
-      189
+      42,
+      81
      ],
-     "scale": 0.9762
+     "scale": 0.42
     },
     "glock-mag-ext-black": {
      "x": 20,
@@ -33814,13 +38674,13 @@
      "scale": 0.42
     },
     "glock-mag-std-black": {
-     "x": -11.9,
-     "y": 44.6,
+     "x": 43.0,
+     "y": 75.0,
      "size": [
-      98,
-      189
+      42,
+      81
      ],
-     "scale": 0.9762
+     "scale": 0.42
     },
     "glock-mag-ext-black": {
      "x": 38,
@@ -33985,13 +38845,13 @@
      "scale": 0.42
     },
     "glock-mag-dominican": {
-     "x": -34,
-     "y": 81.5,
+     "x": 30.0,
+     "y": 75.0,
      "size": [
-      118,
-      206
+      59,
+      103
      ],
-     "scale": 0.8396
+     "scale": 0.42
     },
     "glock-mag-dollar-bills": {
      "x": 30,
@@ -34280,31 +39140,31 @@
      "scale": 0.28
     },
     "glock-mag-short-black": {
-     "x": 3.6,
-     "y": 69.5,
+     "x": 8.0,
+     "y": 108.0,
      "size": [
-      84,
-      149
+      39,
+      69
      ],
-     "scale": 0.9067
+     "scale": 0.42
     },
     "glock-mag-std-black": {
-     "x": -4.5,
-     "y": 34.4,
+     "x": 8.0,
+     "y": 96.0,
      "size": [
-      98,
-      189
+      42,
+      81
      ],
-     "scale": 0.9762
+     "scale": 0.42
     },
     "glock-mag-ext-black": {
-     "x": -21.2,
-     "y": 81.5,
+     "x": 3.0,
+     "y": 96.0,
      "size": [
-      105,
-      253
+      47,
+      114
      ],
-     "scale": 0.9306
+     "scale": 0.42
     },
     "glock-mag-drum-black": {
      "x": 8,
@@ -34647,193 +39507,193 @@
    "motivo": "anclaje de mag: el cargador sobresale del grip estrecho",
    "placements": {
     "glock-sight-low-profile": {
-     "x": 6,
-     "y": -32.4,
+     "x": 7.8,
+     "y": -25.9,
      "size": [
-      66,
-      53
+      45,
+      36
      ],
-     "scale": 0.40616264110659633
+     "scale": 0.28
     },
     "glock-sight-polymer-tall": {
-     "x": 7.3,
-     "y": -33,
+     "x": 9.5,
+     "y": -30.9,
      "size": [
-      59,
-      47
+      51,
+      41
      ],
-     "scale": 0.32450181120000016
+     "scale": 0.28
     },
     "glock-sight-optic-plate": {
      "x": 9.6,
      "y": -29.9,
      "size": [
-      45,
-      43
+      42,
+      40
      ],
-     "scale": 0.30240000000000006
+     "scale": 0.28
     },
     "glock-sight-serrated": {
      "x": 7.9,
      "y": -28.9,
      "size": [
-      49,
-      42
+      45,
+      39
      ],
-     "scale": 0.30240000000000006
+     "scale": 0.28
     },
     "glock-sight-bobbed": {
      "x": 7.9,
      "y": -27.2,
      "size": [
-      49,
-      40
+      45,
+      37
      ],
-     "scale": 0.30240000000000006
+     "scale": 0.28
     },
     "glock-sight-square-notch": {
      "x": 9.8,
      "y": -28.2,
      "size": [
-      45,
-      41
+      42,
+      38
      ],
-     "scale": 0.3004646400000001
+     "scale": 0.28
     },
     "glock-sight-tritium": {
      "x": 9.8,
      "y": -27.2,
      "size": [
-      45,
-      39
+      42,
+      37
      ],
-     "scale": 0.3004646400000001
+     "scale": 0.28
     },
     "glock-sight-suppressor": {
-     "x": 13.7,
+     "x": 7.1,
      "y": -30.9,
      "size": [
-      49,
-      44
+      46,
+      41
      ],
-     "scale": 0.30240000000000006
+     "scale": 0.28
     },
     "glock-sight-mos-plate": {
      "x": 7.4,
      "y": -29.2,
      "size": [
-      50,
-      42
+      46,
+      39
      ],
-     "scale": 0.30240000000000006
+     "scale": 0.28
     },
     "glock-sight-adjustable": {
      "x": 12.6,
      "y": -27.9,
      "size": [
-      48,
-      41
+      45,
+      38
      ],
-     "scale": 0.30240000000000006
+     "scale": 0.28
     },
     "glock-sight-wing": {
      "x": 6.9,
      "y": -28.2,
      "size": [
-      50,
-      41
+      46,
+      38
      ],
-     "scale": 0.30240000000000006
+     "scale": 0.28
     },
     "glock-sight-wide-notch": {
      "x": 7.7,
      "y": -25.2,
      "size": [
-      49,
-      38
+      45,
+      35
      ],
-     "scale": 0.30240000000000006
+     "scale": 0.28
     },
     "glock-mag-short-black": {
-     "x": 8.2,
-     "y": 5.4,
+     "x": 45.0,
+     "y": 71.0,
      "size": [
-      88,
-      155
+      39,
+      69
      ],
-     "scale": 0.9422802700884734
+     "scale": 0.42
     },
     "glock-mag-std-black": {
-     "x": -16.1,
-     "y": 22.2,
+     "x": 45.0,
+     "y": 59.0,
      "size": [
-      106,
-      205
+      42,
+      81
      ],
-     "scale": 1.0576314490639718
+     "scale": 0.42
     },
     "glock-mag-ext-black": {
-     "x": -14.8,
-     "y": 8,
+     "x": 40.0,
+     "y": 59.0,
      "size": [
-      108,
-      260
+      47,
+      114
      ],
-     "scale": 0.9544582409632528
+     "scale": 0.42
     },
     "glock-mag-drum-black": {
-     "x": -26.8,
-     "y": 69.6,
+     "x": 14.0,
+     "y": 59.0,
      "size": [
-      124,
-      230
+      62,
+      115
      ],
-     "scale": 0.8395819433838619
+     "scale": 0.42
     },
     "glock-mag-short-smoke": {
-     "x": -13.1,
-     "y": 77.4,
+     "x": 45.0,
+     "y": 71.0,
      "size": [
-      91,
-      163
+      39,
+      70
      ],
-     "scale": 0.9792883787629367
+     "scale": 0.42
     },
     "glock-mag-std-smoke": {
-     "x": -14.6,
-     "y": 57.2,
+     "x": 44.0,
+     "y": 60.0,
      "size": [
-      97,
-      192
+      42,
+      83
      ],
-     "scale": 0.9730209331388541
+     "scale": 0.42
     },
     "glock-mag-ext-smoke": {
-     "x": -31.3,
-     "y": 39.1,
+     "x": 39.0,
+     "y": 59.0,
      "size": [
-      119,
-      287
+      47,
+      115
      ],
-     "scale": 1.0508626077899625
+     "scale": 0.42
     },
     "glock-mag-drum-smoke": {
-     "x": -34.7,
-     "y": 64.2,
+     "x": 15.0,
+     "y": 60.0,
      "size": [
-      134,
-      249
+      62,
+      116
      ],
-     "scale": 0.906748498854571
+     "scale": 0.42
     },
     "glock-mag-short-fde": {
-     "x": -1,
-     "y": 40.7,
+     "x": 45.0,
+     "y": 71.0,
      "size": [
-      84,
-      150
+      39,
+      70
      ],
-     "scale": 0.9009453084619018
+     "scale": 0.42
     },
     "glock-mag-std-fde": {
      "x": 45,
@@ -34863,112 +39723,112 @@
      "scale": 0.42
     },
     "glock-mag-gold-damascus": {
-     "x": -26.8,
-     "y": 54.4,
+     "x": 31.0,
+     "y": 59.0,
      "size": [
-      118,
-      206
+      59,
+      103
      ],
-     "scale": 0.8395819433838619
+     "scale": 0.42
     },
     "glock-mag-chrome": {
-     "x": -19.2,
-     "y": 61.4,
+     "x": 31.0,
+     "y": 59.0,
      "size": [
-      109,
-      190
+      59,
+      103
      ],
-     "scale": 0.7773906883183906
+     "scale": 0.42
     },
     "glock-mag-black-damascus": {
-     "x": -34.3,
-     "y": 76.5,
+     "x": 31.0,
+     "y": 59.0,
      "size": [
-      118,
-      206
+      59,
+      103
      ],
-     "scale": 0.8395819433838619
+     "scale": 0.42
     },
     "glock-mag-red-dragon": {
-     "x": -35.8,
-     "y": 72.8,
+     "x": 31.0,
+     "y": 59.0,
      "size": [
-      118,
-      206
+      59,
+      103
      ],
-     "scale": 0.8395819433838619
+     "scale": 0.42
     },
     "glock-mag-blue-flames": {
-     "x": -34.3,
-     "y": 49.7,
+     "x": 31.0,
+     "y": 59.0,
      "size": [
-      126,
-      221
+      59,
+      103
      ],
-     "scale": 0.9009453084619018
+     "scale": 0.42
     },
     "glock-mag-galaxy": {
-     "x": -32,
-     "y": 65.4,
+     "x": 31.0,
+     "y": 59.0,
      "size": [
-      118,
-      206
+      59,
+      103
      ],
-     "scale": 0.8395819433838619
+     "scale": 0.42
     },
     "glock-mag-snakeskin": {
-     "x": -38.7,
-     "y": 63.1,
+     "x": 31.0,
+     "y": 59.0,
      "size": [
-      126,
-      221
+      59,
+      103
      ],
-     "scale": 0.9009453084619018
+     "scale": 0.42
     },
     "glock-mag-skulls": {
-     "x": -33,
-     "y": 67.6,
+     "x": 31.0,
+     "y": 59.0,
      "size": [
-      117,
-      204
+      59,
+      103
      ],
-     "scale": 0.8342086189462053
+     "scale": 0.42
     },
     "glock-mag-dominican": {
-     "x": -36.5,
-     "y": 55,
+     "x": 31.0,
+     "y": 59.0,
      "size": [
-      126,
-      221
+      59,
+      103
      ],
-     "scale": 0.9009453084619018
+     "scale": 0.42
     },
     "glock-mag-dollar-bills": {
-     "x": -30.5,
-     "y": 61.6,
+     "x": 30.0,
+     "y": 60.0,
      "size": [
-      118,
-      206
+      59,
+      103
      ],
-     "scale": 0.8395819433838619
+     "scale": 0.42
     },
     "glock-mag-cyberpunk": {
-     "x": -25.4,
-     "y": 77.4,
+     "x": 30.0,
+     "y": 60.0,
      "size": [
-      107,
-      188
+      59,
+      103
      ],
-     "scale": 0.7674719294305088
+     "scale": 0.42
     },
     "glock-mag-white-diamond": {
-     "x": -32.3,
-     "y": 64.1,
+     "x": 30.0,
+     "y": 60.0,
      "size": [
-      116,
-      205
+      59,
+      104
      ],
-     "scale": 0.8288696837849497
+     "scale": 0.42
     },
     "glock-switch-crown-blue": {
      "x": 13.5,
@@ -35239,13 +40099,13 @@
      "scale": 0.42
     },
     "glock-mag-std-black": {
-     "x": -6.4,
-     "y": 50.7,
+     "x": 26.1,
+     "y": 88.3,
      "size": [
-      98,
-      189
+      42,
+      81
      ],
-     "scale": 0.9762
+     "scale": 0.42
     },
     "glock-mag-ext-black": {
      "x": 20,
@@ -35446,13 +40306,13 @@
      "scale": 0.42
     },
     "glock-switch-crown-blue": {
-     "x": -2.2,
-     "y": 6.6,
+     "x": 17.5,
+     "y": 13.0,
      "size": [
-      35,
-      32
+      29,
+      26
      ],
-     "scale": 0.1941
+     "scale": 0.16
     },
     "glock-switch-skull-black": {
      "x": 17.5,
@@ -35687,8 +40547,8 @@
      "scale": 0.28
     },
     "glock-sight-wing": {
-     "x": 26.1,
-     "y": -27.4,
+     "x": 18.9,
+     "y": -28.2,
      "size": [
       46,
       38
@@ -35705,40 +40565,40 @@
      "scale": 0.28
     },
     "glock-mag-short-black": {
-     "x": 12.2,
-     "y": 28.5,
+     "x": 24.2,
+     "y": 101.3,
      "size": [
-      76,
-      133
+      39,
+      69
      ],
-     "scale": 0.8130570200798081
+     "scale": 0.42
     },
     "glock-mag-std-black": {
-     "x": -1.5,
-     "y": 13.3,
+     "x": 24.1,
+     "y": 89.3,
      "size": [
-      102,
-      197
+      42,
+      81
      ],
-     "scale": 1.0176626916955513
+     "scale": 0.42
     },
     "glock-mag-ext-black": {
-     "x": -17.2,
-     "y": 62.1,
+     "x": 18.0,
+     "y": 89.3,
      "size": [
-      111,
-      266
+      47,
+      114
      ],
-     "scale": 0.9792883787629367
+     "scale": 0.42
     },
     "glock-mag-drum-black": {
-     "x": -16.8,
-     "y": 91.7,
+     "x": 7.2,
+     "y": 89.3,
      "size": [
-      115,
-      213
+      62,
+      115
      ],
-     "scale": 0.7773906883183906
+     "scale": 0.42
     },
     "glock-mag-short-smoke": {
      "x": 24,
@@ -35921,13 +40781,13 @@
      "scale": 0.42
     },
     "glock-switch-crown-blue": {
-     "x": 1.7,
-     "y": 10.4,
+     "x": 22.5,
+     "y": 16.0,
      "size": [
-      37,
-      33
+      29,
+      26
      ],
-     "scale": 0.20155392000000003
+     "scale": 0.16
     },
     "glock-switch-skull-black": {
      "x": 22.5,
@@ -36180,40 +41040,40 @@
      "scale": 0.28
     },
     "glock-mag-short-black": {
-     "x": 7.9,
-     "y": 40.5,
+     "x": 26.2,
+     "y": 101.3,
      "size": [
-      78,
-      137
+      39,
+      69
      ],
-     "scale": 0.8342086189462055
+     "scale": 0.42
     },
     "glock-mag-std-black": {
-     "x": 1.3,
-     "y": 53.3,
+     "x": 26.1,
+     "y": 89.3,
      "size": [
-      90,
-      175
+      42,
+      81
      ],
-     "scale": 0.9009453084619019
+     "scale": 0.42
     },
     "glock-mag-ext-black": {
-     "x": -12.5,
-     "y": 57.1,
+     "x": 20.0,
+     "y": 89.3,
      "size": [
-      102,
-      245
+      47,
+      114
      ],
-     "scale": 0.9009453084619019
+     "scale": 0.42
     },
     "glock-mag-drum-black": {
-     "x": -46.9,
-     "y": 85.1,
+     "x": 9.2,
+     "y": 89.3,
      "size": [
-      156,
-      288
+      62,
+      115
      ],
-     "scale": 1.0508626077899625
+     "scale": 0.42
     },
     "glock-mag-short-smoke": {
      "x": 26,
@@ -36360,13 +41220,13 @@
      "scale": 0.42
     },
     "glock-mag-dominican": {
-     "x": -39.2,
-     "y": 90.5,
+     "x": 22.7,
+     "y": 89.3,
      "size": [
-      125,
-      219
+      59,
+      103
      ],
-     "scale": 0.8951792584877458
+     "scale": 0.42
     },
     "glock-mag-dollar-bills": {
      "x": 22.5,
@@ -36682,13 +41542,13 @@
      "scale": 0.42
     },
     "glock-mag-drum-black": {
-     "x": -32.8,
-     "y": 96.3,
+     "x": 9.2,
+     "y": 88.3,
      "size": [
-      132,
-      245
+      62,
+      115
      ],
-     "scale": 0.8951792584877457
+     "scale": 0.42
     },
     "glock-mag-short-smoke": {
      "x": 26,
@@ -36772,13 +41632,13 @@
      "scale": 0.42
     },
     "glock-mag-chrome": {
-     "x": -37.3,
-     "y": 92.3,
+     "x": 22.7,
+     "y": 88.3,
      "size": [
-      125,
-      219
+      59,
+      103
      ],
-     "scale": 0.8951792584877457
+     "scale": 0.42
     },
     "glock-mag-black-damascus": {
      "x": 22.7,
@@ -36817,31 +41677,31 @@
      "scale": 0.42
     },
     "glock-mag-snakeskin": {
-     "x": -39.8,
-     "y": 98.1,
+     "x": 22.7,
+     "y": 88.3,
      "size": [
-      125,
-      219
+      59,
+      103
      ],
-     "scale": 0.8952
+     "scale": 0.42
     },
     "glock-mag-skulls": {
-     "x": -39,
-     "y": 94.9,
+     "x": 22.7,
+     "y": 88.3,
      "size": [
-      125,
-      219
+      59,
+      103
      ],
-     "scale": 0.8952
+     "scale": 0.42
     },
     "glock-mag-dominican": {
-     "x": -42.2,
-     "y": 98.1,
+     "x": 22.7,
+     "y": 88.3,
      "size": [
-      125,
-      219
+      59,
+      103
      ],
-     "scale": 0.8952
+     "scale": 0.42
     },
     "glock-mag-dollar-bills": {
      "x": 22.5,
@@ -36853,31 +41713,31 @@
      "scale": 0.42
     },
     "glock-mag-cyberpunk": {
-     "x": -39.4,
-     "y": 96.6,
+     "x": 22.5,
+     "y": 88.7,
      "size": [
-      125,
-      219
+      59,
+      103
      ],
-     "scale": 0.8952
+     "scale": 0.42
     },
     "glock-mag-white-diamond": {
-     "x": -41,
-     "y": 92.4,
+     "x": 22.5,
+     "y": 88.7,
      "size": [
-      125,
-      221
+      59,
+      104
      ],
-     "scale": 0.8952
+     "scale": 0.42
     },
     "glock-switch-crown-blue": {
-     "x": -10.1,
-     "y": 9.4,
+     "x": 19.5,
+     "y": 15.0,
      "size": [
-      37,
-      33
+      29,
+      26
      ],
-     "scale": 0.20155392000000003
+     "scale": 0.16
     },
     "glock-switch-skull-black": {
      "x": 19.5,
@@ -36961,13 +41821,13 @@
      "scale": 0.16
     },
     "glock-switch-smiley-white": {
-     "x": -2.9,
-     "y": 11.8,
+     "x": 19.5,
+     "y": 15.0,
      "size": [
-      34,
-      30
+      29,
+      26
      ],
-     "scale": 0.186624
+     "scale": 0.16
     },
     "glock-switch-lightning-blue": {
      "x": 19.5,
@@ -37139,13 +41999,13 @@
      "scale": 0.42
     },
     "glock-mag-std-black": {
-     "x": -4,
-     "y": 53.1,
+     "x": 26.1,
+     "y": 88.3,
      "size": [
-      98,
-      189
+      42,
+      81
      ],
-     "scale": 0.9762
+     "scale": 0.42
     },
     "glock-mag-ext-black": {
      "x": 20,
@@ -37319,13 +42179,13 @@
      "scale": 0.42
     },
     "glock-mag-dollar-bills": {
-     "x": -35.3,
-     "y": 95.6,
+     "x": 22.5,
+     "y": 88.7,
      "size": [
-      118,
-      206
+      59,
+      103
      ],
-     "scale": 0.8396
+     "scale": 0.42
     },
     "glock-mag-cyberpunk": {
      "x": 22.5,
@@ -37497,8 +42357,8 @@
    "motivo": "",
    "placements": {
     "glock-sight-low-profile": {
-     "x": 19.2,
-     "y": -22.9,
+     "x": 8.8,
+     "y": -26.9,
      "size": [
       45,
       36
@@ -37605,40 +42465,40 @@
      "scale": 0.28
     },
     "glock-mag-short-black": {
-     "x": 7.3,
-     "y": 41.3,
+     "x": 40.2,
+     "y": 90.3,
      "size": [
-      71,
-      125
+      39,
+      69
      ],
-     "scale": 0.7626
+     "scale": 0.42
     },
     "glock-mag-std-black": {
-     "x": 1.7,
-     "y": 17.5,
+     "x": 40.1,
+     "y": 78.3,
      "size": [
-      88,
-      171
+      42,
+      81
      ],
-     "scale": 0.8837576305215302
+     "scale": 0.42
     },
     "glock-mag-ext-black": {
-     "x": -8.1,
-     "y": 7.5,
+     "x": 34.0,
+     "y": 78.3,
      "size": [
-      101,
-      242
+      47,
+      114
      ],
-     "scale": 0.8894966400000001
+     "scale": 0.42
     },
     "glock-mag-drum-black": {
-     "x": -27.7,
-     "y": 91.3,
+     "x": 23.2,
+     "y": 78.3,
      "size": [
-      113,
-      209
+      62,
+      115
      ],
-     "scale": 0.7626
+     "scale": 0.42
     },
     "glock-mag-short-smoke": {
      "x": 40,
@@ -37812,22 +42672,22 @@
      "scale": 0.42
     },
     "glock-mag-white-diamond": {
-     "x": -30.2,
-     "y": 67.1,
+     "x": 36.0,
+     "y": 75.0,
      "size": [
-      114,
-      201
+      59,
+      104
      ],
-     "scale": 0.8130995525836802
+     "scale": 0.42
     },
     "glock-switch-crown-blue": {
-     "x": -2.3,
-     "y": 7.8,
+     "x": 14.5,
+     "y": 15.0,
      "size": [
-      36,
-      32
+      29,
+      26
      ],
-     "scale": 0.19518622437271674
+     "scale": 0.16
     },
     "glock-switch-skull-black": {
      "x": 14.5,
@@ -38080,40 +42940,40 @@
      "scale": 0.28
     },
     "glock-mag-short-black": {
-     "x": -2.6,
-     "y": 43.8,
+     "x": 40.2,
+     "y": 90.3,
      "size": [
-      84,
-      149
+      39,
+      69
      ],
-     "scale": 0.9067
+     "scale": 0.42
     },
     "glock-mag-std-black": {
-     "x": -10.8,
-     "y": 39.9,
+     "x": 40.1,
+     "y": 78.3,
      "size": [
-      98,
-      189
+      42,
+      81
      ],
-     "scale": 0.9762
+     "scale": 0.42
     },
     "glock-mag-ext-black": {
-     "x": -22.2,
-     "y": 64.6,
+     "x": 34.0,
+     "y": 78.3,
      "size": [
-      105,
-      253
+      47,
+      114
      ],
-     "scale": 0.9306
+     "scale": 0.42
     },
     "glock-mag-drum-black": {
-     "x": -34.2,
-     "y": 82.2,
+     "x": 23.2,
+     "y": 78.3,
      "size": [
-      132,
-      245
+      62,
+      115
      ],
-     "scale": 0.8952
+     "scale": 0.42
     },
     "glock-mag-short-smoke": {
      "x": 40,
@@ -39947,13 +44807,13 @@
      "scale": 0.42
     },
     "glock-mag-std-black": {
-     "x": 1.2,
-     "y": 93.3,
+     "x": 39.0,
+     "y": 92.0,
      "size": [
-      98,
-      190
+      42,
+      81
      ],
-     "scale": 0.9792883787629367
+     "scale": 0.42
     },
     "glock-mag-ext-black": {
      "x": 34,
@@ -43857,6 +48717,234 @@
    ],
    "scale": 0.16,
    "layer": "front"
+  },
+  "ar-mag-30-crusader": {
+   "name": "AR Mag 30 Crusader",
+   "kind": "mag",
+   "types": [
+    "ar556"
+   ],
+   "family": "ar15 mags",
+   "png": "guns/attachments/ar-mags/ar-mag-30-crusader.png",
+   "size": [
+    141,
+    275
+   ],
+   "anchor": [
+    0.2943,
+    0.0
+   ],
+   "scale": 0.33,
+   "layer": "back"
+  },
+  "ar-mag-30-floral": {
+   "name": "AR Mag 30 Floral",
+   "kind": "mag",
+   "types": [
+    "ar556"
+   ],
+   "family": "ar15 mags",
+   "png": "guns/attachments/ar-mags/ar-mag-30-floral.png",
+   "size": [
+    142,
+    275
+   ],
+   "anchor": [
+    0.2852,
+    0.0
+   ],
+   "scale": 0.33,
+   "layer": "back"
+  },
+  "ar-mag-30-military": {
+   "name": "AR Mag 30 Military",
+   "kind": "mag",
+   "types": [
+    "ar556"
+   ],
+   "family": "ar15 mags",
+   "png": "guns/attachments/ar-mags/ar-mag-30-military.png",
+   "size": [
+    142,
+    275
+   ],
+   "anchor": [
+    0.2887,
+    0.0
+   ],
+   "scale": 0.33,
+   "layer": "back"
+  },
+  "ar-mag-30-leather": {
+   "name": "AR Mag 30 Leather",
+   "kind": "mag",
+   "types": [
+    "ar556"
+   ],
+   "family": "ar15 mags",
+   "png": "guns/attachments/ar-mags/ar-mag-30-leather.png",
+   "size": [
+    143,
+    275
+   ],
+   "anchor": [
+    0.2832,
+    0.0
+   ],
+   "scale": 0.33,
+   "layer": "back"
+  },
+  "ar-mag-30-crusader-ranger": {
+   "name": "AR Mag 30 Crusader Ranger",
+   "kind": "mag",
+   "types": [
+    "ar556"
+   ],
+   "family": "ar15 mags",
+   "png": "guns/attachments/ar-mags/ar-mag-30-crusader-ranger.png",
+   "size": [
+    188,
+    275
+   ],
+   "anchor": [
+    0.2793,
+    0.0
+   ],
+   "scale": 0.33,
+   "layer": "back"
+  },
+  "ar-mag-30-floral-ranger": {
+   "name": "AR Mag 30 Floral Ranger",
+   "kind": "mag",
+   "types": [
+    "ar556"
+   ],
+   "family": "ar15 mags",
+   "png": "guns/attachments/ar-mags/ar-mag-30-floral-ranger.png",
+   "size": [
+    189,
+    275
+   ],
+   "anchor": [
+    0.2825,
+    0.0
+   ],
+   "scale": 0.33,
+   "layer": "back"
+  },
+  "ar-mag-30-military-ranger": {
+   "name": "AR Mag 30 Military Ranger",
+   "kind": "mag",
+   "types": [
+    "ar556"
+   ],
+   "family": "ar15 mags",
+   "png": "guns/attachments/ar-mags/ar-mag-30-military-ranger.png",
+   "size": [
+    189,
+    275
+   ],
+   "anchor": [
+    0.2789,
+    0.0
+   ],
+   "scale": 0.33,
+   "layer": "back"
+  },
+  "ar-mag-30-leather-ranger": {
+   "name": "AR Mag 30 Leather Ranger",
+   "kind": "mag",
+   "types": [
+    "ar556"
+   ],
+   "family": "ar15 mags",
+   "png": "guns/attachments/ar-mags/ar-mag-30-leather-ranger.png",
+   "size": [
+    192,
+    275
+   ],
+   "anchor": [
+    0.2917,
+    0.0
+   ],
+   "scale": 0.33,
+   "layer": "back"
+  },
+  "ar-mag-30-crusader-compact": {
+   "name": "AR Mag 30 Crusader Compact",
+   "kind": "mag",
+   "types": [
+    "ar556"
+   ],
+   "family": "ar15 mags",
+   "png": "guns/attachments/ar-mags/ar-mag-30-crusader-compact.png",
+   "size": [
+    129,
+    256
+   ],
+   "anchor": [
+    0.2868,
+    0.0
+   ],
+   "scale": 0.33,
+   "layer": "back"
+  },
+  "ar-mag-30-floral-compact": {
+   "name": "AR Mag 30 Floral Compact",
+   "kind": "mag",
+   "types": [
+    "ar556"
+   ],
+   "family": "ar15 mags",
+   "png": "guns/attachments/ar-mags/ar-mag-30-floral-compact.png",
+   "size": [
+    140,
+    255
+   ],
+   "anchor": [
+    0.3393,
+    0.0
+   ],
+   "scale": 0.33,
+   "layer": "back"
+  },
+  "ar-mag-30-military-compact": {
+   "name": "AR Mag 30 Military Compact",
+   "kind": "mag",
+   "types": [
+    "ar556"
+   ],
+   "family": "ar15 mags",
+   "png": "guns/attachments/ar-mags/ar-mag-30-military-compact.png",
+   "size": [
+    130,
+    239
+   ],
+   "anchor": [
+    0.2885,
+    0.0
+   ],
+   "scale": 0.33,
+   "layer": "back"
+  },
+  "ar-mag-30-leather-compact": {
+   "name": "AR Mag 30 Leather Compact",
+   "kind": "mag",
+   "types": [
+    "ar556"
+   ],
+   "family": "ar15 mags",
+   "png": "guns/attachments/ar-mags/ar-mag-30-leather-compact.png",
+   "size": [
+    131,
+    240
+   ],
+   "anchor": [
+    0.271,
+    0.0
+   ],
+   "scale": 0.33,
+   "layer": "back"
   }
  }
 }
